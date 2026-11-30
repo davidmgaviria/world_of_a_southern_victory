@@ -1,0 +1,324 @@
+capital = 362
+
+
+set_fuel_ratio = 0.35
+set_research_slots = 3 
+set_stability = 0.65
+set_war_support = 0.25 
+set_convoys = 200
+set_major = yes		#gotta make sure its a major
+
+
+
+
+1910.1.1 = {
+	oob = "CSA_1910"
+	#load_focus_tree = csa_focus   ## TODO - disabled to allow testing of 'Europe Great War'
+	set_research_slots = 3
+
+	## Influence over mexico in MEX history
+	set_variable = { 
+		var = num_red_rebel_operations
+		value = 0 
+	}
+	set_variable = { 
+		var = csa_influence_in_latam
+		value = 15 
+	}
+	set_country_flag = interest_in_haitian_events
+	
+
+	#---------------- CHARACTERS ----------------#
+	if = { limit = { has_start_date < 1937.1.1 }
+		
+		recruit_character = CSA_gabriel_semmes
+		# Active Leader
+		recruit_character = CSA_woodrow_wilson
+		promote_character = CSA_woodrow_wilson
+
+		# Generals
+		recruit_character = CSA_charles_p_summerall
+		recruit_character = CSA_robert_l_bullard
+		recruit_character = CSA_jeb_stuart_jr
+		recruit_character = CSA_james_longstreet_iii
+		recruit_character = CSA_thomas_jj_christian
+		recruit_character = CSA_duncan_n_hood
+		recruit_character = CSA_frank_parker
+
+		# Admirals
+		recruit_character = CSA_william_s._sims
+		recruit_character = CSA_william_b._caperton
+
+		# Generic Generals & Admirals
+		recruit_character = CSA_generic_general_1
+		recruit_character = CSA_generic_general_2
+		recruit_character = CSA_generic_general_3
+		recruit_character = CSA_generic_general_4
+		recruit_character = CSA_generic_general_5
+		recruit_character = CSA_generic_general_6
+		recruit_character = CSA_generic_general_7
+		recruit_character = CSA_generic_general_8
+	}
+
+
+	#---------------- POLITICS ----------------#
+	set_politics = {
+	    ruling_party = democratic
+	    last_election = "1909.11.5"
+	    election_frequency = 72
+	    elections_allowed = yes
+	}
+	set_popularities = {
+	    democratic = 60		# democratic whig party
+		demsocialism = 15 
+		communism = 0
+		neutrality = 18     # CSA army / aristocracy
+		fascism = 7
+	}
+
+	add_ideas = {
+		CSA_southern_social_heriarchy
+		CSA_racial_segregation
+		CSA_agricultural_nation
+		CSA_military_traditions
+		CSA_military_nepotism
+		limited_conscription
+		free_trade 
+	}
+
+	#--------------- TECHNOLOGY ----------------#
+	set_technology = {
+		# Infantry
+		infantry_weapons = 1
+		ww1infantry_weapons1 = 1
+		support_weapons = 1
+		marines = 1
+		combustion_engine = 1
+
+		# Support
+		tech_support = 1
+		tech_engineers = 1
+		tech_recon = 1
+		basic_train = 1
+		
+		# Artillery
+		light_field_gun1 = 1
+
+		# Armor
+		ww1_armored_car = 1
+
+		# Naval
+		ww1_destroyer1 = 1
+		ww1_light_cruiser1 = 1
+		ww1_heavy_cruiser1 = 1
+		ww1_battleship1 = 1
+		ww1_submarine1 = 1
+		ww1_transport = 1
+
+		# Engineering
+		chemical_research = 1
+		ww1_fortification1 = 1
+
+		# Industry
+	}
+}
+
+
+# 1914.1.1 = {
+# 	add_political_power = 1200
+# 	set_fuel_ratio = 1
+# 	oob = "CSA_1914"
+# 	set_global_flag = csa_joined_entente
+
+# 	if = { limit = { has_start_date < 1937.1.1 }
+# 		#Army
+# 		complete_national_focus = CSA_ww1_army_effort
+
+# 		# Air
+# 		complete_national_focus = CSA_ww1_aviation_effort
+# 		# Industry
+# 		complete_national_focus = CSA_ww1_industrial_effort
+# 		complete_national_focus = CSA_ww1_infrastructure_effort
+# 		complete_national_focus = CSA_ww1_construction_effort
+# 		complete_national_focus = CSA_ww1_production_effort
+
+# 		# Naval
+# 		complete_national_focus = CSA_ww1_naval_effort
+# 		complete_national_focus = CSA_ww1_newnavalcanons_1
+
+# 		#Political
+# 		complete_national_focus = CSA_political_effort
+# 		complete_national_focus = CSA_status_quo
+# 		complete_national_focus = CSA_appease_confederate_aristocracy
+# 		complete_national_focus = CSA_urbanization_effort1
+# 		complete_national_focus = CSA_urbanization_effort2
+# 		complete_national_focus = CSA_diplomatic_effort
+# 		complete_national_focus = CSA_northern_menance
+# 		complete_national_focus = CSA_strengthen_british_ties
+# 		complete_national_focus = CSA_csa-canadian_partnership
+# 		complete_national_focus = CSA_strengthen_french_ties
+# 		complete_national_focus = CSA_join_entente
+# 		complete_national_focus = CSA_mexican_question
+# 		complete_national_focus = CSA_prepare_for_war
+# 	}
+
+# 	set_politics = {
+# 	    ruling_party = democratic
+# 	    last_election = "1909.11.5"
+# 	    election_frequency = 72
+# 	    elections_allowed = yes
+# 	}
+# 	set_popularities = {
+# 	    democratic = 83
+# 	    fascism = 10
+# 	    communism = 7
+# 	    neutrality = 0
+# 	}
+
+# 	add_ideas = {
+# 		CSA_racial_segregation
+# 		#CSA_agricultural_nation
+# 		CSA_southern_aristocracy
+# 		CSA_military_traditions
+# 		limited_conscription
+# 		low_economic_mobilisation
+# 		free_trade 
+# 	}
+# }
+
+
+
+###########################################################################################
+##################################  SECOND GREAT WAR    ###################################
+###########################################################################################
+
+1937.1.1 = {
+	set_political_power = 0
+	oob = "CSA_1937"
+	load_focus_tree = "csa_2_focus"
+
+	set_stability = 0.64
+	set_war_support = 0.35
+	set_research_slots = 4 
+
+
+	# Country Leaders
+	recruit_character = CSA_luke_chipman
+	recruit_character = CSA_ambrose_kimball
+
+	# Active Country Leader
+	recruit_character = CSA_jake_featherstone
+	promote_character = CSA_jake_featherstone
+
+	# Civil Advisors
+	recruit_character = CSA_lulu_mattox
+	recruit_character = CSA_ferdinand_koenig
+	recruit_character = CSA_saul_goldman
+	recruit_character = CSA_bill_mcclain
+	recruit_character = CSA_jake_leonard
+	recruit_character = CSA_jefferson_pinkard
+	recruit_character = CSA_cordell_hull
+	recruit_character = CSA_dave_dye
+
+	# Military
+	recruit_character = CSA_johnnie_meyer
+	recruit_character = CSA_floyd_barlow
+	recruit_character = CSA_lester_morton
+	recruit_character = CSA_arthur_bacon
+	recruit_character = CSA_nathan_bedford_forrest_iii
+	recruit_character = CSA_george_s._patton
+	recruit_character = CSA_calvin_rush
+	recruit_character = CSA_jack_bowers
+	recruit_character = CSA_daniel_sparks
+	recruit_character = CSA_norman_woodard
+	recruit_character = CSA_earl_avery
+	recruit_character = CSA_raymond_strickland
+	recruit_character = CSA_alton_henry
+	recruit_character = CSA_fred_larson
+	recruit_character = CSA_earl_riggs
+	recruit_character = CSA_clifford_greer
+	recruit_character = CSA_charlie_helton
+	recruit_character = CSA_guy_robinson
+	recruit_character = CSA_virgil_dye
+	recruit_character = CSA_kenneth_lake
+	recruit_character = CSA_jack_beasley
+	recruit_character = CSA_alexander_garrett
+	recruit_character = CSA_bill_griffith
+	recruit_character = CSA_clarence_potter
+	recruit_character = CSA_horace_foster
+	recruit_character = CSA_wesley_hood
+	recruit_character = CSA_lawrence_pender
+	recruit_character = CSA_paul_mcdermott
+	recruit_character = CSA_daniel_madden
+	recruit_character = CSA_luther_doyle
+	recruit_character = CSA_oliver_cole
+	recruit_character = CSA_emmett_bean
+	recruit_character = CSA_henderson_fitzbelmont
+	recruit_character = CSA_jerry_fox
+	recruit_character = CSA_perry_whitehead
+	
+
+	set_party_name = { 
+	    ideology = fascism
+	    long_name = CSA_freedom_party_long
+	    name = CSA_freedom_party
+	}
+
+	set_politics = {
+	    ruling_party = fascism
+	    last_election = "1933.11.5"
+	    election_frequency = 72
+	    elections_allowed = yes
+	}
+	set_popularities = {
+	    democratic = 22
+	    fascism = 72
+	    communism = 6
+	    neutrality = 0
+	}
+
+	add_ideas = {
+		disarmed_nation
+		export_focus
+		low_economic_mobilisation
+		CSA_bitter_loser
+		CSA_constitutional_crisis
+	}
+
+	remove_ideas = {
+		CSA_agricultural_nation
+		CSA_southern_aristocracy
+	}
+
+
+	### TECH ###
+	# full_modernize_tech_effect = yes
+	set_technology = {
+		# Infantry 
+		infantry_weapons1 = 1
+		ww2_motorised_infantry = 1
+
+		# Armor
+		basic_light_tank = 1
+
+		# Support
+		tech_engineers2 = 1
+		tech_recon2 = 1
+		tech_military_police = 1
+
+		# Naval
+		early_destroyer = 1
+		early_light_cruiser = 1
+		early_heavy_cruiser = 1
+		early_battleship = 1
+		early_submarine = 1
+
+		# Aircraft
+		#early_fighter = 1
+		fighter1 = 1
+		CAS1 = 1
+		ww1_transport_plane = 1
+		#early_bomber = 1
+	}
+} 
+

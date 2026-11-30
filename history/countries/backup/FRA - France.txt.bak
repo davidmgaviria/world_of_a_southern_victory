@@ -1,0 +1,495 @@
+﻿capital = 16
+
+#-------------------------------------------------------
+#					GENERIC VALUES
+#-------------------------------------------------------
+set_fuel_ratio = 0.44
+set_research_slots = 4   # testing 4 slots 
+set_stability = 0.75
+set_war_support = 0.4
+set_convoys = 400
+set_major = yes		#gotta make sure its a major
+
+
+1910.1.1 = {
+	oob = "FRA_1910"
+	load_focus_tree = france_focus
+
+	# National Morale
+	set_variable = { 
+		var = national_morale
+		value = 6   # stable
+	}
+
+	#---------------- GEOPOLITICS ----------------#
+	create_faction = entente # France is now Leader of the Entente | Since Beta 0.2
+	add_to_faction = RUS
+	give_guarantee = BEL # France guaranteed the independence of Belgium - Treaty of London (1839)
+	give_guarantee = LUX
+	add_opinion_modifier = {  target = USA   modifier = WSV_dislikes_country }
+
+	if = { limit = { has_dlc = "Together for Victory" }
+		set_autonomy = {
+			target = MOR
+			autonomous_state = autonomy_protectorate
+			freedom_level = 0.5
+		}
+		else = {
+			puppet = MOR
+		}
+	}
+
+
+	#---------------- CHARACTERS ----------------#
+	if = { limit = { has_start_date < 1937.1.1 }
+		# Country Leaders
+		recruit_character = FRA_charles_jonnart
+		recruit_character = FRA_gaston_doumergue
+		recruit_character = FRA_louis_frossard
+		recruit_character = FRA_alexandre_millerand
+		recruit_character = FRA_georges_clemenceau
+		recruit_character = FRA_jules_méline
+		recruit_character = FRA_jules_pams
+		recruit_character = FRA_paul_doumer
+		recruit_character = FRA_philippe_viii
+		recruit_character = FRA_raymond_poincare
+
+		# Active Leader
+		recruit_character = FRA_armand_fallieres
+		promote_character = FRA_armand_fallieres
+
+		# Civil Advisors
+		recruit_character = FRA_jean_jaures
+		recruit_character = FRA_louis_franchet_d_esperey
+		recruit_character = FRA_charles_dumont
+		recruit_character = FRA_joseph_thierry
+		recruit_character = FRA_rene_viviani
+
+		# Military 
+		recruit_character = FRA_joseph_gallieni
+		recruit_character = FRA_joseph_joffre
+		recruit_character = FRA_robert_nivelle
+		recruit_character = FRA_ferdinand_foch
+		recruit_character = FRA_philippe_pétain
+		recruit_character = FRA_henri_berthelot
+		recruit_character = FRA_maurice_sarrail_commander
+		recruit_character = FRA_louis_franchet_despèrey
+		recruit_character = FRA_Émile_fayolle
+		recruit_character = FRA_hubert_lyautey
+		recruit_character = FRA_michel_maunoury
+		recruit_character = FRA_auguste_boué_de_lapeyrère
+		recruit_character = FRA_jean_merveilleux_du_vignaux
+		recruit_character = FRA_lucien_lacaze
+		recruit_character = FRA_pierrealexis_ronarch
+
+		# Military Advisors
+		recruit_character = FRA_maurice_sarrail_advisor
+		recruit_character = FRA_jean_graziani
+		recruit_character = FRA_marie_merveilleux_du_vignaux
+	}
+
+
+	#---------------- POLITICS ----------------#
+	set_politics = {
+	    ruling_party = democratic
+	    last_election = "1910.4.30"
+	    election_frequency = 48
+	    elections_allowed = yes
+	}
+	set_popularities = {
+	    democratic = 55
+		demsocialism = 20
+		communism = 2
+	    fascism = 8
+	    neutrality = 15
+	}
+
+	add_ideas = {
+		FRA_unstable_domestic_politics
+		FRA_artisanal_industries
+		FRA_french_revanchism
+		FRA_legacy_of_dreyfus_affair
+		limited_conscription
+		civilian_economy
+	}
+
+	#--------------- EQUIPMENT ----------------#
+	add_equipment_to_stockpile = {
+		type = infantry_equipment_0
+		amount = 20000
+		producer = FRA
+	}
+	add_equipment_to_stockpile = {
+		type = support_equipment_1
+		producer = FRA
+		amount = 400
+	}
+	add_equipment_to_stockpile = {
+		type = light_field_gun_equipment_1
+		producer = FRA
+		amount = 600
+	}
+
+	#--------------- TECHNOLOGY ----------------#
+	set_technology = {
+		# Infantry
+		infantry_weapons = 1
+		ww1infantry_weapons1 = 1
+		support_weapons = 1
+		tech_mountaineers = 1
+		combustion_engine = 1
+
+		# Support
+		tech_support = 1
+		tech_engineers = 1
+		tech_recon = 1
+		basic_train = 1
+		
+		# Artillery
+		light_field_gun1 = 1
+
+		# Armor
+		ww1_armored_car = 1
+
+		# Naval
+		ww1_destroyer1 = 1
+		ww1_light_cruiser1 = 1
+		ww1_heavy_cruiser1 = 1
+		ww1_battleship1 = 1
+		ww1_battleship2 = 1
+		ww1_battlecruiser0 = 1
+		ww1_submarine1 = 1
+		ww1_transport = 1
+
+
+		# Engineering
+		chemical_research = 1
+		ww1_fortification1 = 1
+
+		# Industry
+	}
+}
+
+
+
+# Raymond Poincaré
+1913.2.18 = {
+	create_country_leader={ name = "Raymond Poincaré" desc=FRA_raymond_poincare_DESC picture="gfx/portraits/FRA/country_leaders/FRA_raymond_poincare.dds" expire="1935.1.1" ideology=liberalism traits={  } }
+}
+
+
+
+# 1914.1.1 = {
+# 	add_political_power = 1000
+# 	set_fuel_ratio = 1
+# 	oob = "FRA_1914"
+
+# 	add_to_faction = ENG # In 1914, United Kingdom and its Puppets are in the Entente
+# 	add_to_faction = CAN
+# 	add_to_faction = AST
+# 	add_to_faction = NZL
+# 	add_to_faction = OMA
+# 	add_to_faction = BHU
+# 	add_to_faction = NEP
+# 	add_to_faction = RAJ
+# 	add_to_faction = SAF
+
+
+# 	#-------------------------------------------------------
+# 	#							NF
+# 	#-------------------------------------------------------
+# 	if = { limit = { has_start_date < 1937.1.1 }
+# 		#Army
+# 		complete_national_focus = FRA_ww1_army_effort
+
+# 		# Air
+# 		complete_national_focus = FRA_ww1_aviation_effort
+
+# 		# Industry
+# 		complete_national_focus = FRA_ww1_industrial_effort
+# 		complete_national_focus = FRA_ww1_infrastructure_effort
+# 		complete_national_focus = FRA_ww1_airfield_expansion_1
+# 		complete_national_focus = FRA_ww1_construction_effort
+# 		complete_national_focus = FRA_ww1_production_effort
+# 		complete_national_focus = FRA_ww1_dockyard_effort_1
+
+# 		# Naval
+# 		complete_national_focus = FRA_ww1_naval_effort
+
+# 		#Political
+# 		complete_national_focus = FRA_ww1_political_effort
+# 		complete_national_focus = FRA_ww1_support_republic
+# 		complete_national_focus = FRA_ww1_democracy
+# 		complete_national_focus = FRA_ww1_freespeech
+# 		complete_national_focus = FRA_ww1_vivani
+
+# 		#Diplomatic
+# 		complete_national_focus = FRA_ww1_diplomatic_effort
+# 		complete_national_focus = FRA_ww1_triple_alliance
+# 		complete_national_focus = FRA_ww1_back_uk
+# 		complete_national_focus = FRA_ww1_assert_position_west
+# 		complete_national_focus = FRA_ww1_anti_ger
+# 		complete_national_focus = FRA_ww1_anti_ah
+# 		complete_national_focus = FRA_ww1_assert_position_east
+# 		complete_national_focus = FRA_ww1_anti_ottoman
+# 		complete_national_focus = FRA_ww1_support_romania
+# 		complete_national_focus = FRA_ww1_help_serbia
+# 		unlock_national_focus = FRA_ww1_agadir_crisis
+# 		complete_national_focus = FRA_ww1_bureau_colonies
+# 		complete_national_focus = FRA_ww1_ready_country
+# 	}
+# 	#-------------------------------------------------------
+
+
+# 	set_politics = {
+# 	    ruling_party = democratic
+# 	    last_election = "1910.4.30"
+# 	    election_frequency = 48
+# 	    elections_allowed = yes
+# 	}
+# 	set_popularities = {
+# 	    democratic = 85
+# 	    fascism = 2
+# 	    communism = 12
+# 	    neutrality = 1
+# 	}
+
+# 	add_ideas = {
+# 		FRA_ww1_Revanchism
+# 		
+# 		#FRA_disjointed_government
+# 		limited_conscription
+# 		#Franch_Staff 
+# 		partial_economic_mobilisation
+# 	}
+
+
+
+	
+# 	# Global Flags for 1914 Start Up
+
+# 	set_global_flag = albanian_revolt_1910
+# 	set_global_flag = kis_albanian_revolt_1911
+# 	set_global_flag = kis_northpole
+# 	set_global_flag = kis_machupicchu
+# 	set_global_flag = kis_massproduction
+# 	set_global_flag = kis_suffragettes
+# 	set_global_flag = kis_olympicgames
+# 	set_global_flag = kis_xinhaire
+# 	set_global_flag = kis_monalisastolen
+# 	set_global_flag = kis_king_death_george
+# 	set_global_flag = kis_titanic_sinked
+# 	set_global_flag = kis_south_africa_act
+# 	set_global_flag = kis_firstbalkanwar_victory
+# 	set_global_flag = kis_secondbalkanwar_victory
+# 	set_global_flag = kis_roland_garros
+# 	set_global_flag = kis_xinhaire_end
+
+# 	set_global_flag = kingdom_montenegro_proclaimed
+# 	set_global_flag = kis_start_1914
+# }
+
+
+###########################################################################################
+##################################  SECOND GREAT WAR    ###################################
+###########################################################################################
+
+1937.1.1 = {
+	set_political_power = 0
+	load_focus_tree = "france_2_focus"
+	oob = "FRA_1937"
+	set_stability = 0.7
+	set_war_support = 0.35
+	set_research_slots = 4 
+	
+	dismantle_faction = yes
+	create_faction = entente #refreshes entente
+	diplomatic_relation = { country = BEL  relation = guarantee  active = no }
+	
+
+	# Country Leaders
+	recruit_character = FRA_raymond_poincare
+	recruit_character = FRA_jean_de_lattre_de_tassigny
+
+	# Active Country Leader
+	recruit_character = FRA_charles_xi
+	promote_character = FRA_charles_xi
+
+	# Civil Advisors
+	recruit_character = FRA_zivony_peshkov
+	recruit_character = FRA_rene_massigli
+	recruit_character = FRA_leon_blum
+	recruit_character = FRA_felix_gouin
+	recruit_character = FRA_maurice_thorez
+	recruit_character = FRA_gaston_henry_haye
+	recruit_character = FRA_philippe_henriot
+	recruit_character = FRA_pierre_pucheu
+	recruit_character = FRA_jacques_duclos
+
+	# Military
+	recruit_character = FRA_alphonse_juin
+	recruit_character = FRA_maurice_gamelin
+	recruit_character = FRA_maxime_weygand
+	recruit_character = FRA_alphonse_georges
+	recruit_character = FRA_antoinemariebenoît_besson
+	recruit_character = FRA_charles_de_gaulle
+	recruit_character = FRA_philippe_leclerc
+	recruit_character = FRA_henri_giraud
+	recruit_character = FRA_charles_huntziger
+	recruit_character = FRA_gastonhenri_billotte
+	recruit_character = FRA_henry_freydenberg
+	recruit_character = FRA_rené_olry
+	recruit_character = FRA_françois_darlan
+	recruit_character = FRA_jeanmarie_charles_abrial
+	recruit_character = FRA_jeanpierre_esteva
+	recruit_character = FRA_renéÉmile_godfroy
+	recruit_character = FRA_jean_de_laborde
+	recruit_character = FRA_jean_harispe
+	recruit_character = FRA_philippe_fequant
+	recruit_character = FRA_jean_decoux
+	recruit_character = FRA_jean_marie_abrial
+	recruit_character = FRA_jean_marie_bergeret
+	recruit_character = FRA_marcel_gensoul
+	recruit_character = FRA_martial_valin
+	recruit_character = FRA_rene_emile_godfroy
+	recruit_character = FRA_joseph_vuillemin
+	recruit_character = FRA_charles_de_gaulle
+	recruit_character = FRA_robert_odic
+	recruit_character = FRA_jean_francois_jannekeyn
+	recruit_character = FRA_emile_muselier
+	recruit_character = FRA_alfred_heurtaux
+	recruit_character = FRA_rene_prioux
+
+
+
+	set_party_name = { 
+	    ideology = fascism
+	    long_name = FRA_action_francaise_long
+	    name = FRA_action_francaise
+	}
+
+	set_politics = {
+	    ruling_party = fascism
+	    last_election = "1930.11.5"
+	    election_frequency = 48
+	    elections_allowed = no
+	}
+	set_popularities = {
+	    democratic = 20
+	    neutrality = 10
+	    communism = 10
+	    fascism = 60
+	}
+
+	add_ideas = {
+		low_economic_mobilisation
+		FRA_german_menance
+		FRA_disgrace_of_ww1
+		limited_exports
+		#generic_bitter_losers
+	}
+
+	remove_ideas = {
+		FRA_ww1_Revanchism
+		
+		FRA_disjointed_government
+	}
+
+
+
+	### TECH ###
+	# full_modernize_tech_effect = yes
+	set_technology = {
+		# Infantry 
+		infantry_weapons1 = 1
+		ww2_motorised_infantry = 1
+
+		# Armor
+		basic_light_tank = 1
+
+		# Support
+		tech_engineers2 = 1
+		tech_recon2 = 1
+		tech_military_police = 1
+
+		# Naval
+		early_destroyer = 1
+		early_light_cruiser = 1
+		early_heavy_cruiser = 1
+		early_battleship = 1
+		basic_battleship = 1
+		early_submarine = 1
+
+		# Aircraft
+		#early_fighter = 1
+		fighter1 = 1
+		CAS1 = 1
+		ww1_transport_plane = 1
+		#early_bomber = 1
+
+		# Fortification
+		ww1_fortification3 = 1
+	}
+
+
+	if = {
+		limit = { not = { has_dlc = "Man the Guns" } }
+		### Ship Variants ###
+		create_equipment_variant = {
+			name = "630 Series"
+			type = submarine_1
+			upgrades = {
+				ship_reliability_upgrade = 1
+				sub_engine_upgrade = 1
+				sub_stealth_upgrade = 1
+				sub_torpedo_upgrade = 1
+			}
+			obsolete = yes
+		}
+
+		create_equipment_variant = {
+			name = "Redoutable Class"
+			type = submarine_1
+			upgrades = {
+				ship_reliability_upgrade = 2
+				sub_engine_upgrade = 2
+				sub_stealth_upgrade = 2
+				sub_torpedo_upgrade = 2
+			}
+			obsolete = yes
+		}
+
+		create_equipment_variant = {
+			name = "Chacal Class"
+			type = destroyer_1
+			upgrades = {
+				ship_torpedo_upgrade = 1
+				destroyer_engine_upgrade = 1
+				ship_ASW_upgrade = 1
+				ship_anti_air_upgrade = 1
+			}
+			obsolete = yes
+		}
+
+		create_equipment_variant = {
+			name = "Aigle & Vauquelin Class"
+			type = destroyer_1
+			upgrades = {
+				ship_torpedo_upgrade = 2
+				destroyer_engine_upgrade = 2
+				ship_ASW_upgrade = 2
+				ship_anti_air_upgrade = 2
+			}
+		}
+
+		create_equipment_variant = {
+			name = "Bretagne Class"
+			type = battleship_1
+			upgrades = {
+				ship_reliability_upgrade = 1
+				ship_armor_upgrade = 1
+				ship_gun_upgrade = 1
+			}
+		}
+	}
+}
