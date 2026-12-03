@@ -100,6 +100,9 @@ equipments = {
 			mid_2_custom_slot = {
 				required = no
 				allowed_module_categories = {
+					ship_light_battery
+					dp_light_battery
+					ship_light_medium_battery
 					ship_torpedo
 					ship_anti_air
 					ship_secondaries
@@ -108,7 +111,7 @@ equipments = {
 					ship_depth_charge
 				}
 			}
-			mid_1_custom_slot = mid_1_custom_slot
+			mid_1_custom_slot = mid_2_custom_slot
 		}
 		
 		default_modules = {
@@ -119,9 +122,9 @@ equipments = {
 		}
 
 		# stats
-		naval_range = 4500
+		naval_range = 4000
 		naval_speed = 21  # knots -- early cruisers were quite slow (engine upgrade will improve this)
-		fuel_consumption = 20 
+		fuel_consumption = 8 
 
 		reliability = 0.80
 		max_strength = 55
@@ -130,7 +133,7 @@ equipments = {
 		resources = {
 			steel = 2
 		}
-		build_cost_ic = 1400
+		build_cost_ic = 600
 	}
 
 
@@ -164,9 +167,9 @@ equipments = {
 		}
 		
 		# stats
-		naval_range = 5500
+		naval_range = 4400
 		naval_speed = 26  
-		fuel_consumption = 20 
+		fuel_consumption = 10 
 
 		reliability = 0.80
 		max_strength = 60
@@ -175,7 +178,7 @@ equipments = {
 		resources = {
 			steel = 2
 		}
-		build_cost_ic = 1650
+		build_cost_ic = 700
 	}
 
 
@@ -219,9 +222,9 @@ equipments = {
 		}
 
 		# stats
-		naval_range = 6000
+		naval_range = 5000
 		naval_speed = 27 
-		fuel_consumption = 20 
+		fuel_consumption = 13 
 
 		reliability = 0.80
 		max_strength = 67
@@ -230,7 +233,7 @@ equipments = {
 		resources = {
 			steel = 2
 		}
-		build_cost_ic = 1800
+		build_cost_ic = 850
 	}
 
 
@@ -264,7 +267,7 @@ equipments = {
 			fixed_ship_fire_control_system_slot = inherit
 			fixed_ship_battery_slot = {
 				required = yes
-				allowed_module_categories = { ship_medium_battery }
+				allowed_module_categories = { ship_light_medium_battery  ship_medium_battery }
 			}
 			
 			# custom
@@ -283,6 +286,8 @@ equipments = {
 			mid_2_custom_slot = {
 				required = no
 				allowed_module_categories = {
+					ship_light_medium_battery
+					ship_medium_battery
 					ship_torpedo
 					ship_anti_air
 					ship_secondaries
@@ -293,15 +298,15 @@ equipments = {
 				}
 			}
 			mid_1_custom_slot = mid_2_custom_slot
-			# front_1_custom_slot = {    # no front, crusiers didnt have superfiring turrets before 1908
-			# 	required = no
-			# 	allowed_module_categories = {
-			# 		ship_light_medium_battery
-			# 		ship_medium_battery
-			# 		ship_torpedo
-			# 		ship_anti_air
-			# 	}
-			# }
+			front_1_custom_slot = {    # no front, crusiers didnt have superfiring turrets before 1908
+				required = no
+				allowed_module_categories = {
+					ship_light_medium_battery
+					ship_medium_battery
+					ship_torpedo
+					ship_anti_air
+				}
+			}
 		}
 		
 		default_modules = {
