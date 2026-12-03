@@ -228,13 +228,22 @@ set_major = yes		#gotta make sure its a major
 
 		# Naval
 		ww1_destroyer1 = 1
-		ww1_light_cruiser1 = 1
-		ww1_heavy_cruiser1 = 1
+		ww1_smoke_generator = 1
+		ww1_cruiser1 = 1
 		ww1_battleship1 = 1
-		ww1_battleship2 = 1
-		ww1_battlecruiser0 = 1
+		ww1_battleship2 = 1  # ahead on super dreadnoughts
 		ww1_submarine1 = 1
+		ww1_ship_armor1 = 1
+		ww1_ship_armor2 = 1
+
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_heavy_battery_basic = 1  # ahead on heavy gun research
+		ww1_torpedo_tech_1 = 1
+		ww1_basic_fire_targetting = 1
+		ww1_basic_damage_control = 1
 		ww1_transport = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		chemical_research = 1
@@ -242,7 +251,194 @@ set_major = yes		#gotta make sure its a major
 
 		# Industry
 	}
+
+
+	#--------------- SHIP VARIANTS ----------------#
+	
+	# Dreadnoughts
+	create_equipment_variant = {   ## in production line when game begins
+		name = "Colossus / Orion Class"
+		type = ship_gw_hull_heavy_2
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_2
+			fixed_ship_armor_slot = ship_gw_armor_bb_1  
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			## todo - does it need fire control?  maybe
+			fixed_ship_battery_slot = ship_gw_heavy_battery_2
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_2
+			rear_2_custom_slot = ship_gw_heavy_battery_2
+			mid_2_custom_slot = ship_gw_torpedo_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+			front_1_custom_slot = ship_gw_heavy_sponsons_2
+		}
+	}
+	create_equipment_variant = {  # latest / fully deployed' dreadnought
+		name = "Dreadnought / Bellerophon / St. Vincent Class"
+		type = ship_gw_hull_heavy_1
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_bb_1  
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			rear_2_custom_slot = ship_gw_heavy_battery_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+			front_1_custom_slot = ship_gw_heavy_sponsons_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {
+		name = "King Edward / Lord Nelson Class"			# 'technically' a pre-dreadnought, however in size and armor basically a dreadnought
+		type = ship_gw_hull_heavy_1
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_bb_1  
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			rear_2_custom_slot = ship_gw_medium_sponsons_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+			front_1_custom_slot = ship_gw_medium_sponsons_1
+		}
+		obsolete = yes
+	}
+
+	# Pre-Dreadnoughts
+	create_equipment_variant = {
+		# all the pre-dreadnought classes were basically the same with 4 large guns and a ton of 3-6" guns
+		name = "Royal Soverign / Majestic / London Class"			
+		type = ship_gw_predreadnought_hull
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_bb_1  
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_2_custom_slot = ship_gw_torpedo_1 
+			mid_1_custom_slot = ship_gw_secondaries_1
+			
+		}
+		obsolete = yes
+	}
+	
+	# First-Class Cruisers
+	create_equipment_variant = {   # armored cruiser
+		name = "Devonshire Class Armored Cruiser"			
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1  
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_2_custom_slot = ship_gw_secondaries_1 
+			mid_1_custom_slot = ship_gw_torpedo_1 
+		}
+	}
+	create_equipment_variant = {   # armored cruiser
+		name = "Armored Cruiser"			
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1  
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_torpedo_1
+			mid_2_custom_slot = ship_gw_secondaries_1 
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+	create_equipment_variant = {   # protected cruiser
+		name = "Protected Cruiser"			
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_torpedo_1
+			mid_2_custom_slot = ship_gw_secondaries_1 
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+	
+	# Scout Cruisers
+	create_equipment_variant = {
+		name = "Scout Cruiser"			
+		type = ship_gw_hull_small_cruiser_1
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+
+	# Destroyers
+	create_equipment_variant = {
+		name = "Destroyer"			
+		type = ship_gw_hull_light_1
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+			mid_1_custom_slot = ship_gw_torpedo_1
+		}
+	}
+	create_equipment_variant = {
+		name = "Coastal Destroyer"			
+		type = ship_gw_hull_coastal_destroyer
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+		obsolete = yes
+	}
+
+	# Submarines
 }
+
+
+
+
+
+
 
 
 1910.6.1 = {

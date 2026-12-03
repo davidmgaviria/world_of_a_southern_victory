@@ -89,7 +89,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		
 		add_stats = {
-			lg_attack = 1
+			lg_attack = 1.2
 			build_cost_ic = 90	
 		}
 		multiply_stats = {
@@ -144,7 +144,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		
 		add_stats = {
-			lg_attack = 2
+			lg_attack = 1.8
 			build_cost_ic = 150			
 		}
 		
@@ -173,7 +173,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		
 		add_stats = {
-			lg_attack = 3.0
+			lg_attack = 2.3
 			build_cost_ic = 175	
 		}
 		#build_cost_resources = {
@@ -211,7 +211,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 
 		add_stats = {	
-			lg_attack = 4
+			lg_attack = 3
 			build_cost_ic = 300
 		}
 		multiply_stats = {
@@ -241,7 +241,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 
 		add_stats = {	
-			lg_attack = 5
+			lg_attack = 3.5
 			build_cost_ic = 350
 		}
 		multiply_stats = {
@@ -279,7 +279,7 @@ equipment_modules = {
 		
 		add_stats = {
 			
-			lg_attack = 6
+			lg_attack = 4
 			build_cost_ic = 375
 		}
 		multiply_stats = {
@@ -318,9 +318,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 		parent = ship_gw_light_medium_battery_3
 		add_stats = {
-			
-			lg_attack = 7.5
-			
+			lg_attack = 4.7
 			build_cost_ic = 425
 		}
 		multiply_stats = {
@@ -480,6 +478,88 @@ equipment_modules = {
 	}
 
 
+	########################################
+	#  MEDIUM 'Sponsons' (ie wing mounted')
+	########################################
+
+	ship_gw_medium_sponsons_1 = {
+		abbreviation = "msb"
+		category = ship_medium_sponsons
+		sfx = sfx_ui_sd_module_turret
+		add_equipment_type = capital_ship
+		add_stats = {
+			hg_attack = 9.0
+			build_cost_ic = 1050
+		}
+		multiply_stats = {
+			naval_speed = -0.07
+			max_strength = 0.6
+		}
+		add_average_stats = {
+			hg_armor_piercing = 22
+		}
+		#build_cost_resources = {
+			#steel = 1
+		#}
+
+		# forbid_module_categories = {
+		#     ship_light_medium_battery
+		#     dp_light_battery
+		#     ship_light_battery  
+		# }
+
+		# can_convert_from = {
+		# 	module_category = ship_light_battery
+		# 	convert_cost_ic = 400
+		# }
+		# can_convert_from = {
+		# 	module_category = ship_medium_battery
+		# 	convert_cost_ic = 400
+		# }
+		critical_parts = { damaged_heavy_guns }
+	}
+
+	
+	ship_gw_medium_sponsons_2 = {  # 1910
+		abbreviation = "sao"
+		category = ship_medium_sponsons
+		parent = ship_gw_medium_sponsons_1
+		sfx = sfx_ui_sd_module_turret
+
+		add_equipment_type = capital_ship
+		add_stats = {
+			hg_attack = 12.0
+			build_cost_ic = 1200
+		}
+		multiply_stats = {
+			naval_speed = -0.08
+			max_strength = 0.6
+		}
+		add_average_stats = {
+			hg_armor_piercing = 25
+		}
+		#build_cost_resources = {
+			#steel = 1
+		#}
+
+		forbid_module_categories = {
+		    ship_light_medium_battery
+		    dp_light_battery
+		    ship_light_battery  
+		}
+
+		can_convert_from = {
+			module_category = ship_medium_battery
+			convert_cost_ic = 600
+		}
+		can_convert_from = {
+			module = ship_medium_battery_1
+			convert_cost_ic = 500
+		}
+		critical_parts = { damaged_heavy_guns }
+	}
+
+
 	
 	########################################
 	#  Heavy Battery
@@ -493,7 +573,7 @@ equipment_modules = {
 		
 		add_stats = {
 			
-			hg_attack = 14
+			hg_attack = 10
 			build_cost_ic = 1550
 		}
 		multiply_stats = {
@@ -521,7 +601,7 @@ equipment_modules = {
 		add_equipment_type = capital_ship
 		
 		add_stats = {
-			hg_attack = 18
+			hg_attack = 14
 			build_cost_ic = 1650
 		}
 		multiply_stats = {
@@ -554,7 +634,7 @@ equipment_modules = {
 		add_equipment_type = capital_ship
 		
 		add_stats = {
-			hg_attack = 22
+			hg_attack = 18
 			build_cost_ic = 1750
 		}
 		multiply_stats = {
@@ -588,7 +668,7 @@ equipment_modules = {
 		
 		add_stats = {
 			
-			hg_attack = 26
+			hg_attack = 22
 			build_cost_ic = 1850
 			
 		}
@@ -655,15 +735,15 @@ equipment_modules = {
 	#  Twin Heavy Battery
 	########################################
 
-	ship_gw_twin_heavy_battery_1 = {
+	ship_gw_heavy_sponsons_1 = {
 		abbreviation = "ooo"
-		category = ship_twin_heavy_battery
+		category = ship_heavy_sponsons
 		sfx = sfx_ui_sd_module_turret
 		add_equipment_type = capital_ship
 		
 		add_stats = {
-			hg_attack = 24   # vanilla is 14 for 1
-			build_cost_ic = 2650   # 1550 for one gun vanilla 
+			hg_attack = 14   # vanilla is 14 for 1
+			build_cost_ic = 2950   # 1550 for one gun vanilla 
 		}
 		multiply_stats = {
 			naval_speed = -0.08
@@ -675,23 +755,23 @@ equipment_modules = {
 			#steel = 1
 		#}
 		can_convert_from = {
-			module_category = ship_twin_heavy_battery
+			module_category = ship_heavy_sponsons
 			convert_cost_ic = 900   # vanilla is 700 for one
 		}
 		critical_parts = { damaged_heavy_guns }
 	}
 
 
-	ship_gw_twin_heavy_battery_2 = {
+	ship_gw_heavy_sponsons_2 = {
 		abbreviation = "ooo"
-		category = ship_twin_heavy_battery
-		parent = ship_gw_twin_heavy_battery_1
+		category = ship_heavy_sponsons
+		parent = ship_gw_heavy_sponsons_1
 		sfx = sfx_ui_sd_module_turret
 		add_equipment_type = capital_ship
 		
 		add_stats = {
-			hg_attack = 18
-			build_cost_ic = 1650
+			hg_attack = 22
+			build_cost_ic = 2150
 		}
 		multiply_stats = {
 			naval_speed = -0.06
@@ -703,47 +783,47 @@ equipment_modules = {
 			#steel = 1
 		#}
 		can_convert_from = {
-			module_category = ship_twin_heavy_battery
+			module_category = ship_heavy_sponsons
 			convert_cost_ic = 900
 		}
 		can_convert_from = {
-			module = ship_gw_twin_heavy_battery_1
+			module = ship_gw_heavy_sponsons_1
 			convert_cost_ic = 600
 		}
 		critical_parts = { damaged_heavy_guns }
 	}
 
 
-	ship_gw_twin_heavy_battery_3 = {   # last one in 1913
-		abbreviation = "ooo"
-		category = ship_twin_heavy_battery
-		parent = ship_gw_twin_heavy_battery_2
-		sfx = sfx_ui_sd_module_turret
-		add_equipment_type = capital_ship
+	# ship_gw_twin_heavy_battery_3 = {   # last one in 1913
+	# 	abbreviation = "ooo"
+	# 	category = ship_heavy_sponsons
+	# 	parent = ship_gw_heavy_sponsons_2
+	# 	sfx = sfx_ui_sd_module_turret
+	# 	add_equipment_type = capital_ship
 		
-		add_stats = {
-			hg_attack = 22
-			build_cost_ic = 1750
-		}
-		multiply_stats = {
-			naval_speed = -0.07
-		}
-		add_average_stats = {
-			hg_armor_piercing = 40
-		}
-		#build_cost_resources = {
-			#steel = 1
-		#}
-		can_convert_from = {
-			module_category = ship_twin_heavy_battery
-			convert_cost_ic = 1200
-		}
-		can_convert_from = {
-			module = ship_gw_twin_heavy_battery_2
-			convert_cost_ic = 600
-		}
-		critical_parts = { damaged_heavy_guns }
-	}
+	# 	add_stats = {
+	# 		hg_attack = 22
+	# 		build_cost_ic = 1750
+	# 	}
+	# 	multiply_stats = {
+	# 		naval_speed = -0.07
+	# 	}
+	# 	add_average_stats = {
+	# 		hg_armor_piercing = 40
+	# 	}
+	# 	#build_cost_resources = {
+	# 		#steel = 1
+	# 	#}
+	# 	can_convert_from = {
+	# 		module_category = ship_heavy_sponsons
+	# 		convert_cost_ic = 1200
+	# 	}
+	# 	can_convert_from = {
+	# 		module = ship_gw_heavy_sponsons_2
+	# 		convert_cost_ic = 600
+	# 	}
+	# 	critical_parts = { damaged_heavy_guns }
+	# }
 
 
 
@@ -758,7 +838,7 @@ equipment_modules = {
 
 		
 		add_stats = {
-			lg_attack = 3
+			lg_attack = 2.5
 			build_cost_ic = 180
 		}
 		
@@ -784,7 +864,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 
 		add_stats = {
-			lg_attack = 4
+			lg_attack = 3
 			build_cost_ic = 240
 		}
 		multiply_stats = {
@@ -810,7 +890,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 
 		add_stats = {
-			lg_attack = 4
+			lg_attack = 3.7
 			build_cost_ic = 240
 		}
 		multiply_stats = {
@@ -835,7 +915,7 @@ equipment_modules = {
 		gfx = dp_secondary_battery_1
 		sfx = sfx_ui_sd_module_turret
 		add_stats = {
-			lg_attack = 2
+			lg_attack = 3
 			anti_air_attack = 1
 			build_cost_ic = 180
 		}
@@ -869,7 +949,7 @@ equipment_modules = {
 		gfx = dp_secondary_battery_2
 		sfx = sfx_ui_sd_module_turret
 		add_stats = {
-			lg_attack = 3
+			lg_attack = 3.7
 			anti_air_attack = 2
 			build_cost_ic = 240
 		}
@@ -1040,13 +1120,13 @@ equipment_modules = {
 	## Torpedo
 	#########################################
 
-	ship_gw_torpedo_1 = {
+	ship_gw_torpedo_1 = {      # early two twin-tube torpedo launchers
 		abbreviation = "sch"
 		category = ship_torpedo
 		sfx = sfx_ui_sd_module_turret
 
 		add_stats = {
-			torpedo_attack = 14
+			torpedo_attack = 8
 			build_cost_ic = 90
 		}
 		multiply_stats = {
@@ -1058,7 +1138,7 @@ equipment_modules = {
 		critical_parts = { damaged_torpedoes jammed_torpedo }
 	}
 
-	ship_gw_torpedo_2 = {
+	ship_gw_torpedo_2 = {    # twin two triple-tube torpedo launchers
 		abbreviation = "sci"
 		category = ship_torpedo
 		parent = ship_gw_torpedo_1
@@ -1066,7 +1146,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 
 		add_stats = {
-			torpedo_attack = 18
+			torpedo_attack = 14
 			build_cost_ic = 120
 		}
 		multiply_stats = {
@@ -1092,7 +1172,7 @@ equipment_modules = {
 	}
 
 
-	ship_gw_torpedo_3 = {
+	ship_gw_torpedo_3 = {      # three triple-tube torpedo launchers
 		abbreviation = "sci"
 		category = ship_torpedo
 		parent = ship_gw_torpedo_2
@@ -1100,7 +1180,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 
 		add_stats = {
-			torpedo_attack = 24
+			torpedo_attack = 20
 			naval_torpedo_hit_chance_factor = 0.01
 			build_cost_ic = 120
 		}
@@ -1127,15 +1207,15 @@ equipment_modules = {
 	}
 
 
-	ship_gw_torpedo_sub_1 = {  # early torpedos were trash
+	ship_gw_torpedo_sub_1 = { 
 		abbreviation = "scfl"
 		category = ship_torpedo_sub
 		sfx = sfx_ui_sd_module_turret
 
 		add_stats = {
-			torpedo_attack = 10
+			torpedo_attack = 10   # original subs sucked
 			build_cost_ic = 80
-			naval_torpedo_hit_chance_factor = -0.005
+			naval_torpedo_hit_chance_factor = -0.12   # roll this into the hull actually
 		}
 		multiply_stats = {
 			naval_speed = -0.01			
@@ -1156,7 +1236,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 
 		add_stats = {
-			torpedo_attack = 14
+			torpedo_attack = 16
 			build_cost_ic = 100
 		}
 		multiply_stats = {

@@ -1,51 +1,49 @@
 equipments = {
-
+	
+	
 	ship_hull_cruiser = {
 		year = 1900
 		is_archetype = yes
 		is_buildable = no
 		type = screen_ship
 		interface_category = interface_category_screen_ships
-		#alias = light_cruiser
+		#alias = heavy_cruiser
 		priority = 1900
 
 		module_slots = {
-			fixed_ship_battery_slot = {
+			fixed_ship_engine_slot = {
 				required = yes
-				allowed_module_categories = { ship_light_battery dp_light_battery ship_light_medium_battery ship_medium_battery }
-			}
-			fixed_ship_fire_control_system_slot = {
-				required = yes
-				allowed_module_categories = { ship_fire_control_system }
+				allowed_module_categories = { cruiser_ship_engine }
 			}
 			fixed_ship_radar_slot = {
 				required = no
 				allowed_module_categories = { ship_sonar }
 			}
-			fixed_ship_engine_slot = {
+			fixed_ship_anti_air_slot = {
+				required = no
+				allowed_module_categories = { ship_anti_air }
+			}
+			fixed_ship_fire_control_system_slot = {
+				required = no
+				allowed_module_categories = { ship_fire_control_system }
+			}
+			fixed_ship_battery_slot = {
 				required = yes
-				allowed_module_categories = { cruiser_ship_engine }
-			}
-			fixed_ship_secondaries_slot = {
-				required = no
-				allowed_module_categories = { ship_secondaries ship_dp_secondaries }
-			}
-			fixed_ship_armor_slot = {
-				required = no
-				allowed_module_categories = { ship_cruiser_armor }	
+				allowed_module_categories = { }  # modules listed per class
 			}
 		}
 		
 		module_count_limit = {
 			category = ship_sonar
-			count < 2
+			count < 2 
 		}
 		
 		default_modules = {
-			fixed_ship_battery_slot = empty
-			fixed_ship_fire_control_system_slot = empty
-			fixed_ship_radar_slot = empty
 			fixed_ship_engine_slot = cruiser_ship_engine_1
+			fixed_ship_radar_slot = empty
+			fixed_ship_anti_air_slot = empty
+			fixed_ship_fire_control_system_slot = empty
+			fixed_ship_battery_slot = empty
 		}
 		
 		# class wide stats
@@ -60,63 +58,73 @@ equipments = {
 	}
 
 
-	## Hull for all cruisers pre-1910, protected vs armored is determined by armor scheme and guns
-	ship_gw_hull_cruiser_1 = {
+	# ----------------------------------------------------------------------------- #
+	# ------------------------ 'Flotilla / Small Cruiser' ------------------------- #
+	# ----------------------------------------------------------------------------- #
+	# represents small protected cruise, scout cruisers, and later small 'light' cruisers
+	
+	## Represnts pre-1900 protected cruisers as well as scout cruisers
+	ship_gw_hull_small_cruiser_1 = {
 		abbreviation = "hba"
-		year = 1900
+		year = 1895
 		visual_level = 0
 		archetype = ship_hull_cruiser
 		priority = 1900
 		
 		module_slots = {
-			fixed_ship_battery_slot = inherit
-			fixed_ship_fire_control_system_slot = inherit
-			fixed_ship_radar_slot = inherit
 			fixed_ship_engine_slot = inherit
-			fixed_ship_secondaries_slot = inherit
-			fixed_ship_armor_slot = inherit
-			# custom
-			mid_1_custom_slot = {
+			fixed_ship_radar_slot = inherit
+			fixed_ship_anti_air_slot = inherit
+			fixed_ship_torpedo_slot = {
 				required = no
-				allowed_module_categories = {
-					ship_torpedo
-					ship_light_battery
-					dp_light_battery
-					ship_light_medium_battery
-					ship_medium_battery
-					ship_secondaries
-					ship_dp_secondaries
-					ship_mine_layer
-				}
+				allowed_module_categories = { ship_torpedo }
 			}
-			mid_2_custom_slot = mid_1_custom_slot
+			fixed_ship_fire_control_system_slot = inherit
+			fixed_ship_battery_slot = {
+				required = yes
+				allowed_module_categories = { ship_light_battery dp_light_battery ship_light_medium_battery }
+			}
+			# custom
 			rear_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
 					ship_light_battery
 					dp_light_battery
 					ship_light_medium_battery
-					ship_medium_battery
+					ship_torpedo
+					ship_anti_air
 					ship_mine_layer
 					ship_depth_charge
 				}
 			}
+			mid_2_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_torpedo
+					ship_anti_air
+					ship_secondaries
+					ship_dp_secondaries
+					ship_mine_layer
+					ship_depth_charge
+				}
+			}
+			mid_1_custom_slot = mid_1_custom_slot
 		}
 		
 		default_modules = {
 			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
-			mid_1_custom_slot = empty
-			mid_2_custom_slot = empty
 			rear_1_custom_slot = empty
+			mid_2_custom_slot = empty
+			mid_1_custom_slot = empty
 		}
 
 		# stats
 		naval_range = 4500
-		naval_speed = 21  # knots -- early cruisers were quite slow
+		naval_speed = 21  # knots -- early cruisers were quite slow (engine upgrade will improve this)
 		fuel_consumption = 20 
 
 		reliability = 0.80
-		max_strength = 85
+		max_strength = 55
 		manpower = 450
 		
 		resources = {
@@ -126,39 +134,42 @@ equipments = {
 	}
 
 
-	## 1910 cruiser hull
-	ship_gw_hull_cruiser_2 = {
+	## Early 'light cruiser' hulls with steam engines
+	ship_gw_hull_small_cruiser_2 = {
 		abbreviation = "hbb"
-		year = 1936
+		year = 1910
 		visual_level = 1
 		archetype = ship_hull_cruiser
 		priority = 1900
-		parent = ship_gw_hull_cruiser_1
+		parent = ship_gw_hull_small_cruiser_1
 
 		module_slots = {
-			fixed_ship_battery_slot = inherit
-			fixed_ship_fire_control_system_slot = inherit
-			fixed_ship_radar_slot = inherit
 			fixed_ship_engine_slot = inherit
-			fixed_ship_secondaries_slot = inherit
-			fixed_ship_armor_slot = inherit
+			fixed_ship_radar_slot = inherit
+			fixed_ship_anti_air_slot = inherit
+			fixed_ship_torpedo_slot = inherit
+			fixed_ship_fire_control_system_slot = inherit
+			fixed_ship_battery_slot = inherit
 			# custom
-			mid_1_custom_slot = inherit
-			mid_2_custom_slot = mid_1_custom_slot
 			rear_1_custom_slot = inherit
+			mid_2_custom_slot = inherit
+			mid_1_custom_slot = inherit
 		}
 		
 		default_modules = {
 			fixed_ship_engine_slot = cruiser_gw_ship_engine_2
+			rear_1_custom_slot = empty
+			mid_2_custom_slot = empty
+			mid_1_custom_slot = empty
 		}
 		
 		# stats
 		naval_range = 5500
-		naval_speed = 26  # knots -- early cruisers were quite slow
+		naval_speed = 26  
 		fuel_consumption = 20 
 
 		reliability = 0.80
-		max_strength = 100
+		max_strength = 60
 		manpower = 500
 		
 		resources = {
@@ -168,49 +179,52 @@ equipments = {
 	}
 
 
-	## Wartime hulls
-	ship_gw_hull_cruiser_3 = {
+	## Improved 'light cruisers'; large in size so +1 slot
+	ship_gw_hull_small_cruiser_3 = {
 		abbreviation = "hbb"
 		year = 1915
 		visual_level = 1
 		archetype = ship_hull_cruiser
 		priority = 1900
-		parent = ship_gw_hull_cruiser_2
+		parent = ship_gw_hull_small_cruiser_2
 
 		module_slots = {
-			fixed_ship_battery_slot = inherit
-			fixed_ship_fire_control_system_slot = inherit
-			fixed_ship_radar_slot = inherit
 			fixed_ship_engine_slot = inherit
-			fixed_ship_secondaries_slot = inherit
-			fixed_ship_armor_slot = inherit
+			fixed_ship_radar_slot = inherit
+			fixed_ship_anti_air_slot = inherit
+			fixed_ship_fire_control_system_slot = inherit
+			fixed_ship_torpedo_slot = inherit
+			fixed_ship_battery_slot = inherit
 			# custom
+			rear_1_custom_slot = inherit
+			mid_2_custom_slot = inherit
+			mid_1_custom_slot = inherit
 			front_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
-					ship_light_battery
-					dp_light_battery
 					ship_light_medium_battery
 					ship_medium_battery
+					ship_torpedo
+					ship_anti_air
 				}
 			}
-			mid_1_custom_slot = inherit
-			mid_2_custom_slot = mid_1_custom_slot
-			rear_1_custom_slot = inherit
 		}
 		
 		default_modules = {
 			fixed_ship_engine_slot = cruiser_gw_ship_engine_3
+			rear_1_custom_slot = empty
+			mid_2_custom_slot = empty
+			mid_1_custom_slot = empty
 			front_1_custom_slot = empty
 		}
 
 		# stats
 		naval_range = 6000
-		naval_speed = 28  # knots -- early cruisers were quite slow
+		naval_speed = 27 
 		fuel_consumption = 20 
 
 		reliability = 0.80
-		max_strength = 120
+		max_strength = 67
 		manpower = 550
 		
 		resources = {
@@ -218,49 +232,98 @@ equipments = {
 		}
 		build_cost_ic = 1800
 	}
+
+
+
+	# ----------------------------------------------------------------------------- #
+	# ---------------------- 'First-Class / Large Cruiser' ------------------------ #
+	# ----------------------------------------------------------------------------- #
+	# represents the larger protected cruisers and armored of 1890-1910, uses 'cruiser' hull as roughly the same size
+
+
+	## Represents all 'large' protected cruisers of 1890 and the armored cruisers after -- main seperation is the armor belt
+	ship_gw_hull_large_cruiser_1 = {
+		abbreviation = "hba"
+		year = 1900
+		visual_level = 0
+		archetype = ship_hull_cruiser
+		priority = 1900
+		
+		module_slots = {
+			fixed_ship_engine_slot = inherit
+			fixed_ship_armor_slot = {
+				required = no   # armor isnt required, depends on whether protected or armored
+				allowed_module_categories = { ship_cruiser_armor }	
+			}
+			fixed_ship_radar_slot = inherit
+			fixed_ship_anti_air_slot = inherit
+			fixed_ship_secondaries_slot = {
+				required = no
+				allowed_module_categories = { ship_secondaries ship_dp_secondaries }
+			}
+			fixed_ship_fire_control_system_slot = inherit
+			fixed_ship_battery_slot = {
+				required = yes
+				allowed_module_categories = { ship_medium_battery }
+			}
+			
+			# custom
+			rear_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_light_medium_battery
+					ship_medium_battery
+					ship_torpedo
+					ship_anti_air
+					ship_mine_layer
+					ship_depth_charge
+					ship_seaplane_support
+				}
+			}
+			mid_2_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_torpedo
+					ship_anti_air
+					ship_secondaries
+					ship_dp_secondaries
+					ship_mine_layer
+					ship_depth_charge
+					ship_seaplane_support
+				}
+			}
+			mid_1_custom_slot = mid_2_custom_slot
+			# front_1_custom_slot = {    # no front, crusiers didnt have superfiring turrets before 1908
+			# 	required = no
+			# 	allowed_module_categories = {
+			# 		ship_light_medium_battery
+			# 		ship_medium_battery
+			# 		ship_torpedo
+			# 		ship_anti_air
+			# 	}
+			# }
+		}
+		
+		default_modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			rear_1_custom_slot = empty
+			mid_2_custom_slot = empty
+			mid_1_custom_slot = empty
+			front_1_custom_slot = empty
+		}
+
+		# stats
+		naval_range = 4500
+		naval_speed = 21  # knots -- early cruisers were quite slow
+		fuel_consumption = 20 
+
+		reliability = 0.80
+		max_strength = 90
+		manpower = 450
+		
+		resources = {
+			steel = 2
+		}
+		build_cost_ic = 1400
+	}
 }
-
-	# ## Post-war hulls
-	# ship_gw_hul_cruiser_4 = {
-	# 	abbreviation = "hbb"
-	# 	year = 1918
-	# 	visual_level = 1
-	# 	archetype = ship_hull_cruiser
-	# 	priority = 1900
-	# 	parent = ship_gw_hul_cruiser_3
-
-	# 	module_slots = {
-	# 		fixed_ship_battery_slot = inherit
-	# 		fixed_ship_fire_control_system_slot = inherit
-	# 		fixed_ship_radar_slot = inherit
-	# 		fixed_ship_engine_slot = inherit
-	# 		fixed_ship_secondaries_slot = inherit
-	# 		fixed_ship_armor_slot = inherit
-	# 		# custom
-	# 		front_1_custom_slot = inherit
-	# 		mid_1_custom_slot = inherit
-	# 		mid_2_custom_slot = mid_1_custom_slot
-	# 		rear_1_custom_slot = inherit
-	# 	}
-		
-	# 	default_modules = {
-	# 		fixed_ship_engine_slot = cruiser_gw_ship_engine_4
-	# 		front_1_custom_slot = empty
-	# 	}
-
-	# 	naval_speed = 27
-	# 	reliability = 0.80
-	# 	naval_range = 2500
-	# 	max_strength = 100		
-	# 	fuel_consumption = 20
-		
-	# 	build_cost_ic = 1800
-	# 	resources = {
-	# 		steel = 1
-	# 	}
-	# 	manpower = 600
-
-	# 	naval_supremacy_factor = 2.3
-	# }
-
-#}
