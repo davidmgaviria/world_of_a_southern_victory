@@ -1354,9 +1354,10 @@ equipment_modules = {
 	## Armor
 	##################################
 
-	## Battleship Armor
-	# pre 1900 armor
-	ship_gw_armor_bb_1 = { 
+	## --- Battleship Armor
+
+	# sub-11" pre-dreadnought armor  (pre-1900)
+	ship_gw_armor_bb_0 = { 
 		abbreviation = "sde"
 		category = ship_heavy_armor
 		gfx = ship_armor_thick_1
@@ -1371,7 +1372,7 @@ equipment_modules = {
 			steel = 1
 		}
 		add_stats = {
-			armor_value = 30
+			armor_value = 24
 			naval_torpedo_enemy_critical_chance_factor = -0.1
 			naval_torpedo_damage_reduction_factor = 0.1
 		}
@@ -1382,10 +1383,11 @@ equipment_modules = {
 		}
 	}
 
-	# 1905 'dreadnought' armor
-	ship_gw_armor_bb_2 = {
+	# 11" dreadnought armor (1905)
+	ship_gw_armor_bb_1 = {
 		abbreviation = "sde"
 		category = ship_heavy_armor
+		parent = ship_gw_armor_bb_0
 		gfx = ship_armor_thick_1
 		
 		multiply_stats = {
@@ -1409,12 +1411,13 @@ equipment_modules = {
 		}
 	}
 
-	# 1913 improved armor
-	ship_gw_armor_bb_3 = {
+	# 12" battleship belt armor (1910)
+	ship_gw_armor_bb_2 = {
 		abbreviation = "sdg"
 		category = ship_heavy_armor
+		parent = ship_gw_armor_bb_1
 		gfx = ship_armor_thick_2
-		parent = ship_gw_armor_bb_2
+		
 		multiply_stats = {
 			build_cost_ic = 0.33
 			naval_speed = -0.20
@@ -1434,35 +1437,36 @@ equipment_modules = {
 		}	
 	}
 
-	# 1916 advanced armor
-	ship_gw_armor_bb_4 = {
-		abbreviation = "sdi"
-		category = ship_heavy_armor
-		gfx = ship_armor_thick_3
-		parent = ship_gw_armor_bb_3
-		multiply_stats = {
-			build_cost_ic = 0.36
-			naval_speed = -0.22
-			max_strength = 0.175
-		}
-		build_cost_resources = {
-			steel = 1
-			chromium = 1
-		}
-		add_stats = {
-			armor_value = 40
-			naval_torpedo_enemy_critical_chance_factor = -0.2
-			naval_torpedo_damage_reduction_factor = 0.2
-		}
-		dismantle_cost_ic = 7500
-		can_convert_from = {
-			module_category = ship_heavy_armor
-			convert_cost_ic = 7500
-		}
-	}
+	# # 1916 advanced armor
+	# ship_gw_armor_bb_3 = {
+	# 	abbreviation = "sdi"
+	# 	category = ship_heavy_armor
+	#	parent = ship_gw_armor_bb_2
+	# 	gfx = ship_armor_thick_3
 	
-	## Battlecruiser Armor
-	# 1905 armor
+	# 	multiply_stats = {
+	# 		build_cost_ic = 0.36
+	# 		naval_speed = -0.22
+	# 		max_strength = 0.175
+	# 	}
+	# 	build_cost_resources = {
+	# 		steel = 1
+	# 		chromium = 1
+	# 	}
+	# 	add_stats = {
+	# 		armor_value = 40
+	# 		naval_torpedo_enemy_critical_chance_factor = -0.2
+	# 		naval_torpedo_damage_reduction_factor = 0.2
+	# 	}
+	# 	dismantle_cost_ic = 7500
+	# 	can_convert_from = {
+	# 		module_category = ship_heavy_armor
+	# 		convert_cost_ic = 7500
+	# 	}
+	# }
+	
+	## ---- Battlecruiser Armor
+	# 6" battlecruiser armor  (1905)
 	ship_gw_armor_bc_1 = {
 		abbreviation = "sdf"
 		category = ship_heavy_armor
@@ -1484,7 +1488,7 @@ equipment_modules = {
 		}
 	}
 
-	# 1913 improved / thicker armor
+	# 9" battlecruiser armor (1910)
 	ship_gw_armor_bc_2 = {
 		abbreviation = "sdh"
 		category = ship_heavy_armor
@@ -1509,34 +1513,34 @@ equipment_modules = {
 		}
 	}
 
-	ship_gw_armor_bc_3 = {  
-		abbreviation = "sdj"
-		category = ship_heavy_armor
-		gfx = ship_armor_3
-		parent = ship_gw_armor_bc_2
-		multiply_stats = {
-			build_cost_ic = 0.15
-			#naval_speed = -0.07
-			max_strength = 0.10
-		}
-		build_cost_resources = {
-			steel = 1
-			chromium = 1
-		}
-		add_stats = {
-			armor_value = 34
-			naval_torpedo_enemy_critical_chance_factor = -0.15
-			naval_torpedo_damage_reduction_factor = 0.2
-		}
-		dismantle_cost_ic = 6200
-		can_convert_from = {
-			module_category = ship_heavy_armor
-			convert_cost_ic = 6200
-		}
-	}
+	# ship_gw_armor_bc_3 = {  
+	# 	abbreviation = "sdj"
+	# 	category = ship_heavy_armor
+	# 	gfx = ship_armor_3
+	# 	parent = ship_gw_armor_bc_2
+	# 	multiply_stats = {
+	# 		build_cost_ic = 0.15
+	# 		#naval_speed = -0.07
+	# 		max_strength = 0.10
+	# 	}
+	# 	build_cost_resources = {
+	# 		steel = 1
+	# 		chromium = 1
+	# 	}
+	# 	add_stats = {
+	# 		armor_value = 34
+	# 		naval_torpedo_enemy_critical_chance_factor = -0.15
+	# 		naval_torpedo_damage_reduction_factor = 0.2
+	# 	}
+	# 	dismantle_cost_ic = 6200
+	# 	can_convert_from = {
+	# 		module_category = ship_heavy_armor
+	# 		convert_cost_ic = 6200
+	# 	}
+	# }
 
-	## 'Heavy' Cruiser Armor
-	## early armor (6")
+	## ---- 'Heavy' Cruiser Armor
+	# 6" armored cruiser armor  (pree-1900)
 	ship_gw_armor_cruiser_1 = { 
 		abbreviation = "sdl"
 		category = ship_cruiser_armor
@@ -1631,7 +1635,7 @@ equipment_modules = {
 		
 		add_stats = {
 			#naval_speed = 5
-			fuel_consumption = 7
+			fuel_consumption = 5
 			#build_cost_ic = 90
 		}
 		
@@ -1656,7 +1660,7 @@ equipment_modules = {
 		
 		add_stats = {
 			#naval_speed = 5
-			fuel_consumption = 8
+			fuel_consumption = 7
 			#build_cost_ic = 120
 		}
 		
@@ -1706,14 +1710,38 @@ equipment_modules = {
 
 
 	## Cruiser Engines
-	cruiser_gw_ship_engine_1 = {
+	cruiser_gw_ship_engine_0 = {
 		abbreviation = "sbv"
 		category = cruiser_ship_engine
 		sfx = sfx_ui_sd_module_engine
 
 		add_stats = {
 			#naval_speed = 5
-			fuel_consumption = 12
+			fuel_consumption = 10
+			#build_cost_ic = 400
+		}
+		
+		multiply_stats = {
+			naval_speed = 0.2
+			build_cost_ic = 0.1
+		}
+		
+		can_convert_from = {
+			module_category = cruiser_ship_engine
+			convert_cost_ic = 2000
+		}
+	}
+
+
+	cruiser_gw_ship_engine_1 = {
+		abbreviation = "sbv"
+		category = cruiser_ship_engine
+		parent = cruiser_gw_ship_engine_0
+		sfx = sfx_ui_sd_module_engine
+
+		add_stats = {
+			#naval_speed = 5
+			fuel_consumption = 13
 			#build_cost_ic = 400
 		}
 		

@@ -23,7 +23,7 @@ set_major = yes		#gotta make sure its a major
 
 1910.1.1 = {
 	oob = "RUS_1910"
-	#set_naval_oob = "RUS_1910_naval_mtg"
+	set_naval_oob = "RUS_1910_naval_mtg"
 	load_focus_tree = russia_focus
 
 	# National Morale
@@ -177,12 +177,22 @@ set_major = yes		#gotta make sure its a major
 
 		# Naval
 		ww1_destroyer1 = 1
-		ww1_destroyer2 = 1
-		ww1_light_cruiser1 = 1
-		ww1_heavy_cruiser1 = 1
+		ww1_smoke_generator = 1
+		ww1_cruiser1 = 1
 		ww1_battleship1 = 1
+		ww1_battleship2 = 1  # superdreadnought tech
 		ww1_submarine1 = 1
+		ww1_ship_armor1 = 1
+		ww1_ship_armor2 = 1
+
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_heavy_battery_basic = 1   # superdreadnought tech
+		ww1_torpedo_tech_1 = 1
+		ww1_basic_fire_targetting = 1
+		ww1_basic_damage_control = 1  
 		ww1_transport = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		chemical_research = 1
@@ -190,6 +200,251 @@ set_major = yes		#gotta make sure its a major
 
 		# Industry
 	}
+
+	#--------------- SHIP VARIANTS ----------------#
+
+		# Pre-dreadnoughts (in service)
+	create_equipment_variant = {   # Tsesarevich, Slava, Panteleimon, Tri Sviatitelia: 4 x 12" (2 twin), 8-16 x 6", 4-6 tubes, 16-18 kn
+		name = "Tsesarevich / Tri Sviatitelia Class"
+		type = ship_gw_predreadnought_hull
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Dvenadsat Apostolov: 4 x 12" (2 twin), 4 x 6"; Rostislav: 4 x 10" (2 twin), 8 x 6"; 14-16 kn
+		name = "Dvenadsat Apostolov / Rostislav Class"
+		type = ship_gw_predreadnought_hull
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+		obsolete = yes
+	}
+
+	# Production line only
+	create_equipment_variant = {   # Evstafi, Ioann Zlatoust: 4 x 12" (2 twin), 4 x 8" (2 twin, wings), 8-12 x 6", ~16 kn
+		name = "Evstafi Class"
+		type = ship_gw_predreadnought_hull
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_medium_sponsons_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+		#obsolete = yes
+	}
+	create_equipment_variant = {   # Andrei Pervozvanny, Imperator Pavel I: 4 x 12" (2 twin), 14 x 8" (4 twin + 6 single), 12 x 4.7", ~18 kn
+		name = "Andrei Pervozvanny Class"
+		type = ship_gw_hull_heavy_1
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			rear_2_custom_slot = ship_gw_medium_sponsons_1
+			mid_1_custom_slot = ship_gw_medium_sponsons_1
+			front_1_custom_slot = ship_gw_medium_sponsons_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+		#obsolete = yes
+	}
+	create_equipment_variant = {   # Gangut, Poltava, Petropavlovsk, Sevastopol: 12 x 12" (4 triple), 16 x 4.7", 4 tubes, ~23 kn turbines
+		name = "Gangut Class"
+		type = ship_gw_hull_heavy_2
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_2
+			fixed_ship_armor_slot = ship_gw_armor_bb_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			rear_2_custom_slot = ship_gw_heavy_battery_1
+			front_1_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+
+		# Armored cruisers
+	create_equipment_variant = {   # Rurik: 4 x 254 mm (10"), 8 x 203 mm (8"), 20 x 120 mm (4.7"), ~21 kn
+		name = "Rurik Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			front_1_custom_slot = ship_gw_secondaries_1
+			mid_1_custom_slot = ship_gw_medium_sponsons_1
+			mid_2_custom_slot = ship_gw_medium_sponsons_1
+		}
+	}
+	create_equipment_variant = {   # Rossia, Gromoboi: 4 x 203 mm (8"), 16-22 x 152 mm (6"), ~20 kn
+		name = "Rossia / Gromoboi Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Bayan, Admiral Makarov, Pallada: 2 x 203 mm (8"), 8 x 152 mm (6"), 22 x 75 mm (3"), ~21 kn
+		name = "Bayan Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+		}
+	}
+
+	# Protected cruisers
+	create_equipment_variant = {   # Aurora, Diana: 8 x 152 mm (6"), 24 x 75 mm (3"), ~19 kn
+		name = "Pallada Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Bogatyr, Oleg, Kagul, Pamiat Merkuria, Askold: 12 x 152 mm (6"), 12 x 75 mm (3"), ~23 kn
+		name = "Bogatyr / Askold Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+		}
+		obsolete = yes
+	}
+
+	# Light cruisers
+	create_equipment_variant = {   # Zhemchug: 6 x 120 mm (4.7"), ~24 kn; Almaz: 7 x 120 mm (4.7"), ~19 kn
+		name = "Zhemchug / Almaz Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+		obsolete = yes
+	}
+
+		# Destroyers
+	create_equipment_variant = {   # Sokol (19), Burakov (11), Buinyi (4), Kit (3), Groznyi (2): 220-450 t, 1 x 75 mm (3") plus 3-pdrs, 15" (381 mm) tubes
+		name = "Sokol / Boiki Class Early Destroyer"
+		type = ship_gw_hull_coastal_destroyer
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Pushchin (9), Zverev (10), Deyatelnyi (8): 350-450 t, 2 x 75 mm (3") assumed
+		name = "Pushchin / Zverev Class Destroyer"
+		type = ship_gw_hull_light_1
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+	}
+	create_equipment_variant = {   # Ukraina (8), Emir Bukharsky (4), Vsadnik (4), Okhotnik (4), Shestakov (4): 570-750 t, 2 x 75 mm (3"); Shestakov 120 mm (4.7")
+		name = "Ukraina / Okhotnik Class Destroyer"
+		type = ship_gw_hull_light_1
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+			mid_1_custom_slot = ship_gw_light_battery_1
+		}
+	}
+
+	# Submarines
+	create_equipment_variant = {   # Delfin, Kasatka class (6), Som, Osetr, Karp, Karas, Pochtovy, Minoga: 2-4 x 450 mm (17.7") torpedoes, mostly in external drop collars
+		name = "Kasatka / Karp Class Submarine"
+		type = ship_gw_hull_coastal_sub_1
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = sub_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_sub_1
+		}
+	}
+
+
 }
 
 

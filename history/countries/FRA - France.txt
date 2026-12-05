@@ -13,7 +13,7 @@ set_major = yes		#gotta make sure its a major
 
 1910.1.1 = {
 	oob = "FRA_1910"
-	#set_naval_oob = "FRA_1910_naval_mtg"  
+	set_naval_oob = "FRA_1910_naval_mtg"  
 	load_focus_tree = france_focus
 
 	# National Morale
@@ -154,13 +154,21 @@ set_major = yes		#gotta make sure its a major
 
 		# Naval
 		ww1_destroyer1 = 1
-		ww1_light_cruiser1 = 1
-		ww1_heavy_cruiser1 = 1
+		ww1_smoke_generator = 1
+		ww1_cruiser1 = 1
 		ww1_battleship1 = 1
-		ww1_battleship2 = 1
-		ww1_battlecruiser0 = 1
+		ww1_battleship2 = 1  # france had justtt gotten super dreadnought tech (first one laid down sept 1910)
 		ww1_submarine1 = 1
+		ww1_ship_armor1 = 1
+		ww1_ship_armor2 = 1
+
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_basic_fire_targetting = 1
+		ww1_basic_damage_control = 1
 		ww1_transport = 1
+		ww1_naval_mine = 1
 
 
 		# Engineering
@@ -169,126 +177,314 @@ set_major = yes		#gotta make sure its a major
 
 		# Industry
 	}
+
+	#--------------- SHIP VARIANTS ----------------#
+
+	# France loved to do random bullshit with its ships so LOTS of variants
+	## for france, lvl1 heavy guns = 12" (used from before 1900); lvl2 reserved for improved dreadnought guns
+
+	# # Dreadnoughts (production line only, 1913 completions)
+	# create_equipment_variant = {   # Courbet class (4): 12 x 305 mm (12") (6 twin), 22 x 138.6 mm (5.5"), 4 x 450 mm (17.7") tubes, ~21 kn turbines
+	# 	name = "Courbet Class"
+	# 	type = ship_gw_hull_heavy_2
+	# 	#name_group = FRA_SS_HISTORICAL
+	# 	parent_version = 0
+	# 	modules = {
+	# 		fixed_ship_engine_slot = heavy_gw_ship_engine_2             # Parsons turbines
+	# 		fixed_ship_armor_slot = ship_gw_armor_bb_1
+	# 		fixed_ship_secondaries_slot = ship_gw_secondaries_1         # 22 x 138.6 mm (5.5") = two slots (fixed + mid_1)
+	# 		fixed_ship_battery_slot = ship_gw_heavy_battery_1           # fore superfiring pair
+	# 		# custom
+	# 		rear_1_custom_slot = ship_gw_heavy_battery_1                # aft superfiring pair
+	# 		rear_2_custom_slot = ship_gw_heavy_sponsons_1               # wing turrets
+	# 		front_1_custom_slot = ship_gw_heavy_sponsons_1              # wing turrets
+	# 		mid_1_custom_slot = ship_gw_secondaries_1                   # second slot for the 138.6 mm (5.5") casemate guns
+	# 		mid_2_custom_slot = ship_gw_torpedo_1
+	# 	}
+	# }
+
+	# Semi-dreadnought (production line only, 1911 completions)
+	create_equipment_variant = {   # Danton class (6): 4 x 12" (2 twin), 12 x 9.4" (6 twin, wings), 16 x 75 mm, 2 tubes, turbines ~19.3 kn
+		name = "Danton Class"
+		type = ship_gw_hull_heavy_1
+		#name_group = FRA_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_1             # Parsons turbines
+			fixed_ship_armor_slot = ship_gw_armor_bb_1                  # 270 mm belt, match Lord Nelson / KE VII if that differs
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1         # 16 x 75 mm = two slots
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1           # fore twin 12"
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1                # aft twin 12"
+			rear_2_custom_slot = ship_gw_medium_sponsons_1              # 9.4" wing turrets
+			mid_2_custom_slot = ship_gw_secondaries_1                   # second slot for the 75 mm guns, sacrificing torpedoes to include
+			mid_1_custom_slot = ship_gw_medium_sponsons_1               # 9.4" wing turrets
+			front_1_custom_slot = ship_gw_medium_sponsons_1             # 9.4" wing turrets
+		}
+		#obsolete = yes
+	}
+
+	# Pre-Dreadnoughts
+	create_equipment_variant = {   # Liberte class (4): 4 x 12" (2 twin), 10 x 7.6" (6 turrets + 4 casemates), 2 tubes, ~18 kn
+		name = "Liberté Class"
+		type = ship_gw_predreadnought_hull
+		#name_group = FRA_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_medium_sponsons_1              # 7.6" broadside guns, no secondaries slot
+			#mid_2_custom_slot = ship_gw_torpedo_1
+			mid_2_custom_slot = ship_gw_medium_sponsons_1             # 7.6" broadside guns 
+		}
+		obsolete = yes
+	}
+
+	create_equipment_variant = {   # Republique class (2): 4 x 12" (2 twin), 18 x 6.5" (mostly turrets), 2 tubes, ~18-19 kn
+		name = "République Class"
+		type = ship_gw_predreadnought_hull
+		#name_group = FRA_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1         # 18 x 6.5" = two slots (fixed + mid_1)
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   
+		# Charlemagne (3), Suffren: 4 x 12" (2 twin), 10 x 5.5" (Suffren 6.5"), 4 tubes, 17-18.5 kn
+		# Brennus: 3 x 13.4" (twin fore, single aft), 10 x 6.5", 4 tubes, 17-18 kn (training ship from Nov 1909, still in service)
+		name = "Charlemagne / Brennus Class"
+		type = ship_gw_predreadnought_hull
+		#name_group = FRA_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1         # 10 guns = one slot
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Charles Martel, Carnot, Jaureguiberry, Massena, Bouvet: 2 x 12" + 2 x 10.8" wing, 8 x 5.4", 4 tubes, 17-18 kn
+		name = "Charles Martel Class"
+		type = ship_gw_predreadnought_hull
+		#name_group = FRA_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1         # 8 x 5.4"
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1           # fore 12"
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1                # aft 12"
+			mid_1_custom_slot = ship_gw_heavy_sponsons_1                # 10.8" wing turrets
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+		obsolete = yes
+	}
+
+	# Armored cruisers
+	create_equipment_variant = {   # Edgar Quinet class (2): 14 x 194 mm (7.6"), 20 x 65 mm (2.6"), 150 mm (5.9") belt
+		name = "Edgar Quinet Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = FRA_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_medium_battery_1
+			mid_2_custom_slot = ship_gw_medium_battery_1
+		}
+	}
+	create_equipment_variant = {   
+		# Dupuy de Lome, Charner (3), Pothuau, Henri IV: 2 x 7.6" (Henri IV 2 x 10.8"), 6-10 x 5.4-6.4"
+		 # Jeanne d'Arc, Gueydon (3), Gloire (4): 2 x 7.6", 8 x 6.5"
+		name = "Amiral Charner / Gueydon Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = FRA_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Dupleix, Desaix, Kleber: 8 x 6.5", no 7.6" guns
+		name = "Dupleix Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = FRA_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {    # Leon Gambetta (3), Jules Michelet, Ernest Renan: 4 x 7.6" (2 twin), 12-16 x 6.5"
+		name = "Léon Gambetta Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = FRA_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+
+	# Protected cruisers
+	create_equipment_variant = {   # D'Entrecasteaux: 2 x 240 mm (9.4"), 12 x 138 mm (5.4")
+		name = "D'Entrecasteaux Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = FRA_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Guichen, Châteaurenault: 2 x 164 mm (6.5"), 6 x 138 mm (5.4"); Jurien de la Gravière: 8 x 164 mm (6.5")
+		name = "Guichen / Châteaurenault Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = FRA_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+		}
+		obsolete = yes
+	}
+
+		# Light cruisers
+	create_equipment_variant = {   # Alger, Isly, Friant, Chasseloup-Laubat, Descartes, Pascal, D'Assas, Du Chayla, Cassard: 4-6 x 164 mm (6.5"), 4-10 x 100 mm (3.9")
+		name = "Friant / D'Assas Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		#name_group = FRA_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Galilee, Lavoisier, D'Estrees, Infernet: 2-4 x 138 mm (5.4"), 2-4 x 100 mm (3.9")
+		name = "Linois / D'Estrées Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		#name_group = FRA_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+		obsolete = yes
+	}
+
+
+	# Destroyers
+	create_equipment_variant = {   # Durandal (4), Framee (3), Pertuisane (4), Arquebuse (20): 1 x 65 mm (2.6"), 6 x 47 mm (1.9"), 2 x 380 mm (15") tubes, ~26 kn
+		name = "Durandal / Arquebuse Class Early Destroyer"
+		type = ship_gw_hull_coastal_destroyer
+		#name_group = FRA_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Claymore (13), Branlebas (10): 1 x 65 mm (2.6"), 6 x 47 mm (1.9"), 2 x 450 mm (17.7") tubes
+		name = "Claymore / Branlebas Class Destroyer"
+		type = ship_gw_hull_light_1
+		#name_group = FRA_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+	}
+
+	# Submarines
+	create_equipment_variant = {   # Pluviose (7 in service by 1910): 404 t, 6 x 450 mm (17.7") external launchers
+		name = "Pluviôse Class Submarine"
+		type = ship_gw_hull_coastal_sub_1
+		#name_group = FRA_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = sub_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_sub_1
+			# custom
+			rear_1_custom_slot = ship_gw_torpedo_sub_1
+		}
+	}
+	create_equipment_variant = {   # Emeraude (~3), Circe (2), Aigrette (2): ~395 t, up to 4 x 450 mm (17.7") tubes
+		name = "Émeraude / Circé Class Submarine"
+		type = ship_gw_hull_coastal_sub_1
+		#name_group = FRA_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = sub_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_sub_1
+		}
+	}
 }
 
 
 
-# Raymond Poincaré
-1913.2.18 = {
-	create_country_leader={ name = "Raymond Poincaré" desc=FRA_raymond_poincare_DESC picture="gfx/portraits/FRA/country_leaders/FRA_raymond_poincare.dds" expire="1935.1.1" ideology=liberalism traits={  } }
-}
 
-
-
-# 1914.1.1 = {
-# 	add_political_power = 1000
-# 	set_fuel_ratio = 1
-# 	oob = "FRA_1914"
-
-# 	add_to_faction = ENG # In 1914, United Kingdom and its Puppets are in the Entente
-# 	add_to_faction = CAN
-# 	add_to_faction = AST
-# 	add_to_faction = NZL
-# 	add_to_faction = OMA
-# 	add_to_faction = BHU
-# 	add_to_faction = NEP
-# 	add_to_faction = RAJ
-# 	add_to_faction = SAF
-
-
-# 	#-------------------------------------------------------
-# 	#							NF
-# 	#-------------------------------------------------------
-# 	if = { limit = { has_start_date < 1937.1.1 }
-# 		#Army
-# 		complete_national_focus = FRA_ww1_army_effort
-
-# 		# Air
-# 		complete_national_focus = FRA_ww1_aviation_effort
-
-# 		# Industry
-# 		complete_national_focus = FRA_ww1_industrial_effort
-# 		complete_national_focus = FRA_ww1_infrastructure_effort
-# 		complete_national_focus = FRA_ww1_airfield_expansion_1
-# 		complete_national_focus = FRA_ww1_construction_effort
-# 		complete_national_focus = FRA_ww1_production_effort
-# 		complete_national_focus = FRA_ww1_dockyard_effort_1
-
-# 		# Naval
-# 		complete_national_focus = FRA_ww1_naval_effort
-
-# 		#Political
-# 		complete_national_focus = FRA_ww1_political_effort
-# 		complete_national_focus = FRA_ww1_support_republic
-# 		complete_national_focus = FRA_ww1_democracy
-# 		complete_national_focus = FRA_ww1_freespeech
-# 		complete_national_focus = FRA_ww1_vivani
-
-# 		#Diplomatic
-# 		complete_national_focus = FRA_ww1_diplomatic_effort
-# 		complete_national_focus = FRA_ww1_triple_alliance
-# 		complete_national_focus = FRA_ww1_back_uk
-# 		complete_national_focus = FRA_ww1_assert_position_west
-# 		complete_national_focus = FRA_ww1_anti_ger
-# 		complete_national_focus = FRA_ww1_anti_ah
-# 		complete_national_focus = FRA_ww1_assert_position_east
-# 		complete_national_focus = FRA_ww1_anti_ottoman
-# 		complete_national_focus = FRA_ww1_support_romania
-# 		complete_national_focus = FRA_ww1_help_serbia
-# 		unlock_national_focus = FRA_ww1_agadir_crisis
-# 		complete_national_focus = FRA_ww1_bureau_colonies
-# 		complete_national_focus = FRA_ww1_ready_country
-# 	}
-# 	#-------------------------------------------------------
-
-
-# 	set_politics = {
-# 	    ruling_party = democratic
-# 	    last_election = "1910.4.30"
-# 	    election_frequency = 48
-# 	    elections_allowed = yes
-# 	}
-# 	set_popularities = {
-# 	    democratic = 85
-# 	    fascism = 2
-# 	    communism = 12
-# 	    neutrality = 1
-# 	}
-
-# 	add_ideas = {
-# 		FRA_ww1_Revanchism
-# 		
-# 		#FRA_disjointed_government
-# 		limited_conscription
-# 		#Franch_Staff 
-# 		partial_economic_mobilisation
-# 	}
-
-
-
-	
-# 	# Global Flags for 1914 Start Up
-
-# 	set_global_flag = albanian_revolt_1910
-# 	set_global_flag = kis_albanian_revolt_1911
-# 	set_global_flag = kis_northpole
-# 	set_global_flag = kis_machupicchu
-# 	set_global_flag = kis_massproduction
-# 	set_global_flag = kis_suffragettes
-# 	set_global_flag = kis_olympicgames
-# 	set_global_flag = kis_xinhaire
-# 	set_global_flag = kis_monalisastolen
-# 	set_global_flag = kis_king_death_george
-# 	set_global_flag = kis_titanic_sinked
-# 	set_global_flag = kis_south_africa_act
-# 	set_global_flag = kis_firstbalkanwar_victory
-# 	set_global_flag = kis_secondbalkanwar_victory
-# 	set_global_flag = kis_roland_garros
-# 	set_global_flag = kis_xinhaire_end
-
-# 	set_global_flag = kingdom_montenegro_proclaimed
-# 	set_global_flag = kis_start_1914
+# # Raymond Poincaré
+# 1913.2.18 = {
+# 	create_country_leader={ name = "Raymond Poincaré" desc=FRA_raymond_poincare_DESC picture="gfx/portraits/FRA/country_leaders/FRA_raymond_poincare.dds" expire="1935.1.1" ideology=liberalism traits={  } }
 # }
+
+
 
 
 ###########################################################################################

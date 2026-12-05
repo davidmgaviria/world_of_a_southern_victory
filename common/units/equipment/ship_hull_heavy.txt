@@ -43,7 +43,7 @@ equipments = {
 			}
 			fixed_ship_battery_slot = {
 				required = yes
-				allowed_module_categories = { ship_heavy_battery } 
+				allowed_module_categories = { }  # set by class
 			}
 		}
 		
@@ -88,12 +88,16 @@ equipments = {
 			fixed_ship_anti_air_slot = inherit
 			fixed_ship_secondaries_slot = inherit
 			fixed_ship_fire_control_system_slot = inherit
-			fixed_ship_battery_slot = inherit
+			fixed_ship_battery_slot = {
+				required = yes
+				allowed_module_categories = { ship_heavy_battery ship_medium_battery } 
+			}
 			# custom
 			rear_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
 					ship_heavy_battery
+					ship_medium_battery
 					ship_torpedo
 					ship_anti_air
 				}
@@ -110,7 +114,21 @@ equipments = {
 				}
 			}
 			mid_2_custom_slot = mid_3_custom_slot
-			mid_1_custom_slot = mid_3_custom_slot
+			mid_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					# allows central battery
+					ship_heavy_battery
+					ship_medium_battery
+					# rest is same as mid 2
+					ship_torpedo
+					ship_anti_air
+					ship_secondaries
+					ship_dp_secondaries
+					ship_mine_layer
+					ship_depth_charge
+				}
+			}
 		}
 
 		default_modules = {
@@ -154,7 +172,10 @@ equipments = {
 			fixed_ship_anti_air_slot = inherit
 			fixed_ship_secondaries_slot = inherit
 			fixed_ship_fire_control_system_slot = inherit
-			fixed_ship_battery_slot = inherit
+			fixed_ship_battery_slot = {
+				required = yes
+				allowed_module_categories = { ship_heavy_battery }   # no longer allows medium battery
+			}
 			# custom
 			rear_1_custom_slot = {
 				required = no
