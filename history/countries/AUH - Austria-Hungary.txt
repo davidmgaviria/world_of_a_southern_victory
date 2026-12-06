@@ -15,7 +15,7 @@ set_major = yes		#gotta make sure its a major
 
 1910.1.1 = {
 	oob = "AUH_1910"
-	#set_naval_oob = "AUH_1910_naval_mtg"
+	set_naval_oob = "AUH_1910_naval_mtg"
 	#load_focus_tree = auh_focus
 
 	# National Morale
@@ -142,11 +142,20 @@ set_major = yes		#gotta make sure its a major
 
 		# Naval
 		ww1_destroyer1 = 1
-		ww1_destroyer2 = 1
-		ww1_light_cruiser1 = 1
-		ww1_heavy_cruiser1 = 1
+		ww1_smoke_generator = 1
+		ww1_cruiser1 = 1
 		ww1_battleship1 = 1
 		ww1_submarine1 = 1
+		ww1_ship_armor1 = 1
+		ww1_ship_armor2 = 1
+
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_basic_fire_targetting = 1
+		ww1_basic_damage_control = 1  
+		ww1_transport = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		chemical_research = 1
@@ -154,6 +163,214 @@ set_major = yes		#gotta make sure its a major
 
 		# Industry
 	}
+
+	#--------------- SHIP VARIANTS ----------------#
+
+	# ===== BATTLESHIPS =====
+	create_equipment_variant = {   # Monarch, Wien, Budapest: 4 x 9.4" (2 twin), 6 x 5.9", 2 tubes, 15.5-17.5 kn
+		# NOTE: coastal defence ship, candidate for a future coastal battleship hull
+		name = "Monarch Class"
+		type = ship_gw_predreadnought_hull
+		#name_group = AUH_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Habsburg, Arpad, Babenberg: 3 x 9.4" (twin fore, single aft), 12 x 5.9", 2 tubes, ~19.5 kn
+		name = "Habsburg Class"
+		type = ship_gw_predreadnought_hull
+		#name_group = AUH_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1                   # second slot for the 12 x 5.9"
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Erzherzog Karl, Erzherzog Friedrich, Erzherzog Ferdinand Max: 4 x 9.4" (2 twin), 12 x 7.5" (8 casemates, 4 turrets), 2 tubes, ~20 kn
+		name = "Erzherzog Karl Class"
+		type = ship_gw_predreadnought_hull
+		#name_group = AUH_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_medium_battery_1   # 7.5" broadside guns, no secondaries slot
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Radetzky, Erzherzog Franz Ferdinand, Zrinyi (production line only): 4 x 12" (2 twin), 8 x 9.4" (4 twin, wings), 20 x 3.9", 3 tubes, ~20.5 kn
+		name = "Radetzky Class"
+		type = ship_gw_hull_heavy_1
+		#name_group = AUH_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1         # 20 x 3.9" = two slots (fixed + mid_1)
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			rear_2_custom_slot = ship_gw_medium_sponsons_1
+			front_1_custom_slot = ship_gw_medium_sponsons_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+		obsolete = yes
+	}
+
+	# ===== ARMORED CRUISERS =====
+	create_equipment_variant = {   # Kaiser Karl VI: 2 x 9.4" (2 single), 8 x 5.9", 2 tubes, ~20 kn; Maria Theresia (rebuilt): 2 x 7.5" (2 single), 8 x 5.9", 4 tubes, ~19 kn
+		name = "Maria Theresia / Kaiser Karl VI Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = AUH_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+	create_equipment_variant = {   # Sankt Georg: 2 x 9.4" (1 twin), 5 x 7.5" (4 casemates, 1 turret aft), 4 x 5.9", 2 tubes, ~22 kn
+		name = "Sankt Georg Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = AUH_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_medium_battery_1   # 4 x 7.5" casemates
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+
+	# ===== PROTECTED CRUISERS =====
+	create_equipment_variant = {   # Kaiser Franz Joseph I, Kaiserin Elisabeth: 2 x 5.9" + 6 x 5.9" broadside, 16 x 1.9", 4 tubes, ~20 kn
+		name = "Kaiser Franz Joseph I / Kaiserin Elisabeth Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = AUH_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+
+	# ===== LIGHT CRUISERS =====
+	create_equipment_variant = {   # Zenta, Aspern, Szigetvar: 8 x 4.7" (1 fore, 6 casemates, 1 aft), 2 tubes, 20-21 kn
+		name = "Zenta Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		#name_group = AUH_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+	create_equipment_variant = {   # Panther, Leopard: 4 x 2.6" + 10 x 1.9" (rearmed 1909-10), 4 x 14" tubes, ~18 kn
+		name = "Panther / Leopard Class Torpedo Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		#name_group = AUH_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			mid_2_custom_slot = ship_gw_torpedo_1   # second torpedo module for the 4 tubes
+		}
+	}
+	create_equipment_variant = {   # Admiral Spaun (production line, completed Nov 1910): 7 x 3.9" (single), 2 tubes, ~27 kn turbines
+		name = "Admiral Spaun Class Scout Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		#name_group = AUH_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+
+
+	# ===== DESTROYERS =====
+	create_equipment_variant = {   # Huszar class (11): 400 t, 28 kn, 1 x 2.6" + 7 x 1.9", 2 tubes
+		name = "Huszár Class Destroyer"
+		type = ship_gw_hull_light_1
+		#name_group = AUH_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+	}
+	create_equipment_variant = {   # Kaiman (20 in service) + Cobra (4): 135-210 t, 24-26 kn, 2-4 x 1.9", 3 tubes
+		name = "Cobra / Kaiman Class Early Destroyer"
+		type = ship_gw_hull_coastal_destroyer
+		#name_group = AUH_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+		obsolete = yes
+	}
+
+	# ===== SUBMARINES =====
+	create_equipment_variant = {   # U-3 class (2 in service; U-5 class same layout): 240 t, 2 x 17.7" bow tubes
+		name = "U-3 / U-5 Class Submarine"
+		type = ship_gw_hull_coastal_sub_1
+		#name_group = AUH_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = sub_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_sub_1
+		}
+	}
+
 }
 
 
