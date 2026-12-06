@@ -11,7 +11,7 @@ set_major = yes		#gotta make sure its a major
 
 1910.1.1 = {
 	oob = "JAP_1910"
-	#set_naval_oob = "JAP_1910_naval_mtg"
+	set_naval_oob = "JAP_1910_naval_mtg"
 	#create_faction = japan_sphere
 
 	puppet = KOR
@@ -120,6 +120,288 @@ set_major = yes		#gotta make sure its a major
 
 		# Industry
 	}
+
+
+	#--------------- SHIP VARIANTS ----------------#
+	# obsolete = hull tier superseded by a newer hull the player has (tech tier), NOT historical age
+	# Russian variants are defined in the Russian variant file and are not repeated here
+
+	# ===== PRE-DREADNOUGHTS (in service) =====
+	# Russian variants used:
+	#   Iwami (ex-Oryol) -> "Evstafi Class"
+	#   Hizen (ex-Retvizan), Tango (ex-Poltava), Sagami (ex-Peresvet), Suwo (ex-Pobeda) -> "Dvenadsat Apostolov / Rostislav Class"
+	create_equipment_variant = {   # Fuji, Shikishima, Asahi, Mikasa: 4 x 12" (2 twin), 10-14 x 6", 4-5 tubes, ~18 kn
+		name = "Fuji / Shikishima Class"
+		type = ship_gw_predreadnought_hull
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Katori, Kashima: 4 x 12" (2 twin), 4 x 10" (4 single, corners), 12 x 6", 5 tubes, ~18.5 kn
+		name = "Katori Class"
+		type = ship_gw_predreadnought_hull
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_medium_sponsons_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+		obsolete = yes
+	}
+
+	# ===== BATTLESHIPS (production line only) =====
+	# Russian variants used: none
+	create_equipment_variant = {   # Satsuma, Aki: 4 x 12" (2 twin), 12 x 10" (6 twin), 12 x 4.7" (Aki 8 x 6"), 5 tubes, 18-20 kn (Aki has turbines)
+		name = "Satsuma Class"
+		type = ship_gw_hull_heavy_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			rear_2_custom_slot = ship_gw_medium_sponsons_1
+			mid_1_custom_slot = ship_gw_medium_sponsons_1
+			front_1_custom_slot = ship_gw_medium_sponsons_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Kawachi, Settsu: 12 x 12" (6 twin: 4 x 50 cal fore/aft, 8 x 45 cal wings), 10 x 6" + 8 x 4.7", 5 tubes, ~21 kn turbines
+		name = "Kawachi Class"
+		type = ship_gw_hull_heavy_2
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_2
+			fixed_ship_armor_slot = ship_gw_armor_bb_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1         # 18 x 6" / 4.7" = two slots (fixed + mid_1)
+			fixed_ship_battery_slot = ship_gw_heavy_battery_2
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_2
+			rear_2_custom_slot = ship_gw_heavy_sponsons_2
+			front_1_custom_slot = ship_gw_heavy_sponsons_2
+			mid_1_custom_slot = ship_gw_secondaries_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+
+	# ===== ARMORED CRUISERS =====
+	# Russian variants used:
+	#   Aso (ex-Bayan) -> "Bayan Class Armored Cruiser"
+	create_equipment_variant = {   # Asama, Tokiwa, Izumo, Iwate, Yakumo, Azuma, Nisshin: 4 x 8" (2 twin), 12-14 x 6"; Kasuga: 1 x 10" + 2 x 8", 14 x 6"; ~20-21 kn
+		name = "Asama / Izumo Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+	create_equipment_variant = {   # Tsukuba, Ikoma: 4 x 12" (2 twin), 12 x 6" + 12 x 4.7", ~20.5 kn
+		name = "Tsukuba / Ikoma Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1   # NOTE: heavy battery (12" guns) on the large cruiser hull, deliberate
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1   # NOTE: see above
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+	create_equipment_variant = {   # Ibuki, Kurama (production line): 4 x 12" (2 twin), 8 x 8" (4 twin), 14 x 4.7", ~21 kn
+		name = "Ibuki Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1   # NOTE: heavy battery (12" guns) on the large cruiser hull, deliberate
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1   # NOTE: see above
+			mid_1_custom_slot = ship_gw_medium_sponsons_1
+			mid_2_custom_slot = ship_gw_medium_sponsons_1
+			front_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+
+	# ===== PROTECTED CRUISERS =====
+	# Russian variants used:
+	#   Soya (ex-Varyag) -> "Bogatyr / Askold Class Protected Cruiser"
+	#   Tsugaru (ex-Pallada) -> "Pallada Class Protected Cruiser"
+	create_equipment_variant = {   # Kasagi, Chitose: 2 x 8", 10 x 4.7", 12 x 12-pdr, 4-5 tubes, ~22.5 kn
+		name = "Kasagi / Chitose Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+		}
+	}
+	create_equipment_variant = {   # Tone (production line, completed May 1910): 2 x 6", 10-12 x 4.7", 4 x 12-pdr, 3 tubes, ~23 kn
+		name = "Tone Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+		}
+	}
+	create_equipment_variant = {   # Naniwa, Takachiho: 8 x 6" (2 main + 6 broadside); Akitsushima: 4 x 6" + 6 x 4.7", 19 kn
+		name = "Naniwa / Akitsushima Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+		}
+	}
+
+	# ===== LIGHT CRUISERS =====
+	# Russian variants used: none
+	create_equipment_variant = {   # Niitaka, Tsushima: 6 x 6", 10 x 12-pdr, no torpedoes, 20 kn
+		name = "Niitaka Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+	create_equipment_variant = {   # Suma, Akashi, Otowa, Izumi: 2 x 6", 6 x 4.7", 2 tubes, ~20 kn (Izumi's 1910 armament disputed)
+		name = "Suma / Otowa Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+	create_equipment_variant = {   # Chiyoda: 10 x 4.7", 14 x 3-pdr, 3 tubes, 19 kn
+		name = "Chiyoda Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+	}
+
+	# ===== DESTROYERS =====
+	# Russian variants used:
+	#   Yamabiko (ex-Reshitelny), Satsuki (ex-Bedovy), Fumizuki (ex-Silny) -> "Sokol / Boiki Class Early Destroyer"
+	# Cut: Makigumo (ex-Vsadnik), Shikinami (ex-Gaidamak), ex-Russian gunboats
+	create_equipment_variant = {   # Ikazuchi, Murakumo, Shirakumo, Akatsuki classes: 1-2 x 12-pdr + 4-5 x 6-pdr, 2 x 18" tubes, ~30 kn
+		name = "Ikazuchi / Murakumo Class Early Destroyer"
+		type = ship_gw_hull_coastal_destroyer
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Harusame class: 1 x 12-pdr + 5 x 6-pdr, 2 x 18" tubes, ~29 kn
+		name = "Harusame Class Destroyer"
+		type = ship_gw_hull_light_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+	}
+	create_equipment_variant = {   # Kamikaze class (32): 2 x 12-pdr (12 cwt) + 4 x 12-pdr (8 cwt), 2 x 18" tubes, 29 kn
+		name = "Kamikaze Class Destroyer"
+		type = ship_gw_hull_light_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+			mid_1_custom_slot = ship_gw_light_battery_1
+		}
+	}
+
+	# ===== SUBMARINES =====
+	# Russian variants used: none
+	# Cut: Nos. 6-7 (experimental)
+	create_equipment_variant = {   # Holland Nos. 1-5: 1 x 18" tube; Ha-1 class (Nos. 8-9, ex-Vickers C class): 18" bow tubes
+		name = "Holland / Ha-1 Class Submarine"
+		type = ship_gw_hull_coastal_sub_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = sub_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_sub_1
+		}
+	}
+
 }
 
 
