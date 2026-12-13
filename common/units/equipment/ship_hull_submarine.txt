@@ -69,27 +69,16 @@ equipments = {
 		interface_category = interface_category_other_ships
 
 		module_slots = {
-			fixed_ship_torpedo_slot = {
-				required = yes
-				allowed_module_categories = { ship_torpedo_sub }
-			}
-			fixed_ship_engine_slot = {
-				required = yes
-				allowed_module_categories = { sub_ship_engine }
-			}
-			front_1_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_deck_gun_sub
-					ship_torpedo_sub
-				}
-			}
+			fixed_ship_engine_slot = inherit
+			fixed_ship_torpedo_slot = inherit
+			# custom
+			rear_1_custom_slot = inherit
 		}
-		
+
 		default_modules = {
-			fixed_ship_torpedo_slot = empty
 			fixed_ship_engine_slot = sub_ship_engine_1
-			front_1_custom_slot = empty
+			fixed_ship_torpedo_slot = empty
+			rear_1_custom_slot = empty
 		}
 
 		# stats
@@ -110,7 +99,7 @@ equipments = {
 
 
 	# first 'sea-faring' submarines
-	ship_gw_hull_fleet_sub_1 = {
+	ship_gw_hull_patrol_sub_1 = {
 		year = 1910
 		archetype = ship_hull_submarine
 		priority = 2500
@@ -119,22 +108,14 @@ equipments = {
 		interface_category = interface_category_other_ships
 
 		module_slots = {
-			fixed_ship_engine_slot = {
-				required = yes
-				allowed_module_categories = { sub_ship_engine }
-			}
-			fixed_ship_torpedo_slot = {
-				required = yes
-				allowed_module_categories = { ship_torpedo_sub }
-			}
-			# custom
-			rear_1_custom_slot = {
+			fixed_ship_engine_slot = inherit
+			fixed_ship_radar_slot = {
 				required = no
-				allowed_module_categories = {
-					ship_torpedo_sub
-					ship_mine_layer_sub
-				}
+				allowed_module_categories = { ship_sonar }
 			}
+			fixed_ship_torpedo_slot = inherit
+			# custom
+			rear_1_custom_slot = inherit
 			front_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
@@ -146,6 +127,7 @@ equipments = {
 		
 		default_modules = {
 			fixed_ship_engine_slot = sub_ship_engine_1
+			fixed_ship_radar_slot = empty
 			fixed_ship_torpedo_slot = empty
 			rear_1_custom_slot = empty
 			front_1_custom_slot = empty
@@ -169,45 +151,36 @@ equipments = {
 
 
 	# Wartime improved submarines, can travel farther ranger
-	ship_gw_hull_fleet_sub_2 = {
+	ship_gw_hull_patrol_sub_2 = {
 		year = 1916
 		archetype = ship_hull_submarine
 		priority = 2500
-		parent = ship_gw_hull_fleet_sub_1
+		parent = ship_gw_hull_patrol_sub_1
 		visual_level = 1
 	
 		interface_category = interface_category_other_ships
 
 		module_slots = {
-			fixed_ship_torpedo_slot = {
-				required = yes
-				allowed_module_categories = { ship_torpedo_sub }
-			}
-			fixed_ship_engine_slot = {
-				required = yes
-				allowed_module_categories = { sub_ship_engine }
-			}
-			# modules
-			front_1_custom_slot = {
+			fixed_ship_engine_slot = inherit
+			fixed_ship_radar_slot = inherit
+			fixed_ship_torpedo_slot = inherit
+			# custom
+			rear_1_custom_slot = inherit
+			mid_1_custom_slot = {
 				required = no
-				allowed_module_categories = {
-					ship_deck_gun_sub
-					ship_torpedo_sub
-				}
+				ship_torpedo_sub
+				ship_mine_layer_sub
 			}
-			rear_1_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_torpedo_sub
-					ship_mine_layer_sub
-				}
-			}
+			front_1_custom_slot = inherit
 		}
 		
 		default_modules = {
-			fixed_ship_torpedo_slot = empty
 			fixed_ship_engine_slot = sub_ship_engine_1
+			fixed_ship_radar_slot = empty
+			fixed_ship_torpedo_slot = empty
 			rear_1_custom_slot = empty
+			mid_1_custom_slot = empty
+			front_1_custom_slot = empty
 		}
 
 		# stats
@@ -226,67 +199,67 @@ equipments = {
 	}
 
 
-	# Cruiser subs have more modules & longer range
-	ship_gw_hull_cruiser_sub_1 = {
-		year = 1916
-		archetype = ship_hull_submarine
-		priority = 2500
-		visual_level = 0
+	# # Cruiser subs have more modules & longer range
+	# ship_gw_hull_cruiser_sub_1 = {
+	# 	year = 1916
+	# 	archetype = ship_hull_submarine
+	# 	priority = 2500
+	# 	visual_level = 0
 	
-		interface_category = interface_category_other_ships
+	# 	interface_category = interface_category_other_ships
 
-		module_slots = {
-			fixed_ship_torpedo_slot = {
-				required = yes
-				allowed_module_categories = { ship_torpedo_sub }
-			}
-			fixed_ship_engine_slot = {
-				required = yes
-				allowed_module_categories = { sub_ship_engine }
-			}
-			# modules
-			front_1_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_deck_gun_sub
-					ship_torpedo_sub
-				}
-			}
-			mid_1_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_torpedo_sub
-					ship_mine_layer_sub
-				}
-			}
-			rear_1_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_torpedo_sub
-					ship_mine_layer_sub
-				}
-			}
-		}
+	# 	module_slots = {
+	# 		fixed_ship_torpedo_slot = {
+	# 			required = yes
+	# 			allowed_module_categories = { ship_torpedo_sub }
+	# 		}
+	# 		fixed_ship_engine_slot = {
+	# 			required = yes
+	# 			allowed_module_categories = { sub_ship_engine }
+	# 		}
+	# 		# modules
+	# 		front_1_custom_slot = {
+	# 			required = no
+	# 			allowed_module_categories = {
+	# 				ship_deck_gun_sub
+	# 				ship_torpedo_sub
+	# 			}
+	# 		}
+	# 		mid_1_custom_slot = {
+	# 			required = no
+	# 			allowed_module_categories = {
+	# 				ship_torpedo_sub
+	# 				ship_mine_layer_sub
+	# 			}
+	# 		}
+	# 		rear_1_custom_slot = {
+	# 			required = no
+	# 			allowed_module_categories = {
+	# 				ship_torpedo_sub
+	# 				ship_mine_layer_sub
+	# 			}
+	# 		}
+	# 	}
 		
-		default_modules = {
-			fixed_ship_torpedo_slot = empty
-			fixed_ship_engine_slot = sub_ship_engine_1
-			rear_1_custom_slot = empty
-		}
+	# 	default_modules = {
+	# 		fixed_ship_torpedo_slot = empty
+	# 		fixed_ship_engine_slot = sub_ship_engine_1
+	# 		rear_1_custom_slot = empty
+	# 	}
 
-		# stats
-		naval_range = 6500   #
-		naval_speed = 12
-		fuel_consumption = 1 
+	# 	# stats
+	# 	naval_range = 6500   #
+	# 	naval_speed = 12
+	# 	fuel_consumption = 1 
 
-		reliability = 0.70
-		max_strength = 12
-		manpower = 60
+	# 	reliability = 0.70
+	# 	max_strength = 12
+	# 	manpower = 60
 		
-		resources = {
-			steel = 1
-		}
-		build_cost_ic = 340
-	}
+	# 	resources = {
+	# 		steel = 1
+	# 	}
+	# 	build_cost_ic = 340
+	# }
 
 }
