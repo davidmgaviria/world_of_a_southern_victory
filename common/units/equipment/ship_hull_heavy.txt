@@ -25,17 +25,17 @@ equipments = {
 				required = yes
 				allowed_module_categories = { ship_heavy_armor }	
 			}
-			fixed_ship_radar_slot = {
-				required = no
-				allowed_module_categories = { ship_sonar }
-			}
-			fixed_ship_anti_air_slot = {
-				required = no
-				allowed_module_categories = { ship_anti_air }
-			}
+			# fixed_ship_radar_slot = {
+			# 	required = no
+			# 	allowed_module_categories = { ship_sonar }
+			# }
+			# fixed_ship_anti_air_slot = {
+			# 	required = no
+			# 	allowed_module_categories = { ship_anti_air }
+			# }
 			fixed_ship_secondaries_slot = {
 				required = no
-				allowed_module_categories = { ship_secondaries ship_dp_secondaries }
+				allowed_module_categories = { ship_secondaries }
 			}
 			fixed_ship_fire_control_system_slot = {
 				required = no
@@ -55,8 +55,6 @@ equipments = {
 		default_modules = {
 			fixed_ship_engine_slot = heavy_gw_ship_engine_0
 			fixed_ship_armor_slot = ship_gw_armor_bb_1
-			fixed_ship_radar_slot = empty
-			fixed_ship_anti_air_slot = empty
 			fixed_ship_secondaries_slot = empty
 			fixed_ship_battery_slot = empty
 		}
@@ -84,8 +82,6 @@ equipments = {
 		module_slots = {
 			fixed_ship_engine_slot = inherit
 			fixed_ship_armor_slot = inherit
-			fixed_ship_radar_slot = inherit
-			fixed_ship_anti_air_slot = inherit
 			fixed_ship_secondaries_slot = inherit
 			fixed_ship_fire_control_system_slot = inherit
 			fixed_ship_battery_slot = {
@@ -98,45 +94,27 @@ equipments = {
 				allowed_module_categories = {
 					ship_heavy_battery
 					ship_medium_battery
-					ship_torpedo
 					ship_anti_air
 				}
 			}
-			mid_3_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_torpedo
-					ship_anti_air
-					ship_secondaries
-					ship_dp_secondaries
-					ship_mine_layer
-					ship_depth_charge
-				}
-			}
-			mid_2_custom_slot = mid_3_custom_slot
 			mid_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
-					# allows central battery
-					ship_heavy_battery
-					ship_medium_battery
-					# rest is same as mid 2
-					ship_torpedo
-					ship_anti_air
+					ship_heavy_secondaries
 					ship_secondaries
-					ship_dp_secondaries
-					ship_mine_layer
-					ship_depth_charge
+					ship_anti_air
 				}
 			}
+			mid_2_custom_slot = mid_1_custom_slot
+			front_1_custom_slot = rear_1_custom_slot
 		}
 
 		default_modules = {
 			fixed_ship_engine_slot = heavy_gw_ship_engine_0
 			rear_1_custom_slot = empty
-			mid_3_custom_slot = empty
 			mid_2_custom_slot = empty
 			mid_1_custom_slot = empty
+			front_1_custom_slot = empty
 		}
 
 		# stats
@@ -168,8 +146,6 @@ equipments = {
 		module_slots = {
 			fixed_ship_engine_slot = inherit
 			fixed_ship_armor_slot = inherit
-			fixed_ship_radar_slot = inherit
-			fixed_ship_anti_air_slot = inherit
 			fixed_ship_secondaries_slot = inherit
 			fixed_ship_fire_control_system_slot = inherit
 			fixed_ship_battery_slot = {
@@ -181,58 +157,46 @@ equipments = {
 				required = no
 				allowed_module_categories = {
 					ship_heavy_battery
-					ship_torpedo
 					ship_anti_air
 				}
 			}
 			rear_2_custom_slot = {
 				required = no
 				allowed_module_categories = {
+					# heavy batteries
 					ship_heavy_battery
 					ship_heavy_sponsons
-					ship_medium_sponsons
-					ship_torpedo
-					ship_anti_air
+					# secondaries
 					ship_secondaries
-					ship_dp_secondaries
-					ship_mine_layer
-					ship_depth_charge
-					ship_seaplane_support
-				}
-			}
-			mid_2_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_torpedo
+					ship_heavy_secondaries
+					# other modules
 					ship_anti_air
-					ship_secondaries
-					ship_dp_secondaries
-					ship_mine_layer
-					ship_depth_charge
 					ship_seaplane_support
 				}
 			}
 			mid_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
-					# allows heavy battery
-					ship_heavy_battery
-					# rest is same as mid 2
-					ship_torpedo
-					ship_anti_air
+					# secondaries
 					ship_secondaries
-					ship_dp_secondaries
-					ship_mine_layer
-					ship_depth_charge
+					ship_heavy_secondaries
+					# other modules
+					ship_anti_air
 					ship_seaplane_support
 				}
 			}
+			mid_2_custom_slot = mid_1_custom_slot
 			front_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
+					# heavy batteries
 					ship_heavy_battery
 					ship_heavy_sponsons
-					ship_medium_sponsons
+					# secondaries
+					ship_secondaries
+					ship_heavy_secondaries
+					# other modules
+					ship_anti_air
 				}
 			}
 		}
@@ -246,8 +210,8 @@ equipments = {
 			fixed_ship_engine_slot = heavy_gw_ship_engine_1
 			rear_1_custom_slot = empty
 			rear_2_custom_slot = empty
-			mid_2_custom_slot = empty
 			mid_1_custom_slot = empty
+			mid_2_custom_slot = empty
 			front_1_custom_slot = empty
 		}
 
@@ -279,16 +243,14 @@ equipments = {
 		module_slots = {
 			fixed_ship_engine_slot = inherit
 			fixed_ship_armor_slot = inherit
-			fixed_ship_radar_slot = inherit
-			fixed_ship_anti_air_slot = inherit
 			fixed_ship_secondaries_slot = inherit
 			fixed_ship_fire_control_system_slot = inherit
 			fixed_ship_battery_slot = inherit
 			# custom
 			rear_1_custom_slot = inherit
 			rear_2_custom_slot = inherit
-			mid_2_custom_slot = inherit
 			mid_1_custom_slot = inherit
+			mid_2_custom_slot = inherit
 			front_1_custom_slot = inherit
 		}
 
@@ -301,8 +263,8 @@ equipments = {
 			fixed_ship_engine_slot = heavy_gw_ship_engine_2
 			rear_1_custom_slot = empty
 			rear_2_custom_slot = empty
-			mid_2_custom_slot = empty
 			mid_1_custom_slot = empty
+			mid_2_custom_slot = empty
 			front_1_custom_slot = empty
 		}
 
@@ -334,28 +296,15 @@ equipments = {
 		module_slots = {
 			fixed_ship_engine_slot = inherit
 			fixed_ship_armor_slot = inherit
-			fixed_ship_radar_slot = inherit
-			fixed_ship_anti_air_slot = inherit
 			fixed_ship_secondaries_slot = inherit
 			fixed_ship_fire_control_system_slot = inherit
 			fixed_ship_battery_slot = inherit
 			# custom
 			rear_1_custom_slot = inherit
 			rear_2_custom_slot = inherit
-			mid_3_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_torpedo
-					ship_anti_air
-					ship_secondaries
-					ship_dp_secondaries
-					ship_mine_layer
-					ship_depth_charge
-					ship_seaplane_support
-				}
-			}
-			mid_2_custom_slot = mid_3_custom_slot
-			mid_1_custom_slot = inherit  # inherit as it has a heavy battery option
+			mid_1_custom_slot = inherit
+			mid_2_custom_slot = inherit
+			mid_3_custom_slot = mid_1_custom_slot
 			front_1_custom_slot = inherit
 		}
 
@@ -368,9 +317,9 @@ equipments = {
 			fixed_ship_engine_slot = heavy_gw_ship_engine_2
 			rear_1_custom_slot = empty
 			rear_2_custom_slot = empty
-			mid_3_custom_slot = empty
-			mid_2_custom_slot = empty
 			mid_1_custom_slot = empty
+			mid_2_custom_slot = empty
+			mid_3_custom_slot = empty
 			front_1_custom_slot = empty
 		}
 
@@ -389,80 +338,5 @@ equipments = {
 		}
 		build_cost_ic = 3350
 	}
-
-
-	# ## Post-war ships
-	# ship_gw_hull_heavy_4 = {
-	# 	abbreviation = "aad"
-	# 	year = 1918
-	# 	archetype = ship_hull_heavy
-	# 	priority = 1500
-	# 	parent = ship_gw_hull_heavy_3
-	# 	visual_level = 0
-
-	# 	module_slots = {
-	# 		fixed_ship_battery_slot = inherit
-	# 		fixed_ship_fire_control_system_slot = inherit
-	# 		# fixed_ship_sonar_slot = inherit
-	# 		fixed_ship_engine_slot = inherit
-	# 		fixed_ship_secondaries_slot = inherit
-	# 		fixed_ship_armor_slot = inherit
-	# 		# custom
-	# 		front_1_custom_slot = {
-	# 			required = no
-	# 			allowed_module_categories = {
-	# 				ship_heavy_battery
-	# 			}
-	# 		}
-	# 		mid_1_custom_slot = {
-	# 			required = no
-	# 			allowed_module_categories = {
-	# 				ship_torpedo
-	# 				ship_secondaries
-	# 				ship_dp_secondaries
-	# 				ship_heavy_sponsons
-	# 				ship_seaplane_support
-	# 			}
-	# 		}
-	# 		mid_2_custom_slot = {
-	# 			required = no
-	# 			allowed_module_categories = {
-	# 				ship_secondaries
-	# 				ship_dp_secondaries
-	# 				ship_heavy_sponsons
-	# 				ship_seaplane_support
-	# 			}
-	# 		}
-	# 		mid_3_custom_slot = mid_2_custom_slot
-	# 		rear_1_custom_slot = {
-	# 			required = no
-	# 			allowed_module_categories = {
-	# 				ship_secondaries
-	# 				ship_dp_secondaries
-	# 				ship_heavy_battery
-	# 				ship_seaplane_support
-	# 			}
-	# 		}
-	# 	}
-
-	# 	module_count_limit = {
-	# 		category = ship_seaplane_support
-	# 		count < 3
-	# 	}
-		
-	# 	default_modules = {
-	# 		fixed_ship_engine_slot = heavy_gw_ship_engine_4
-	# 	}
-
-	# 	naval_range = 3000
-	# 	naval_dominance_factor = 325
-	# 	max_strength = 350
-	# 	reliability = 0.80
-	# 	fuel_consumption = 60
-	# 	resources = {
-	# 		chromium = 1
-	# 	}
-	# 	build_cost_ic = 2800
-	# }
 	
 }

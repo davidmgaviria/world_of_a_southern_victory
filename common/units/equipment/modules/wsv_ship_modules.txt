@@ -7,10 +7,10 @@
 # #
 # #light/destroyer guns (consider each module slot roughly 3-4 guns IRL)
 # #
-# #old 4-inch gun (low angle) = ship_gw_light_battery_1
-# #4-inch gun (low angle) = ship_gw_light_battery_2
-# #5-inch gun (low angle) = ship_gw_light_battery_3
-# #rapid fire 5-inch gun or 6-inch gun (low angle) = ship_gw_light_battery_4
+# #old 4-inch gun (low angle) = ship_gw_quickfire_battery_1
+# #4-inch gun (low angle) = ship_gw_quickfire_battery_2
+# #5-inch gun (low angle) = ship_gw_quickfire_battery_3
+# #rapid fire 5-inch gun or 6-inch gun (low angle) = ship_gw_quickfire_battery_4
 # #old 4-inch high angle gun = dp_light_battery_1
 # #4-inch high angle gun = dp_light_battery_2
 # #5-inch high angle gun = dp_light_battery_3
@@ -79,13 +79,13 @@ equipment_modules = {
 		has_dlc = "Man the Guns" 
 	}
 
-
 	########################################
 	## Light (Destroyer) Battery
 	########################################
-	ship_gw_light_battery_1 = {
+	# Light guns 1 (1906): base tier. 3-4" quick-firing destroyer and scout guns (British 12-pdr and 4", German 8.8 cm (3.5") and 10.5 cm (4.1"), Japanese 4.7")
+	ship_gw_quickfire_battery_1 = {
 		abbreviation = "saa"
-		category = ship_light_battery
+		category = ship_quickfire_battery
 		sfx = sfx_ui_sd_module_turret
 		
 		add_stats = {
@@ -100,17 +100,18 @@ equipment_modules = {
 		}
 		
 		can_convert_from = {
-			module_category = ship_light_battery
+			module_category = ship_quickfire_battery
 			convert_cost_ic = 60
 		}
 
 		critical_parts = { damaged_light_guns }
 	}
 
-	ship_gw_light_battery_2 = {
+	# Light guns 2 (1913): improved 4-4.7" destroyer guns, better shells
+	ship_gw_quickfire_battery_2 = {
 		abbreviation = "sab"
-		category = ship_light_battery
-		parent = ship_gw_light_battery_1
+		category = ship_quickfire_battery
+		parent = ship_gw_quickfire_battery_1
 		sfx = sfx_ui_sd_module_turret
 		
 		add_stats = {
@@ -126,21 +127,22 @@ equipment_modules = {
 		}
 		
 		can_convert_from = {
-			module_category = ship_light_battery
-			convert_cost_ic = 75 #conversion cost from ANY ship_light_battery module
+			module_category = ship_quickfire_battery
+			convert_cost_ic = 75 #conversion cost from ANY ship_quickfire_battery module
 		}
 		
 		can_convert_from = {
-			module = ship_gw_light_battery_1
+			module = ship_gw_quickfire_battery_1
 			convert_cost_ic = 45 #conversion cost from that specific module
 		}
 		critical_parts = { damaged_light_guns }
 	}
 
-	ship_gw_light_battery_3 = {
+	# Light guns 3 (1917): advanced 4.7" destroyer guns (British 4.7", German 10.5 cm (4.1") L/45), better shells and fire control
+	ship_gw_quickfire_battery_3 = {
 		abbreviation = "sac"
-		category = ship_light_battery
-		parent = ship_gw_light_battery_2
+		category = ship_quickfire_battery
+		parent = ship_gw_quickfire_battery_2
 		sfx = sfx_ui_sd_module_turret
 		
 		add_stats = {
@@ -155,54 +157,55 @@ equipment_modules = {
 			naval_speed = -0.03
 		}
 		can_convert_from = {
-			module_category = ship_light_battery
+			module_category = ship_quickfire_battery
 			convert_cost_ic = 75
 		}
 		
 		can_convert_from = {
-			module= ship_gw_light_battery_2
+			module= ship_gw_quickfire_battery_2
 			convert_cost_ic = 45
 		}
 		critical_parts = { damaged_light_guns }
 	}
 
-	ship_gw_light_battery_4 = {
-		abbreviation = "sad"
-		category = ship_light_battery
-		parent = ship_gw_light_battery_3
-		sfx = sfx_ui_sd_module_turret
+	# ship_gw_quickfire_battery_4 = {
+	# 	abbreviation = "sad"
+	# 	category = ship_quickfire_battery
+	# 	parent = ship_gw_quickfire_battery_3
+	# 	sfx = sfx_ui_sd_module_turret
 		
-		add_stats = {
-			lg_attack = 2.3
-			build_cost_ic = 175	
-		}
-		#build_cost_resources = {
-			#steel = 1
-		#}
-		multiply_stats = {
-			naval_speed = -0.04
-		}
-		add_average_stats = {
-			lg_armor_piercing = 2.5
-		}
+	# 	add_stats = {
+	# 		lg_attack = 2.3
+	# 		build_cost_ic = 175	
+	# 	}
+	# 	#build_cost_resources = {
+	# 		#steel = 1
+	# 	#}
+	# 	multiply_stats = {
+	# 		naval_speed = -0.04
+	# 	}
+	# 	add_average_stats = {
+	# 		lg_armor_piercing = 2.5
+	# 	}
 		
-		can_convert_from = {
-			module_category = ship_light_battery
-			convert_cost_ic = 190
-		}
+	# 	can_convert_from = {
+	# 		module_category = ship_quickfire_battery
+	# 		convert_cost_ic = 190
+	# 	}
 			
-		can_convert_from = {
-			module = ship_gw_light_battery_3
-			convert_cost_ic = 120
-		}
-		critical_parts = { damaged_light_guns }
-	}
+	# 	can_convert_from = {
+	# 		module = ship_gw_quickfire_battery_3
+	# 		convert_cost_ic = 120
+	# 	}
+	# 	critical_parts = { damaged_light_guns }
+	# }
 
 
 	########################################
 	## Light (Cruiser) Battery
 	########################################
 
+	# Light guns 1 (1906): base tier. 5.4-6" cruiser guns (British 6"/50, German 15 cm (5.9"), French 138 mm (5.4") and 164 mm (6.5"))
 	ship_gw_light_medium_battery_1 = {
 		abbreviation = "sar"
 		category = ship_light_medium_battery
@@ -222,9 +225,9 @@ equipment_modules = {
 			max_strength = 20
 		}
 
-		# forbid_module_categories = {
-		#      ship_medium_battery
-		# }
+		forbid_module_categories = {
+		     ship_medium_battery
+		}
 
 		can_convert_from = {
 			module_category = ship_medium_battery
@@ -233,6 +236,7 @@ equipment_modules = {
 		critical_parts = { damaged_light_guns }
 	}
 
+	# Light guns 2 (1913): improved 6" cruiser guns (British 6"/45 Mk XII, French 138 mm (5.4") Mle 1910)
 	ship_gw_light_medium_battery_2 = {
 		abbreviation = "sas"
 		category = ship_light_medium_battery
@@ -241,7 +245,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 
 		add_stats = {	
-			lg_attack = 3.5
+			lg_attack = 4
 			build_cost_ic = 350
 		}
 		multiply_stats = {
@@ -252,9 +256,9 @@ equipment_modules = {
 			max_strength = 20
 		}
 
-		# forbid_module_categories = {
-		#      ship_medium_battery
-		# }
+		forbid_module_categories = {
+		     ship_medium_battery
+		}
 
 		can_convert_from = {
 			module_category = ship_medium_battery
@@ -270,6 +274,7 @@ equipment_modules = {
 		critical_parts = { damaged_light_guns }
 	}
 
+	# Light guns 3 (1917): advanced 5.5-6" cruiser guns, better shells and fire control
 	ship_gw_light_medium_battery_3 = {
 		abbreviation = "sat"
 		category = ship_light_medium_battery
@@ -279,7 +284,7 @@ equipment_modules = {
 		
 		add_stats = {
 			
-			lg_attack = 4
+			lg_attack = 5.5
 			build_cost_ic = 375
 		}
 		multiply_stats = {
@@ -293,9 +298,9 @@ equipment_modules = {
 			#steel = 1
 		#}
 
-		# forbid_module_categories = {
-		#      ship_medium_battery
-		# }
+		forbid_module_categories = {
+		     ship_medium_battery
+		}
 
 		can_convert_from = {
 			module_category = ship_medium_battery
@@ -311,56 +316,58 @@ equipment_modules = {
 		critical_parts = { damaged_light_guns }
 	}
 
-	ship_gw_light_medium_battery_4 = {
-		abbreviation = "sau"
-		category = ship_light_medium_battery
-		gui_category = ship_medium_battery
-		sfx = sfx_ui_sd_module_turret
-		parent = ship_gw_light_medium_battery_3
-		add_stats = {
-			lg_attack = 4.7
-			build_cost_ic = 425
-		}
-		multiply_stats = {
-			naval_speed = -0.06
-		}
-		add_average_stats = {
-			lg_armor_piercing = 9
-			max_strength = 20
-		}
-		#build_cost_resources = {
-		#	steel = 1
-		#}
 
-		# forbid_module_categories = {
-		#      ship_medium_battery
-		# }
+	# ship_gw_light_medium_battery_4 = {
+	# 	abbreviation = "sau"
+	# 	category = ship_light_medium_battery
+	# 	gui_category = ship_medium_battery
+	# 	sfx = sfx_ui_sd_module_turret
+	# 	parent = ship_gw_light_medium_battery_3
+	# 	add_stats = {
+	# 		lg_attack = 4.7
+	# 		build_cost_ic = 425
+	# 	}
+	# 	multiply_stats = {
+	# 		naval_speed = -0.06
+	# 	}
+	# 	add_average_stats = {
+	# 		lg_armor_piercing = 9
+	# 		max_strength = 20
+	# 	}
+	# 	#build_cost_resources = {
+	# 	#	steel = 1
+	# 	#}
 
-		can_convert_from = {
-			module_category = ship_medium_battery
-			convert_cost_ic = 600
-			#convert_cost_resources = {
-			#	steel = 1
-			#}
-		}
-		can_convert_from = {
-			module = ship_gw_light_medium_battery_3
-			convert_cost_ic = 400
-		}
-		critical_parts = { damaged_light_guns }
-	}
+	# 	forbid_module_categories = {
+	# 	     ship_medium_battery
+	# 	}
+
+	# 	can_convert_from = {
+	# 		module_category = ship_medium_battery
+	# 		convert_cost_ic = 600
+	# 		#convert_cost_resources = {
+	# 		#	steel = 1
+	# 		#}
+	# 	}
+	# 	can_convert_from = {
+	# 		module = ship_gw_light_medium_battery_3
+	# 		convert_cost_ic = 400
+	# 	}
+	# 	critical_parts = { damaged_light_guns }
+	# }
 
 	########################################
 	#  MEDIUM BATTERY
 	########################################
 
+	# Medium guns 1 (1906): base tier. 8-10" guns (9.2" British, 9.4" German/Austro-Hungarian/French, 10" Italian/Japanese/Russian)
 	ship_gw_medium_battery_1 = {
 		abbreviation = "san"
 		category = ship_medium_battery
 		sfx = sfx_ui_sd_module_turret
 		add_equipment_type = capital_ship
 		add_stats = {
-			hg_attack = 6.0
+			hg_attack = 4
 			build_cost_ic = 650
 		}
 		multiply_stats = {
@@ -374,14 +381,13 @@ equipment_modules = {
 			#steel = 1
 		#}
 
-		# forbid_module_categories = {
-		#     ship_light_medium_battery
-		#     dp_light_battery
-		#     ship_light_battery  
-		# }
+		forbid_module_categories = {
+		    ship_light_medium_battery
+		    ship_quickfire_battery  
+		}
 
 		can_convert_from = {
-			module_category = ship_light_battery
+			module_category = ship_quickfire_battery
 			convert_cost_ic = 400
 		}
 		can_convert_from = {
@@ -392,6 +398,7 @@ equipment_modules = {
 	}
 
 
+	# Medium guns 2 (1917): improved shells and fire control, no new caliber
 	ship_gw_medium_battery_2 = {
 		abbreviation = "sao"
 		category = ship_medium_battery
@@ -400,7 +407,7 @@ equipment_modules = {
 
 		add_equipment_type = capital_ship
 		add_stats = {
-			hg_attack = 8.0
+			hg_attack = 6
 			build_cost_ic = 700
 		}
 		multiply_stats = {
@@ -414,11 +421,10 @@ equipment_modules = {
 			#steel = 1
 		#}
 
-		# forbid_module_categories = {
-		#     ship_light_medium_battery
-		#     dp_light_battery
-		#     ship_light_battery  
-		# }
+		forbid_module_categories = {
+		    ship_light_medium_battery
+		    ship_quickfire_battery  
+		}
 
 		can_convert_from = {
 			module_category = ship_medium_battery
@@ -432,132 +438,50 @@ equipment_modules = {
 	}
 
 
-	ship_gw_medium_battery_3 = {
-		abbreviation = "sap"
-		category = ship_medium_battery
-		parent = ship_gw_medium_battery_2
-		add_equipment_type = capital_ship
-		sfx = sfx_ui_sd_module_turret
+	# ship_gw_medium_battery_3 = {
+	# 	abbreviation = "sap"
+	# 	category = ship_medium_battery
+	# 	parent = ship_gw_medium_battery_2
+	# 	add_equipment_type = capital_ship
+	# 	sfx = sfx_ui_sd_module_turret
 
-		add_stats = {
-			hg_attack = 10.0
-			build_cost_ic = 725
-		}
-		multiply_stats = {
-			naval_speed = -0.07
-			max_strength = 0.4
-		}
-		add_average_stats = {
-			hg_armor_piercing = 29
-		}
-		#build_cost_resources = {
-			#steel = 2
-		#}
+	# 	add_stats = {
+	# 		hg_attack = 10.0
+	# 		build_cost_ic = 725
+	# 	}
+	# 	multiply_stats = {
+	# 		naval_speed = -0.07
+	# 		max_strength = 0.4
+	# 	}
+	# 	add_average_stats = {
+	# 		hg_armor_piercing = 29
+	# 	}
+	# 	#build_cost_resources = {
+	# 		#steel = 2
+	# 	#}
 
-		# forbid_module_categories = {
-		#     ship_light_medium_battery
-		#     dp_light_battery
-		#     ship_light_battery  
-		# }
+	# 	# forbid_module_categories = {
+	# 	#     ship_light_medium_battery
+	# 	#     dp_light_battery
+	# 	#     ship_quickfire_battery  
+	# 	# }
 
-		can_convert_from = {
-			module_category = ship_medium_battery
-			convert_cost_ic = 500
-			#convert_cost_resources = {
-			#	steel = 2
-			#}
-		}
-		can_convert_from = {
-			module = ship_medium_battery_2
-			convert_cost_ic = 350
-			#convert_cost_resources = {
-			#	steel = 1
-			#}
-		}
-		critical_parts = { damaged_heavy_guns }
-	}
-
-
-	########################################
-	#  MEDIUM 'Sponsons' (ie wing mounted')
-	########################################
-
-	ship_gw_medium_sponsons_1 = {
-		abbreviation = "msb"
-		category = ship_medium_sponsons
-		sfx = sfx_ui_sd_module_turret
-		add_equipment_type = capital_ship
-		add_stats = {
-			hg_attack = 9.0
-			build_cost_ic = 1050
-		}
-		multiply_stats = {
-			naval_speed = -0.07
-			max_strength = 0.6
-		}
-		add_average_stats = {
-			hg_armor_piercing = 22
-		}
-		#build_cost_resources = {
-			#steel = 1
-		#}
-
-		# forbid_module_categories = {
-		#     ship_light_medium_battery
-		#     dp_light_battery
-		#     ship_light_battery  
-		# }
-
-		# can_convert_from = {
-		# 	module_category = ship_light_battery
-		# 	convert_cost_ic = 400
-		# }
-		# can_convert_from = {
-		# 	module_category = ship_medium_battery
-		# 	convert_cost_ic = 400
-		# }
-		critical_parts = { damaged_heavy_guns }
-	}
-
-	
-	ship_gw_medium_sponsons_2 = {  # 1910
-		abbreviation = "sao"
-		category = ship_medium_sponsons
-		parent = ship_gw_medium_sponsons_1
-		sfx = sfx_ui_sd_module_turret
-
-		add_equipment_type = capital_ship
-		add_stats = {
-			hg_attack = 12.0
-			build_cost_ic = 1200
-		}
-		multiply_stats = {
-			naval_speed = -0.08
-			max_strength = 0.6
-		}
-		add_average_stats = {
-			hg_armor_piercing = 25
-		}
-		#build_cost_resources = {
-			#steel = 1
-		#}
-
-		# forbid_module_categories = {
-		#     ship_light_medium_battery
-		#     dp_light_battery
-		#     ship_light_battery  
-		# }
-
-		can_convert_from = {
-			module_category = ship_medium_battery
-			convert_cost_ic = 600
-		}
-		can_convert_from = {
-			module = ship_medium_battery_1
-			convert_cost_ic = 500
-		}
-		critical_parts = { damaged_heavy_guns }
-	}
+	# 	can_convert_from = {
+	# 		module_category = ship_medium_battery
+	# 		convert_cost_ic = 500
+	# 		#convert_cost_resources = {
+	# 		#	steel = 2
+	# 		#}
+	# 	}
+	# 	can_convert_from = {
+	# 		module = ship_medium_battery_2
+	# 		convert_cost_ic = 350
+	# 		#convert_cost_resources = {
+	# 		#	steel = 1
+	# 		#}
+	# 	}
+	# 	critical_parts = { damaged_heavy_guns }
+	# }
 
 
 	
@@ -565,6 +489,8 @@ equipment_modules = {
 	#  Heavy Battery
 	########################################
 
+	## Pre - 1910 guns
+	# Heavy guns 1 (1906): high velocity, faster firing. British 12"/45, German 28 cm (11") L/45, French 305 mm (12"), US/Japan 12"/45
 	ship_gw_heavy_battery_1 = {
 		abbreviation = "gwsai"
 		category = ship_heavy_battery
@@ -572,8 +498,7 @@ equipment_modules = {
 		add_equipment_type = capital_ship
 		
 		add_stats = {
-			
-			hg_attack = 10
+			hg_attack = 5.5   #10 
 			build_cost_ic = 1550
 		}
 		multiply_stats = {
@@ -592,7 +517,8 @@ equipment_modules = {
 		critical_parts = { damaged_heavy_guns }
 	}
 
-
+	
+	# Heavy guns 2 (1910): larger or longer guns. British 13.5", German 30.5 cm (12") L/50, Austro-Hungarian 30.5 cm (12"), Italy 12"/46, Russia 12"/52
 	ship_gw_heavy_battery_2 = {
 		abbreviation = "gwsaj"
 		category = ship_heavy_battery
@@ -601,7 +527,7 @@ equipment_modules = {
 		add_equipment_type = capital_ship
 		
 		add_stats = {
-			hg_attack = 14
+			hg_attack = 7  #14
 			build_cost_ic = 1650
 		}
 		multiply_stats = {
@@ -626,6 +552,7 @@ equipment_modules = {
 	}
 
 
+	# Heavy guns 3 (1913): superfiring layouts, larger guns. British 15", German 38 cm (15"), US/Japan 14", French 340 mm (13.4")
 	ship_gw_heavy_battery_3 = {
 		abbreviation = "ooo"
 		category = ship_heavy_battery
@@ -634,7 +561,7 @@ equipment_modules = {
 		add_equipment_type = capital_ship
 		
 		add_stats = {
-			hg_attack = 18
+			hg_attack = 9  #18
 			build_cost_ic = 1750
 		}
 		multiply_stats = {
@@ -659,6 +586,7 @@ equipment_modules = {
 	}
 
 
+	# Heavy guns 4 (1917): triple mounts and 16" guns (US 16", Japan 41 cm (16.1"), US 14" triples)
 	ship_gw_heavy_battery_4 = {
 		abbreviation = "sal"
 		category = ship_heavy_battery
@@ -667,8 +595,7 @@ equipment_modules = {
 		add_equipment_type = capital_ship
 		
 		add_stats = {
-			
-			hg_attack = 22
+			hg_attack = 11  #22
 			build_cost_ic = 1850
 			
 		}
@@ -695,46 +622,11 @@ equipment_modules = {
 	}
 
 
-	ship_gw_heavy_battery_5 = {
-		abbreviation = "sal"
-		category = ship_heavy_battery
-		parent = ship_gw_heavy_battery_4
-		sfx = sfx_ui_sd_module_turret
-		add_equipment_type = capital_ship
-		
-		add_stats = {
-			
-			hg_attack = 26
-			build_cost_ic = 1850
-			
-		}
-		multiply_stats = {
-			naval_speed = -0.08
-		}
-		add_average_stats = {
-			hg_armor_piercing = 45
-		}
-		#build_cost_resources = {
-			#steel = 1
-			#chromium = 1
-		#}
-		can_convert_from = {
-			module_category = ship_heavy_battery
-			convert_cost_ic = 1450
-		}
-		
-		can_convert_from = {
-			module = ship_gw_heavy_battery_4
-			convert_cost_ic = 800
-		}
-		critical_parts = { damaged_heavy_guns }
-	}
-
-
 	########################################
-	#  Twin Heavy Battery
+	#  Heavy Sponsons
 	########################################
 
+	# Sponsons 1 (1906): twin wing turrets, 11-12" guns
 	ship_gw_heavy_sponsons_1 = {
 		abbreviation = "ooo"
 		category = ship_heavy_sponsons
@@ -742,7 +634,7 @@ equipment_modules = {
 		add_equipment_type = capital_ship
 		
 		add_stats = {
-			hg_attack = 14   # vanilla is 14 for 1
+			hg_attack = 8   		
 			build_cost_ic = 2950   # 1550 for one gun vanilla 
 		}
 		multiply_stats = {
@@ -762,6 +654,7 @@ equipment_modules = {
 	}
 
 
+	# Sponsons 2 (1910): improved wing turrets, 12-13.5" guns
 	ship_gw_heavy_sponsons_2 = {
 		abbreviation = "ooo"
 		category = ship_heavy_sponsons
@@ -770,7 +663,7 @@ equipment_modules = {
 		add_equipment_type = capital_ship
 		
 		add_stats = {
-			hg_attack = 22
+			hg_attack = 11
 			build_cost_ic = 2150
 		}
 		multiply_stats = {
@@ -794,7 +687,7 @@ equipment_modules = {
 	}
 
 
-	# ship_gw_twin_heavy_battery_3 = {   # last one in 1913
+	# ship_gw_heavy_sponsons_3 = {   # last one in 1913
 	# 	abbreviation = "ooo"
 	# 	category = ship_heavy_sponsons
 	# 	parent = ship_gw_heavy_sponsons_2
@@ -831,12 +724,12 @@ equipment_modules = {
 	#  Secondaries
 	########################################
 
+	# Light guns 1 (1906): base tier. 4-6" broadside secondaries
 	ship_gw_secondaries_1 = {
 		abbreviation = "sav"
 		category = ship_secondaries
 		sfx = sfx_ui_sd_module_turret
 
-		
 		add_stats = {
 			lg_attack = 2.5
 			build_cost_ic = 180
@@ -857,6 +750,7 @@ equipment_modules = {
 		critical_parts = { damaged_secondaries }
 	}
 
+	# Light guns 2 (1913): improved 4-6" secondaries, better shells
 	ship_gw_secondaries_2 = {
 		abbreviation = "saw"
 		category = ship_secondaries
@@ -883,6 +777,7 @@ equipment_modules = {
 	}
 
 
+	# Light guns 3 (1917): advanced 4-6" secondaries, better shells and fire control
 	ship_gw_secondaries_3 = {
 		abbreviation = "saw"
 		category = ship_secondaries
@@ -908,69 +803,30 @@ equipment_modules = {
 		critical_parts = { damaged_secondaries }
 	}
 
-	dp_ship_gw_secondaries_1 = {
-		abbreviation = "sax"
-		category = ship_dp_secondaries
-		gui_category = ship_secondaries
-		gfx = dp_secondary_battery_1
+
+	########################################
+	#  'Heavy Secondaries' (aka intermediate Side batteries)
+	########################################
+
+	# Heavy secondaries 1: group of four to six 7-8.5" casemate guns (and up to 10" on pre-dreadnought battleships)
+	ship_gw_heavy_secondaries_1 = {
+		abbreviation = "sav"
+		category = ship_heavy_secondaries
 		sfx = sfx_ui_sd_module_turret
+
 		add_stats = {
-			lg_attack = 3
-			anti_air_attack = 1
+			hg_attack = 3
 			build_cost_ic = 180
 		}
-
+		
 		multiply_stats = {
-			naval_speed = -0.01
+			naval_speed = -0.02
 		}
-		
+
 		add_average_stats = {
-			lg_armor_piercing = 3
+			lg_armor_piercing = 5.5
 		}
 		
-		can_convert_from = {
-			module_category = ship_secondaries
-			convert_cost_ic = 100
-		}
-
-		can_convert_from = {
-			module_category = ship_dp_secondaries
-			convert_cost_ic = 100
-		}
-		critical_parts = { damaged_secondaries }
-	}
-
-
-	dp_ship_gw_secondaries_2 = {
-		abbreviation = "say"
-		category = ship_dp_secondaries
-		gui_category = ship_secondaries
-		parent = dp_ship_gw_secondaries_1
-		gfx = dp_secondary_battery_2
-		sfx = sfx_ui_sd_module_turret
-		add_stats = {
-			lg_attack = 3.7
-			anti_air_attack = 2
-			build_cost_ic = 240
-		}
-
-		multiply_stats = {
-			naval_speed = -0.01
-		}
-		
-		add_average_stats = {
-			lg_armor_piercing = 4
-		}
-		
-		can_convert_from = {
-			module_category = ship_secondaries
-			convert_cost_ic = 150
-		}
-
-		can_convert_from = {
-			module_category = ship_dp_secondaries
-			convert_cost_ic = 150
-		}
 		critical_parts = { damaged_secondaries }
 	}
 

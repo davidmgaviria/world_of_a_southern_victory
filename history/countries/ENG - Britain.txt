@@ -257,38 +257,36 @@ set_major = yes		#gotta make sure its a major
 	#--------------- SHIP VARIANTS ----------------#
 	
 	# Dreadnoughts
-	create_equipment_variant = {   ## in production line when game begins
+	create_equipment_variant = {   ## in production line when game begins   # Orion, Monarch, Conqueror, Thunderer: 10 x 13.5" (5 twin, all centerline), 16 x 4"
 		name = "Orion Class"
 		type = ship_gw_hull_heavy_2
 		#name_group = ENG_SS_HISTORICAL
 		parent_version = 0
 		modules = {
 			fixed_ship_engine_slot = heavy_gw_ship_engine_2
-			fixed_ship_armor_slot = ship_gw_armor_bb_2  
+			fixed_ship_armor_slot = ship_gw_armor_bb_2
 			fixed_ship_secondaries_slot = ship_gw_secondaries_1
 			fixed_ship_battery_slot = ship_gw_heavy_battery_2
 			# custom
 			rear_1_custom_slot = ship_gw_heavy_battery_2
 			rear_2_custom_slot = ship_gw_heavy_battery_2
+			front_1_custom_slot = ship_gw_heavy_sponsons_2              # fifth turret (mid slots do not take heavy batteries)
 			mid_2_custom_slot = ship_gw_secondaries_1
-			mid_1_custom_slot = ship_gw_heavy_battery_2
-			front_1_custom_slot = ship_gw_heavy_battery_2
 		}
 	}
-	create_equipment_variant = {  # latest / fully deployed' dreadnought
+	create_equipment_variant = {  # latest / fully deployed' dreadnought   # Dreadnought, Bellerophon (3), St. Vincent (3), Neptune, Colossus (2): 10 x 12" (5 twin), 16-20 x 4" (Dreadnought 27 x 12-pdr)
 		name = "Dreadnought / St. Vincent / Colossus Class"
 		type = ship_gw_hull_heavy_1
 		#name_group = ENG_SS_HISTORICAL
 		parent_version = 0
 		modules = {
 			fixed_ship_engine_slot = heavy_gw_ship_engine_1
-			fixed_ship_armor_slot = ship_gw_armor_bb_1  
+			fixed_ship_armor_slot = ship_gw_armor_bb_1
 			fixed_ship_secondaries_slot = ship_gw_secondaries_1
 			fixed_ship_battery_slot = ship_gw_heavy_battery_1
 			# custom
 			rear_1_custom_slot = ship_gw_heavy_battery_1
 			rear_2_custom_slot = ship_gw_heavy_battery_1
-			mid_2_custom_slot = ship_gw_torpedo_1
 			mid_1_custom_slot = ship_gw_secondaries_1
 			front_1_custom_slot = ship_gw_heavy_sponsons_1
 		}
@@ -296,86 +294,82 @@ set_major = yes		#gotta make sure its a major
 	}
 
 	# Pre-Dreadnoughts
-	create_equipment_variant = {
-		name = "King Edward / Lord Nelson Class"			# 'technically' a pre-dreadnought, however in size and armor basically a dreadnought, and build in 1906-1909
+	create_equipment_variant = {   # King Edward VII class (8): 4 x 12" (2 twin), 4 x 9.2" (single), 10 x 6", 14 x 12-pdr; Lord Nelson, Agamemnon: 4 x 12", 10 x 9.2", 24 x 12-pdr
+		name = "King Edward / Lord Nelson Class"			# 'technically' a pre-dreadnought, however in size and armor basically a dreadnought
 		type = ship_gw_hull_heavy_1
 		#name_group = ENG_SS_HISTORICAL
 		parent_version = 0
 		modules = {
 			fixed_ship_engine_slot = heavy_gw_ship_engine_1
-			fixed_ship_armor_slot = ship_gw_armor_bb_1  
+			fixed_ship_armor_slot = ship_gw_armor_bb_1
 			fixed_ship_secondaries_slot = ship_gw_secondaries_1
 			fixed_ship_battery_slot = ship_gw_heavy_battery_1
 			# custom
 			rear_1_custom_slot = ship_gw_heavy_battery_1
-			rear_2_custom_slot = ship_gw_medium_sponsons_1
-			mid_2_custom_slot = ship_gw_torpedo_1
+			rear_2_custom_slot = ship_gw_heavy_secondaries_1            # 9.2" guns
 			mid_1_custom_slot = ship_gw_secondaries_1
-			front_1_custom_slot = ship_gw_medium_sponsons_1
+			front_1_custom_slot = ship_gw_heavy_secondaries_1           # 9.2" guns
 		}
 		obsolete = yes
 	}
-	create_equipment_variant = {
+	create_equipment_variant = {   # Royal Sovereign (8; 4 x 13.5"), Majestic, Canopus, Formidable, London, Duncan, Swiftsure: 4 x 12" (2 twin), 10-12 x 6"
 		# all the pre-dreadnought classes were basically the same with 4 large guns and a ton of 3-6" guns
-		name = "Royal Sovereign / Majestic / London Class" 			
+		name = "Royal Sovereign / Majestic / London Class"
 		type = ship_gw_predreadnought_hull
 		#name_group = ENG_SS_HISTORICAL
 		parent_version = 0
 		modules = {
 			fixed_ship_engine_slot = heavy_gw_ship_engine_0
-			fixed_ship_armor_slot = ship_gw_armor_bb_0  
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
 			fixed_ship_secondaries_slot = ship_gw_secondaries_1
 			fixed_ship_battery_slot = ship_gw_heavy_battery_1
 			# custom
 			rear_1_custom_slot = ship_gw_heavy_battery_1
-			mid_2_custom_slot = ship_gw_torpedo_1 
 			mid_1_custom_slot = ship_gw_secondaries_1
-			
 		}
 		obsolete = yes
 	}
 
 	# Battlecruiser
-	create_equipment_variant = {   # 8 x 13.5in, four centerline twin turrets
+	create_equipment_variant = {   # Lion, Princess Royal: 8 x 13.5" (4 twin, centerline), 16 x 4"
 		name = "Lion Class"
 		type = ship_gw_hull_heavy_1
 		parent_version = 0
 		modules = {
 			fixed_ship_engine_slot = heavy_gw_ship_engine_2
-			fixed_ship_armor_slot = ship_gw_armor_bc_2  # 9" battlecruiser armor
+			fixed_ship_armor_slot = ship_gw_armor_bc_2                  # 9" battlecruiser armor
 			fixed_ship_secondaries_slot = ship_gw_secondaries_1
 			fixed_ship_battery_slot = ship_gw_heavy_battery_2
 			# custom
 			rear_1_custom_slot = ship_gw_heavy_battery_2
 			rear_2_custom_slot = ship_gw_heavy_battery_2
 			front_1_custom_slot = ship_gw_heavy_battery_2
-			mid_2_custom_slot = ship_gw_torpedo_1
 			mid_1_custom_slot = ship_gw_secondaries_1
 		}
+		obsolete = yes
 	}
-	create_equipment_variant = {
-		name = "Invincible Class" 			
+	create_equipment_variant = {   # Invincible, Inflexible, Indomitable: 8 x 12" (4 twin, wing turrets in echelon), 16 x 4"
+		name = "Invincible Class"
 		type = ship_gw_hull_heavy_1
 		#name_group = ENG_SS_HISTORICAL
 		parent_version = 0
 		modules = {
 			fixed_ship_engine_slot = heavy_gw_ship_engine_1
-			fixed_ship_armor_slot = ship_gw_armor_bc_1  	# 6" battlecruiser armor		
+			fixed_ship_armor_slot = ship_gw_armor_bc_1                  # 6" battlecruiser armor
 			fixed_ship_secondaries_slot = ship_gw_secondaries_1
 			fixed_ship_battery_slot = ship_gw_heavy_battery_1
 			# custom
 			rear_1_custom_slot = ship_gw_heavy_battery_1
-			rear_2_custom_slot = ship_gw_torpedo_1
-			mid_2_custom_slot = ship_gw_torpedo_1
 			mid_1_custom_slot = ship_gw_secondaries_1
 			front_1_custom_slot = ship_gw_heavy_sponsons_1
 		}
 		obsolete = yes
 	}
 
+
 	
 	# First-Class Cruisers
-	create_equipment_variant = {   # heavy armored cruiser, 4 medium batteries: Duke of Edinburgh, Warrior, Minotaur, Defence
+	create_equipment_variant = {   # Duke of Edinburgh, Warrior, Minotaur classes: 4-6 x 9.2in, 4-10 x 7.5in
 		name = "Warrior / Minotaur Class Armored Cruiser"
 		type = ship_gw_hull_large_cruiser_1
 		parent_version = 0
@@ -387,11 +381,11 @@ set_major = yes		#gotta make sure its a major
 			# custom
 			rear_1_custom_slot = ship_gw_medium_battery_1
 			front_1_custom_slot = ship_gw_medium_battery_1
-			mid_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_heavy_secondaries_1
 			mid_2_custom_slot = ship_gw_torpedo_1
 		}
 	}
-	create_equipment_variant = {   # armored cruiser, 2-4 medium guns plus 6in: Cressy, Drake, Devonshire, Antrim classes
+	create_equipment_variant = {   # Cressy, Drake, Devonshire classes: 2 x 9.2in (Devonshire 4 x 7.5in), 6-16 x 6in
 		name = "Cressy / Devonshire Class Armored Cruiser"
 		type = ship_gw_hull_large_cruiser_1
 		parent_version = 0
@@ -401,13 +395,11 @@ set_major = yes		#gotta make sure its a major
 			fixed_ship_secondaries_slot = ship_gw_secondaries_1
 			fixed_ship_battery_slot = ship_gw_medium_battery_1
 			# custom
-			rear_1_custom_slot = ship_gw_medium_battery_1
-			front_1_custom_slot = ship_gw_light_medium_battery_1
-			mid_1_custom_slot = ship_gw_light_medium_battery_1
-			mid_2_custom_slot = ship_gw_torpedo_1
+			rear_1_custom_slot = ship_gw_torpedo_1
+			mid_1_custom_slot = ship_gw_secondaries_1
 		}
 	}
-	create_equipment_variant = {   # 6in-only armored cruiser, 14 x 6in: Monmouth / Kent class
+	create_equipment_variant = {   # Monmouth / Kent class: 14 x 6in (4 in twin turrets, 10 casemates)
 		name = "Monmouth / Kent Class Armored Cruiser"
 		type = ship_gw_hull_large_cruiser_1
 		parent_version = 0
@@ -417,13 +409,12 @@ set_major = yes		#gotta make sure its a major
 			fixed_ship_secondaries_slot = ship_gw_secondaries_1
 			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
 			# custom
-			rear_1_custom_slot = ship_gw_torpedo_1
-			front_1_custom_slot = ship_gw_light_medium_battery_1
-			mid_1_custom_slot = ship_gw_light_medium_battery_1
-			mid_2_custom_slot = ship_gw_light_medium_battery_1
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+			mid_2_custom_slot = ship_gw_torpedo_1
 		}
 	}
-	create_equipment_variant = {   # protected cruiser, no belt: Edgar, Powerful, Diadem classes
+	create_equipment_variant = {   # no belt; Powerful, Edgar, Blake (2 x 9.2in, 10-12 x 6in), Diadem (16 x 6in)
 		name = "Edgar / Diadem Class Protected Cruiser"
 		type = ship_gw_hull_large_cruiser_1
 		parent_version = 0
@@ -433,9 +424,7 @@ set_major = yes		#gotta make sure its a major
 			fixed_ship_battery_slot = ship_gw_medium_battery_1
 			# custom
 			rear_1_custom_slot = ship_gw_torpedo_1
-			front_1_custom_slot = ship_gw_light_medium_battery_1
-			mid_1_custom_slot = ship_gw_light_medium_battery_1
-			mid_2_custom_slot = ship_gw_light_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
 		}
 	}
 
@@ -450,9 +439,9 @@ set_major = yes		#gotta make sure its a major
 			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
 			# custom
 			rear_1_custom_slot = ship_gw_light_medium_battery_1
-			mid_2_custom_slot = ship_gw_light_medium_battery_1
 			mid_1_custom_slot = ship_gw_secondaries_1
 		}
+		obsolete = yes
 	}
 	create_equipment_variant = {   # scouts, 12-pdr / 4in guns: Forward, Pathfinder, Adventure, Boadicea, Topaze, Pelorus classes
 		name = "Scout Cruiser"
@@ -461,13 +450,14 @@ set_major = yes		#gotta make sure its a major
 		modules = {
 			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
 			fixed_ship_torpedo_slot = ship_gw_torpedo_1
-			fixed_ship_battery_slot = ship_gw_light_battery_1
+			fixed_ship_battery_slot = ship_gw_quickfire_battery_1
 			# custom
-			rear_1_custom_slot = ship_gw_light_battery_1
-			mid_2_custom_slot = ship_gw_light_battery_1
+			rear_1_custom_slot = ship_gw_quickfire_battery_1
 			mid_1_custom_slot = ship_gw_secondaries_1
 		}
+		obsolete = yes
 	}
+
 
 	# Destroyers
 	create_equipment_variant = {
@@ -478,9 +468,9 @@ set_major = yes		#gotta make sure its a major
 		modules = {
 			fixed_ship_engine_slot = light_gw_ship_engine_1
 			fixed_ship_torpedo_slot = ship_gw_torpedo_1
-			fixed_ship_battery_slot = ship_gw_light_battery_1
+			fixed_ship_battery_slot = ship_gw_quickfire_battery_1
 			# custom
-			rear_1_custom_slot = ship_gw_light_battery_1
+			rear_1_custom_slot = ship_gw_quickfire_battery_1
 		}
 	}
 	create_equipment_variant = {
@@ -491,9 +481,9 @@ set_major = yes		#gotta make sure its a major
 		modules = {
 			fixed_ship_engine_slot = light_gw_ship_engine_1
 			fixed_ship_torpedo_slot = ship_gw_torpedo_1
-			fixed_ship_battery_slot = ship_gw_light_battery_1
+			fixed_ship_battery_slot = ship_gw_quickfire_battery_1
 			# custom
-			rear_1_custom_slot = ship_gw_light_battery_1
+			rear_1_custom_slot = ship_gw_quickfire_battery_1
 		}
 		obsolete = yes
 	}

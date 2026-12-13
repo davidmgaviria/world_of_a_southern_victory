@@ -15,34 +15,29 @@ equipments = {
 				required = yes
 				allowed_module_categories = { cruiser_ship_engine }
 			}
-			fixed_ship_radar_slot = {
-				required = no
-				allowed_module_categories = { ship_sonar }
-			}
-			fixed_ship_anti_air_slot = {
-				required = no
-				allowed_module_categories = { ship_anti_air }
-			}
-			fixed_ship_fire_control_system_slot = {
-				required = no
-				allowed_module_categories = { ship_fire_control_system }
-			}
+			# fixed_ship_radar_slot = {
+			# 	required = no
+			# 	allowed_module_categories = { ship_sonar }
+			# }
+			# fixed_ship_anti_air_slot = {
+			# 	required = no
+			# 	allowed_module_categories = { ship_anti_air }
+			# }
+			# fixed_ship_fire_control_system_slot = {
+			# 	required = no
+			# 	allowed_module_categories = { ship_fire_control_system }
+			# }
 			fixed_ship_battery_slot = {
 				required = yes
 				allowed_module_categories = { }  # modules listed per class
 			}
 		}
 		
-		module_count_limit = {
-			category = ship_sonar
-			count < 2 
-		}
-		
 		default_modules = {
 			fixed_ship_engine_slot = cruiser_ship_engine_1
-			fixed_ship_radar_slot = empty
-			fixed_ship_anti_air_slot = empty
-			fixed_ship_fire_control_system_slot = empty
+			# fixed_ship_radar_slot = empty
+			# fixed_ship_anti_air_slot = empty
+			# fixed_ship_fire_control_system_slot = empty
 			fixed_ship_battery_slot = empty
 		}
 		
@@ -73,23 +68,23 @@ equipments = {
 		
 		module_slots = {
 			fixed_ship_engine_slot = inherit
-			fixed_ship_radar_slot = inherit
-			fixed_ship_anti_air_slot = inherit
+			fixed_ship_radar_slot = {
+				required = no
+				allowed_module_categories = { ship_sonar }
+			}
 			fixed_ship_torpedo_slot = {
 				required = no
 				allowed_module_categories = { ship_torpedo }
 			}
-			fixed_ship_fire_control_system_slot = inherit
 			fixed_ship_battery_slot = {
 				required = yes
-				allowed_module_categories = { ship_light_battery dp_light_battery ship_light_medium_battery }
+				allowed_module_categories = { ship_quickfire_battery ship_light_medium_battery }
 			}
 			# custom
 			rear_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
-					ship_light_battery
-					dp_light_battery
+					ship_quickfire_battery
 					ship_light_medium_battery
 					ship_torpedo
 					ship_anti_air
@@ -97,28 +92,32 @@ equipments = {
 					ship_depth_charge
 				}
 			}
-			mid_2_custom_slot = {
+			mid_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
-					ship_light_battery
-					dp_light_battery
-					ship_light_medium_battery
+					ship_secondaries
 					ship_torpedo
 					ship_anti_air
-					ship_secondaries
-					ship_dp_secondaries
 					ship_mine_layer
 					ship_depth_charge
 				}
 			}
-			mid_1_custom_slot = mid_2_custom_slot
+			front_1_custom_slot = {
+				required = no
+				allowed_module_categories = {
+					ship_light_medium_battery
+					ship_medium_battery
+					ship_torpedo
+					ship_anti_air
+				}
+			}
 		}
 		
 		default_modules = {
 			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
 			rear_1_custom_slot = empty
-			mid_2_custom_slot = empty
 			mid_1_custom_slot = empty
+			front_1_custom_slot = empty
 		}
 
 		# stats
@@ -149,21 +148,19 @@ equipments = {
 		module_slots = {
 			fixed_ship_engine_slot = inherit
 			fixed_ship_radar_slot = inherit
-			fixed_ship_anti_air_slot = inherit
 			fixed_ship_torpedo_slot = inherit
-			fixed_ship_fire_control_system_slot = inherit
 			fixed_ship_battery_slot = inherit
 			# custom
 			rear_1_custom_slot = inherit
-			mid_2_custom_slot = inherit
 			mid_1_custom_slot = inherit
+			front_1_custom_slot = inherit
 		}
 		
 		default_modules = {
 			fixed_ship_engine_slot = cruiser_gw_ship_engine_2
 			rear_1_custom_slot = empty
-			mid_2_custom_slot = empty
 			mid_1_custom_slot = empty
+			front_1_custom_slot = empty
 		}
 		
 		# stats
@@ -194,30 +191,20 @@ equipments = {
 		module_slots = {
 			fixed_ship_engine_slot = inherit
 			fixed_ship_radar_slot = inherit
-			fixed_ship_anti_air_slot = inherit
-			fixed_ship_fire_control_system_slot = inherit
 			fixed_ship_torpedo_slot = inherit
 			fixed_ship_battery_slot = inherit
 			# custom
 			rear_1_custom_slot = inherit
-			mid_2_custom_slot = inherit
 			mid_1_custom_slot = inherit
-			front_1_custom_slot = {
-				required = no
-				allowed_module_categories = {
-					ship_light_medium_battery
-					ship_medium_battery
-					ship_torpedo
-					ship_anti_air
-				}
-			}
+			mid_2_custom_slot = mid_1_custom_slot
+			front_1_custom_slot = inherit
 		}
 		
 		default_modules = {
 			fixed_ship_engine_slot = cruiser_gw_ship_engine_3
 			rear_1_custom_slot = empty
-			mid_2_custom_slot = empty
 			mid_1_custom_slot = empty
+			mid_2_custom_slot = empty
 			front_1_custom_slot = empty
 		}
 
@@ -258,16 +245,17 @@ equipments = {
 				required = no   # armor isnt required, depends on whether protected or armored
 				allowed_module_categories = { ship_cruiser_armor }	
 			}
-			fixed_ship_radar_slot = inherit
-			fixed_ship_anti_air_slot = inherit
 			fixed_ship_secondaries_slot = {
 				required = no
-				allowed_module_categories = { ship_secondaries ship_dp_secondaries }
+				allowed_module_categories = { ship_secondaries }
 			}
-			fixed_ship_fire_control_system_slot = inherit
+			fixed_ship_fire_control_system_slot = {
+				required = no
+				allowed_module_categories = { ship_fire_control_system }
+			}
 			fixed_ship_battery_slot = {
 				required = yes
-				allowed_module_categories = { ship_light_medium_battery  ship_medium_battery }
+				allowed_module_categories = { ship_light_medium_battery  ship_medium_battery  ship_heavy_battery }
 			}
 			
 			# custom
@@ -283,21 +271,19 @@ equipments = {
 					ship_seaplane_support
 				}
 			}
-			mid_2_custom_slot = {
+			mid_1_custom_slot = {
 				required = no
 				allowed_module_categories = {
-					ship_light_medium_battery
-					ship_medium_battery
+					ship_heavy_secondaries
+					ship_secondaries
 					ship_torpedo
 					ship_anti_air
-					ship_secondaries
-					ship_dp_secondaries
 					ship_mine_layer
 					ship_depth_charge
 					ship_seaplane_support
 				}
 			}
-			mid_1_custom_slot = mid_2_custom_slot
+			mid_2_custom_slot = mid_1_custom_slot
 			front_1_custom_slot = {    # no front, crusiers didnt have superfiring turrets before 1908
 				required = no
 				allowed_module_categories = {
@@ -312,8 +298,8 @@ equipments = {
 		default_modules = {
 			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
 			rear_1_custom_slot = empty
-			mid_2_custom_slot = empty
 			mid_1_custom_slot = empty
+			mid_2_custom_slot = empty
 			front_1_custom_slot = empty
 		}
 
