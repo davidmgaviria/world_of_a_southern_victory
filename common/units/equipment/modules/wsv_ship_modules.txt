@@ -130,38 +130,6 @@ equipment_modules = {
 		critical_parts = { damaged_light_guns }
 	}
 
-	# ship_gw_quickfire_battery_4 = {
-	# 	abbreviation = "sad"
-	# 	category = ship_quickfire_battery
-	# 	parent = ship_gw_quickfire_battery_3
-	# 	sfx = sfx_ui_sd_module_turret
-		
-	# 	add_stats = {
-	# 		lg_attack = 2.3
-	# 		build_cost_ic = 175	
-	# 	}
-	# 	#build_cost_resources = {
-	# 		#steel = 1
-	# 	#}
-	# 	multiply_stats = {
-	# 		naval_speed = -0.04
-	# 	}
-	# 	add_average_stats = {
-	# 		lg_armor_piercing = 2.5
-	# 	}
-		
-	# 	can_convert_from = {
-	# 		module_category = ship_quickfire_battery
-	# 		convert_cost_ic = 190
-	# 	}
-			
-	# 	can_convert_from = {
-	# 		module = ship_gw_quickfire_battery_3
-	# 		convert_cost_ic = 120
-	# 	}
-	# 	critical_parts = { damaged_light_guns }
-	# }
-
 
 	########################################
 	## Light (Cruiser) Battery
@@ -278,45 +246,6 @@ equipment_modules = {
 		critical_parts = { damaged_light_guns }
 	}
 
-
-	# ship_gw_light_medium_battery_4 = {
-	# 	abbreviation = "sau"
-	# 	category = ship_light_medium_battery
-	# 	gui_category = ship_medium_battery
-	# 	sfx = sfx_ui_sd_module_turret
-	# 	parent = ship_gw_light_medium_battery_3
-	# 	add_stats = {
-	# 		lg_attack = 4.7
-	# 		build_cost_ic = 425
-	# 	}
-	# 	multiply_stats = {
-	# 		naval_speed = -0.06
-	# 	}
-	# 	add_average_stats = {
-	# 		lg_armor_piercing = 9
-	# 		max_strength = 20
-	# 	}
-	# 	#build_cost_resources = {
-	# 	#	steel = 1
-	# 	#}
-
-	# 	forbid_module_categories = {
-	# 	     ship_medium_battery
-	# 	}
-
-	# 	can_convert_from = {
-	# 		module_category = ship_medium_battery
-	# 		convert_cost_ic = 600
-	# 		#convert_cost_resources = {
-	# 		#	steel = 1
-	# 		#}
-	# 	}
-	# 	can_convert_from = {
-	# 		module = ship_gw_light_medium_battery_3
-	# 		convert_cost_ic = 400
-	# 	}
-	# 	critical_parts = { damaged_light_guns }
-	# }
 
 	########################################
 	#  MEDIUM BATTERY
@@ -810,6 +739,7 @@ equipment_modules = {
 		}
 	}
 
+	
 	ship_gw_fire_control_system_2 = {
 		abbreviation = ""
 		category = ship_fire_control_system
@@ -835,12 +765,12 @@ equipment_modules = {
 
 
 	########################################
-	#  Sonar
+	#  Hydrophones
 	########################################
 
-	ship_gw_sonar_1 = {
+	ship_gw_hydrophone_1 = {  
 		abbreviation = "sdc"
-		category = ship_sonar
+		category = ship_hydrophone
 		gfx = ship_sonar_1
 		sfx = sfx_ui_sd_module_sonar
 		
@@ -850,12 +780,12 @@ equipment_modules = {
 		}
 	}
 
-	ship_gw_sonar_2 = {
+	ship_gw_hydrophone_2 = {			
 		abbreviation = "sdd"
-		category = ship_sonar
+		category = ship_hydrophone
 		gfx = ship_sonar_2
 		sfx = sfx_ui_sd_module_sonar
-		parent = ship_sonar_1
+		parent = ship_gw_hydrophone_1
 		add_stats = {
 			sub_detection = 12.0
 			build_cost_ic = 60
@@ -964,7 +894,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 
 		add_stats = {
-			torpedo_attack = 14
+			torpedo_attack = 12
 			build_cost_ic = 120
 		}
 		multiply_stats = {
@@ -998,7 +928,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 
 		add_stats = {
-			torpedo_attack = 20
+			torpedo_attack = 16
 			naval_torpedo_hit_chance_factor = 0.01
 			build_cost_ic = 120
 		}
@@ -1031,7 +961,7 @@ equipment_modules = {
 		sfx = sfx_ui_sd_module_turret
 
 		add_stats = {
-			torpedo_attack = 10   # original subs sucked
+			torpedo_attack = 8   # original subs sucked
 			build_cost_ic = 80
 			naval_torpedo_hit_chance_factor = -0.12   # roll this into the hull actually
 		}
@@ -1050,6 +980,31 @@ equipment_modules = {
 		abbreviation = "scgm"
 		category = ship_torpedo_sub
 		parent = ship_gw_torpedo_sub_1
+		
+		sfx = sfx_ui_sd_module_turret
+
+		add_stats = {
+			torpedo_attack = 12
+			build_cost_ic = 100
+		}
+		multiply_stats = {
+			naval_speed = -0.02			
+		}
+		build_cost_resources = {
+			steel = 0
+		}
+		can_convert_from = {
+			module_category = ship_torpedo_sub
+			convert_cost_ic = 60
+		}
+		critical_parts = { damaged_torpedoes jammed_torpedo }
+	}
+
+
+	ship_gw_torpedo_sub_3 = {   # sub torpedo
+		abbreviation = "scgm"
+		category = ship_torpedo_sub
+		parent = ship_gw_torpedo_sub_2
 		
 		sfx = sfx_ui_sd_module_turret
 
@@ -1255,34 +1210,35 @@ equipment_modules = {
 		}	
 	}
 
-	# # 1916 advanced armor
-	# ship_gw_armor_bb_3 = {
-	# 	abbreviation = "sdi"
-	# 	category = ship_heavy_armor
-	#	parent = ship_gw_armor_bb_2
-	# 	gfx = ship_armor_thick_3
+	# 13-14" battleship armor (1913)
+	ship_gw_armor_bb_3 = {
+		abbreviation = "sdi"
+		category = ship_heavy_armor
+		parent = ship_gw_armor_bb_2
+		gfx = ship_armor_thick_3
 	
-	# 	multiply_stats = {
-	# 		build_cost_ic = 0.36
-	# 		naval_speed = -0.22
-	# 		max_strength = 0.175
-	# 	}
-	# 	build_cost_resources = {
-	# 		steel = 1
-	# 		chromium = 1
-	# 	}
-	# 	add_stats = {
-	# 		armor_value = 40
-	# 		naval_torpedo_enemy_critical_chance_factor = -0.2
-	# 		naval_torpedo_damage_reduction_factor = 0.2
-	# 	}
-	# 	dismantle_cost_ic = 7500
-	# 	can_convert_from = {
-	# 		module_category = ship_heavy_armor
-	# 		convert_cost_ic = 7500
-	# 	}
-	# }
+		multiply_stats = {
+			build_cost_ic = 0.36
+			naval_speed = -0.22
+			max_strength = 0.175
+		}
+		build_cost_resources = {
+			steel = 1
+			chromium = 1
+		}
+		add_stats = {
+			armor_value = 40
+			naval_torpedo_enemy_critical_chance_factor = -0.2
+			naval_torpedo_damage_reduction_factor = 0.2
+		}
+		dismantle_cost_ic = 7500
+		can_convert_from = {
+			module_category = ship_heavy_armor
+			convert_cost_ic = 7500
+		}
+	}
 	
+
 	## ---- Battlecruiser Armor
 	# 6" battlecruiser armor  (1905)
 	ship_gw_armor_bc_1 = {
@@ -1306,7 +1262,7 @@ equipment_modules = {
 		}
 	}
 
-	# 9" battlecruiser armor (1910)
+	# 9-10" battlecruiser armor (1910)
 	ship_gw_armor_bc_2 = {
 		abbreviation = "sdh"
 		category = ship_heavy_armor
@@ -1331,31 +1287,32 @@ equipment_modules = {
 		}
 	}
 
-	# ship_gw_armor_bc_3 = {  
-	# 	abbreviation = "sdj"
-	# 	category = ship_heavy_armor
-	# 	gfx = ship_armor_3
-	# 	parent = ship_gw_armor_bc_2
-	# 	multiply_stats = {
-	# 		build_cost_ic = 0.15
-	# 		#naval_speed = -0.07
-	# 		max_strength = 0.10
-	# 	}
-	# 	build_cost_resources = {
-	# 		steel = 1
-	# 		chromium = 1
-	# 	}
-	# 	add_stats = {
-	# 		armor_value = 34
-	# 		naval_torpedo_enemy_critical_chance_factor = -0.15
-	# 		naval_torpedo_damage_reduction_factor = 0.2
-	# 	}
-	# 	dismantle_cost_ic = 6200
-	# 	can_convert_from = {
-	# 		module_category = ship_heavy_armor
-	# 		convert_cost_ic = 6200
-	# 	}
-	# }
+	# 12" battlecruiser armor (1913)
+	ship_gw_armor_bc_3 = {  
+		abbreviation = "sdj"
+		category = ship_heavy_armor
+		gfx = ship_armor_3
+		parent = ship_gw_armor_bc_2
+		multiply_stats = {
+			build_cost_ic = 0.15
+			#naval_speed = -0.07
+			max_strength = 0.10
+		}
+		build_cost_resources = {
+			steel = 1
+			chromium = 1
+		}
+		add_stats = {
+			armor_value = 34
+			naval_torpedo_enemy_critical_chance_factor = -0.15
+			naval_torpedo_damage_reduction_factor = 0.2
+		}
+		dismantle_cost_ic = 6200
+		can_convert_from = {
+			module_category = ship_heavy_armor
+			convert_cost_ic = 6200
+		}
+	}
 
 	## ---- 'Heavy' Cruiser Armor
 	# 6" armored cruiser armor  (pree-1900)
@@ -1375,26 +1332,26 @@ equipment_modules = {
 		}
 	}
 
-	# improved amror (1916)
-	ship_gw_armor_cruiser_2 = {  
-		abbreviation = "sdm"
-		category = ship_cruiser_armor
-		gfx = ship_armor_thin_2
-		parent = ship_gw_armor_cruiser_1
-		multiply_stats = {
-			build_cost_ic = 0.15
-			naval_speed = -0.05
-			max_strength = 0.05
-		}
-		dismantle_cost_ic = 3000
+	# # improved amror (1916)
+	# ship_gw_armor_cruiser_2 = {  
+	# 	abbreviation = "sdm"
+	# 	category = ship_cruiser_armor
+	# 	gfx = ship_armor_thin_2
+	# 	parent = ship_gw_armor_cruiser_1
+	# 	multiply_stats = {
+	# 		build_cost_ic = 0.15
+	# 		naval_speed = -0.05
+	# 		max_strength = 0.05
+	# 	}
+	# 	dismantle_cost_ic = 3000
 		
-		add_stats = {
-			armor_value = 8
-		}
-		#build_cost_resources = {
-		#	steel = 1
-		#}
-	}
+	# 	add_stats = {
+	# 		armor_value = 8
+	# 	}
+	# 	#build_cost_resources = {
+	# 	#	steel = 1
+	# 	#}
+	# }
 
 	# ship_gw_armor_cruiser_3 = { 
 	# 	abbreviation = "sdn"
