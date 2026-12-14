@@ -16,7 +16,9 @@ replace_path="common/country_tags"
 replace_path="common/decisions"
 replace_path="common/decisions/categories"
 replace_path="common/dynamic_modifiers"
+replace_path="common/factions"
 replace_path="common/factions/goals"
+replace_path="common/factions/templates"
 replace_path="commom/focus_inlay_windows"
 replace_path="common/ideas"
 replace_path="common/ideologies"
@@ -52,7 +54,6 @@ replace_path="history/states"
 replace_path="gfx/loadingscreens"
 replace_path="map/strategicregions"
 replace_path="map"
-
 
 tags={
 	"Alternative History"
