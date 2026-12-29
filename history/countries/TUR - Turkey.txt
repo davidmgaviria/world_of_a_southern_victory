@@ -70,7 +70,7 @@ if = { limit = { has_start_date < 1937.1.1 }
 
 1910.1.1 = {
 	oob = "TUR_1910"
-	#set_naval_oob = "TUR_1910_naval_mtg"
+	set_naval_oob = "TUR_1910_naval_mtg"
 
 	## Turkish Europe ##
 	761 = { set_state_flag = ottoman_europe_state }
@@ -127,12 +127,14 @@ if = { limit = { has_start_date < 1937.1.1 }
 
 		# Naval
 		ww1_destroyer1 = 1
-		#ww1_destroyer2 = 1
-		#ww1_light_cruiser1 = 1
-		#ww1_heavy_cruiser1 = 1
+		ww1_cruiser1 = 1
 		ww1_battleship1 = 1
-		ww1_submarine1 = 1
+		ww1_ship_armor1 = 1
 
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		chemical_research = 1
@@ -140,16 +142,68 @@ if = { limit = { has_start_date < 1937.1.1 }
 		# Industry
 	}
 
-	# create_equipment_variant={ name="Assari Tewfik Class" type=heavy_cruiser_1900 parent_version = 0 obsolete=yes upgrades={ ship_gun_upgrade=1 ship_armor_upgrade=4 ship_engine_upgrade=0 ship_reliability_upgrade=5           } }
-	# create_equipment_variant={ name="Assari Shevket Class" type=heavy_cruiser_1900 parent_version = 1 obsolete=yes upgrades={ ship_gun_upgrade=0 ship_armor_upgrade=0 ship_engine_upgrade=0 ship_reliability_upgrade=0           } }
-	# create_equipment_variant={ name="Avni Illah Class" type=heavy_cruiser_1900 parent_version = 2 obsolete=yes upgrades={ ship_gun_upgrade=0 ship_armor_upgrade=0 ship_engine_upgrade=0 ship_reliability_upgrade=0           } }
-	# create_equipment_variant={ name="İclaliye Class" type=heavy_cruiser_1900 parent_version = 3 obsolete=yes upgrades={ ship_gun_upgrade=0 ship_armor_upgrade=0 ship_engine_upgrade=0 ship_reliability_upgrade=0           } }
-	# create_equipment_variant={ name="Feth-i Bülend Class" type=heavy_cruiser_1900 parent_version = 4 obsolete=yes upgrades={ ship_gun_upgrade=0 ship_armor_upgrade=5 ship_engine_upgrade=0 ship_reliability_upgrade=5           } }
-	# create_equipment_variant={ name="Hamidieh Class" type=heavy_cruiser_1900 parent_version = 0 obsolete=no upgrades={ ship_gun_upgrade=0 ship_armor_upgrade=0 ship_engine_upgrade=0 ship_reliability_upgrade=0           } }
-	# create_equipment_variant={ name="Heibetnuma Class" type=light_cruiser_1890 parent_version = 0 obsolete=yes upgrades={ ship_gun_upgrade=5  ship_engine_upgrade=0 ship_reliability_upgrade=5 ship_anti_air_upgrade=0          } }
-	# create_equipment_variant={ name="Lutfi Humayun Class" type=light_cruiser_1890 parent_version = 1 obsolete=yes upgrades={ ship_gun_upgrade=5  ship_engine_upgrade=0 ship_reliability_upgrade=5 ship_anti_air_upgrade=0          } }
-	# create_equipment_variant={ name="Medjidieh Class" type=light_cruiser_1900 parent_version = 0 obsolete=no upgrades={ ship_gun_upgrade=1  ship_engine_upgrade=3 ship_reliability_upgrade=4 ship_anti_air_upgrade=0          } }
-	# create_equipment_variant={ name="S165 Class" type=destroyer_1906 parent_version = 0 obsolete=no upgrades={     ship_anti_air_upgrade=0    ship_ASW_upgrade=0 destroyer_engine_upgrade=2    ship_torpedo_upgrade=1 } }
+
+	#--------------- SHIP VARIANTS ----------------#
+
+	# Pre-Dreadnought
+	create_equipment_variant = {   # Mesudiye (rebuilt 1903): 2 x 9" (229 mm) turrets never fitted, light-medium stand-in, 12 x 5.9" (150 mm), ~16-17 kn
+		name = "Mesudiye Class"
+		type = ship_gw_predreadnought_hull
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1         # 12 guns = two slots (fixed + mid_1)
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+		obsolete = yes
+	}
+ 
+	# Coastal Defence Ships
+	create_equipment_variant = {   # Asar-i Tevfik (rebuilt 1903-06): 3 x 5.9" (150 mm) = 2 slots, 7 x 4.7" (120 mm), ~15 kn
+		name = "Asar-i Tevfik Class"
+		type = ship_gw_hull_coastal_defense_ship_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+		}
+	}
+ 
+	# Protected Cruisers
+	create_equipment_variant = {   # Hamidiye, Mecidiye: 2 x 6" (152 mm), 8 x 4.7" (120 mm), 2 tubes, ~22 kn
+		name = "Hamidiye Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+ 
+	# Destroyers
+	create_equipment_variant = {   # Samsun, Yarhisar, Tasoz, Basra (Durandal design, 1907): ~300 t, 1 x 65 mm (2.6"), 6 x 47 mm, 2 tubes
+		name = "Samsun Class Early Destroyer"
+		type = ship_gw_hull_coastal_destroyer
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+		obsolete = yes
+	}
 }
 
 

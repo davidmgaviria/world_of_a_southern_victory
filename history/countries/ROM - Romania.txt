@@ -10,7 +10,7 @@ set_research_slots = 3
 
 1910.1.1 = {
 	oob = "ROM_1910"
-	#set_naval_oob = "ROM_1910_naval_mtg"
+	set_naval_oob = "ROM_1910_naval_mtg"
 
 	# Country leaders #
 	recruit_character = ROM_ferdinand_i
@@ -73,13 +73,34 @@ set_research_slots = 3
 
 		# Naval
 		ww1_destroyer1 = 1
-		#ww1_light_cruiser1 = 1
 
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		ww1_fortification1 = 1
 
 		# Industry
+	}
+
+
+	#--------------- SHIP VARIANTS ----------------#
+
+	# Destroyers
+	create_equipment_variant = {   # Elisabeta (rearmed 1907): 1,300 t, 4 x 4.7" (120 mm), 4 x 3" (75 mm), 2 tubes
+		name = "Elisabeta Class Early Destroyer"
+		type = ship_gw_hull_coastal_destroyer
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+		obsolete = yes
 	}
 }
 

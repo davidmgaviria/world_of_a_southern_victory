@@ -8,7 +8,7 @@ set_research_slots = 3
 
 1910.1.1 = {
 	oob = "CHL_1910"
-	#set_naval_oob = "CHL_1910_naval_mtg"
+	set_naval_oob = "CHL_1910_naval_mtg"
 
 	create_country_leader={ name = "Juan Luis Sanfuentes" desc=CHL_juan_luis_sanfuentes_DESC picture="gfx/portraits/CHL/country_leaders/CHL_juan_luis_sanfuentes.dds" expire="1935.1.1" ideology=liberalism traits={  } }
 	create_country_leader={ name = "Elías Fernández Albano" desc=CHL_elias_fernandez_albano_DESC picture="gfx/portraits/CHL/country_leaders/CHL_elias_fernandez_albano.dds" expire="1935.1.1" ideology=liberalism traits={  } }
@@ -57,17 +57,113 @@ set_research_slots = 3
 
 		# Naval
 		ww1_destroyer1 = 1
-		#ww1_light_cruiser1 = 1
-		#ww1_heavy_cruiser1 = 1
+		ww1_cruiser1 = 1
 		ww1_battleship1 = 1
-		ww1_battleship2 = 1
+		ww1_ship_armor1 = 1
 
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		chemical_research = 1
 		ww1_fortification1 = 1
 
 		# Industry
+	}
+
+	
+	#--------------- SHIP VARIANTS ----------------#
+ 
+	# Pre-Dreadnought
+	create_equipment_variant = {   # Capitan Prat: 4 x 9.4" (240 mm, 4 single), 8 x 4.7" (4 twin), 11.8" (300 mm) belt, tubes dropped, ~19.5 kn
+		name = "Capitan Prat Class"
+		type = ship_gw_predreadnought_hull
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+		}
+		obsolete = yes
+	}
+ 
+	# Armored Cruisers
+	create_equipment_variant = {   # O'Higgins: 4 x 8", 10 x 6", 4 x 4.7"; Esmeralda: 2 x 8", 16 x 6"; Blanco Encalada, Chacabuco: 2 x 8", 10 x 6" / 4.7"; 3 tubes, ~21-23 kn
+		name = "O'Higgins Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1         # 10-16 guns = two slots (fixed + mid_1)
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+ 
+	# Protected Cruisers
+	create_equipment_variant = {   # Ministro Zenteno: 8 x 6" (2 main + 6 broadside), 3 tubes, ~20 kn
+		name = "Ministro Zenteno Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+ 
+	# Small Cruisers
+	create_equipment_variant = {   # Presidente Errazuriz: 2,047 t, 4 x 6" (152 mm) + 2 x 4.7" (rearmed 1908), 3 tubes, 18.3 kn
+		name = "Presidente Errazuriz Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+ 
+	# Destroyers
+	create_equipment_variant = {   # Capitan Orella class (4, 1896): 300 t, 30 kn, 2 tubes
+		name = "Capitan Orella Class Early Destroyer"
+		type = ship_gw_hull_coastal_destroyer
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Capitan Merino Jarpa class (3, 1902): 321 t, 30 kn, 2 tubes
+		name = "Capitan Merino Jarpa Class Destroyer"
+		type = ship_gw_hull_light_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
 	}
 }
 

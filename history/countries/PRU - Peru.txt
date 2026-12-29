@@ -7,7 +7,7 @@ set_convoys=5
 1910.1.1 = {
 
 	oob="PRU_1910"
-	#set_naval_oob = "PRU_1910_naval_mtg"
+	set_naval_oob = "PRU_1910_naval_mtg"
 
 	create_country_leader={ name = "Óscar Raymundo Benavides" desc=PRU_oscar_raymundo_benavides_DESC picture="gfx/portraits/PRU/country_leaders/PRU_oscar_raymundo_benavides.dds" expire="1935.1.1" ideology=liberalism traits={  } }
 	create_country_leader={ name = "José Simón Pardo" desc=PRU_jose_simon_pardo_DESC picture="gfx/portraits/PRU/country_leaders/PRU_jose_simon_pardo.dds" expire="1935.1.1" ideology=liberalism traits={  } }
@@ -41,9 +41,29 @@ set_convoys=5
 
 		# Naval
 		ww1_destroyer1 = 1
-		#ww1_light_cruiser1 = 1
-		#ww1_heavy_cruiser1 = 1
-		ww1_battleship1 = 1
+		ww1_cruiser1 = 1
+
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_naval_mine = 1
+	}
+
+
+	#--------------- SHIP VARIANTS ----------------#
+
+	# Scout Cruisers
+	create_equipment_variant = {   # Almirante Grau, Coronel Bolognesi: 3,100 t, 2 x 6" (152 mm), 8 x 3" (76 mm), 2 tubes, ~24 kn
+		name = "Almirante Grau Class Scout Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
 	}
 }
 

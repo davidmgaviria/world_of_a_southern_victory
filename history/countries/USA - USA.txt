@@ -11,7 +11,7 @@ set_major = yes		#gotta make sure its a major
 
 1910.1.1 = {
 	oob = "USA_1910"
-	#set_naval_oob = "USA_1910_naval_mtg"
+	set_naval_oob = "USA_1910_naval_mtg"
 	#load_focus_tree = usa_focus   ## TODO - disabled to allow testing of 'Europe Great War'
 
 	# US Politics
@@ -152,18 +152,176 @@ set_major = yes		#gotta make sure its a major
 
 		# Naval
 		ww1_destroyer1 = 1
-		#ww1_light_cruiser1 = 1
-		#ww1_heavy_cruiser1 = 1
+		ww1_smoke_generator = 1
+		ww1_cruiser1 = 1
 		ww1_battleship1 = 1
-		ww1_battleship2 = 1
 		ww1_submarine1 = 1
+		ww1_ship_armor1 = 1
+		ww1_ship_armor2 = 1
+
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_basic_fire_targetting = 1
 		ww1_transport = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		chemical_research = 1
 		ww1_fortification1 = 1
 
 		# Industry
+	}
+
+
+	#--------------- SHIP VARIANTS ----------------#
+	#   - 10 variants, all the US's own (structures copied from the German variants, nothing reused, no US dreadnought is in service yet
+
+	# Coastal Defense Ships
+	create_equipment_variant = {   # design (6): 4 x 10" (254 mm) (2 twin), 5-6" secondaries, no tubes, ~14 kn
+		name = "Nevada Class"
+		type = ship_gw_hull_coastal_defense_ship_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+		}
+	}
+
+	# Pre-Dreadnoughts
+	create_equipment_variant = {   # design (8; Indiana types rolled in): 4 x 12-13" (305-330 mm) (2 twin), 4 x 8" (203 mm) (2 twin), 5-6" secondaries, ~16 kn
+		name = "Kearsarge Class"
+		type = ship_gw_predreadnought_hull
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_heavy_secondaries_1
+		}
+	}
+	create_equipment_variant = {   # design (6): 4 x 12" (305 mm) (2 twin), 8 x 8" (203 mm) (4 twin), 5-6" secondaries, ~18 kn
+		name = "Connecticut Class"
+		type = ship_gw_predreadnought_hull
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_heavy_secondaries_1
+			mid_2_custom_slot = ship_gw_heavy_secondaries_1
+		}
+	}
+
+	# Dreadnought (production line)
+	create_equipment_variant = {   # design (6: 2 in service, 2 about 70% built, 2 ordered 1909): 12 x 12" (305 mm) (6 twin, Nassau pattern), 5" (127 mm) secondaries, ~20 kn
+		name = "Remembrance Class"
+		type = ship_gw_hull_heavy_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_bb_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			rear_2_custom_slot = ship_gw_heavy_sponsons_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+			front_1_custom_slot = ship_gw_heavy_sponsons_1
+		}
+	}
+
+	# Armored Cruisers
+	create_equipment_variant = {   # design (6): 4 x 10" (254 mm) (2 twin), 4 x 8" (203 mm) casemate group, 6" (152 mm) secondaries, no tubes, ~22 kn
+		name = "California Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_heavy_secondaries_1
+		}
+	}
+
+	# Protected Cruisers
+	create_equipment_variant = {   # design (4): 2 x 8" (203 mm), 8 x 5-6" (127-152 mm), no tubes, ~20 kn
+		name = "Baltimore Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+		}
+	}
+
+	# Scout Cruisers
+	create_equipment_variant = {   # design (7): 2 x 5" (127 mm) + 6 x 3" (76 mm), 2 tubes, ~26 kn turbines
+		name = "Chester Class Scout Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_quickfire_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_quickfire_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+
+	# Destroyers
+	create_equipment_variant = {   # design (about 14): 2 x 3" (76 mm) + 5 x 6-pdr (57 mm), 2 tubes, ~28 kn
+		name = "Bainbridge Class Destroyer"
+		type = ship_gw_hull_light_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # design (about 20): 5 x 3" (76 mm), 3 tubes, ~29 kn
+		name = "Smith Class Destroyer"
+		type = ship_gw_hull_light_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+			mid_1_custom_slot = ship_gw_light_battery_1
+		}
+	}
+
+	# Submarines
+	create_equipment_variant = {   # design (8): Holland family, 1-2 x 18" (457 mm) bow tubes, coastal boats
+		name = "Plunger Class Submarine"
+		type = ship_gw_hull_coastal_sub_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = sub_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_sub_1
+		}
 	}
 }
 

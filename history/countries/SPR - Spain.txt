@@ -31,7 +31,7 @@ create_navy_leader={  name = "Rodriguez Alvaro" id=86051 portrait_path="gfx/lead
 
 1910.1.1 = {
 	oob = "SPR_1910"
-	#set_naval_oob = "SPR_1910_naval_mtg"
+	set_naval_oob = "SPR_1910_naval_mtg"
 
 	#-------------------------------------------------------
 	#							NF
@@ -80,12 +80,17 @@ create_navy_leader={  name = "Rodriguez Alvaro" id=86051 portrait_path="gfx/lead
 
 		# Naval
 		ww1_destroyer1 = 1
-		#ww1_light_cruiser1 = 1
-		#ww1_heavy_cruiser1 = 1
+		ww1_smoke_generator = 1
+		ww1_cruiser1 = 1
 		ww1_battleship1 = 1
-		ww1_submarine1 = 1
-		ww1_transport = 1
+		ww1_ship_armor1 = 1
 
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_basic_fire_targetting = 1
+		ww1_transport = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		chemical_research = 1
@@ -95,12 +100,112 @@ create_navy_leader={  name = "Rodriguez Alvaro" id=86051 portrait_path="gfx/lead
 	}
 
 
-	# create_equipment_variant={ name="Cataluna Class" type=heavy_cruiser_1900 parent_version = 0 obsolete=no upgrades={ ship_gun_upgrade=0 ship_armor_upgrade=5 ship_engine_upgrade=2 ship_reliability_upgrade=5           } }
-	# create_equipment_variant={ name="Alfonso XII Class" type=light_cruiser_1890 parent_version = 0 obsolete=yes upgrades={ ship_gun_upgrade=5  ship_engine_upgrade=1 ship_reliability_upgrade=5 ship_anti_air_upgrade=0          } }
-	# create_equipment_variant={ name="Reina Regente Class" type=light_cruiser_1890 parent_version = 1 obsolete=yes upgrades={ ship_gun_upgrade=5  ship_engine_upgrade=5 ship_reliability_upgrade=5 ship_anti_air_upgrade=0          } }
-	# create_equipment_variant={ name="Rio De La Plata Class" type=light_cruiser_1890 parent_version = 2 obsolete=yes upgrades={ ship_gun_upgrade=1  ship_engine_upgrade=5 ship_reliability_upgrade=5 ship_anti_air_upgrade=0          } }
-	#create_equipment_variant={ name="Reina Regente II Class" type=light_cruiser_1900 parent_version = 0 obsolete=no upgrades={ ship_gun_upgrade=5  ship_engine_upgrade=1 ship_reliability_upgrade=5 ship_anti_air_upgrade=0          } }
+	#--------------- SHIP VARIANTS ----------------#
 
+	# Pre-Dreadnought
+	create_equipment_variant = {   # Pelayo: 2 x 12.6" (320 mm) + 2 x 11" (280 mm), 9 x 5.5" (140 mm) = one secondaries slot, 3 tubes dropped, ~16 kn
+		name = "Pelayo Class"
+		type = ship_gw_predreadnought_hull
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+		}
+		obsolete = yes
+	}
+
+	# Dreadnought (production line)
+	create_equipment_variant = {   # Espana (production line, commissioned Oct 1913): 8 x 12" (305 mm) (4 twin, wings in echelon), 20 x 4" (102 mm), 8" belt, no tubes, ~19.5 kn
+		name = "Espana Class"
+		type = ship_gw_hull_heavy_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1         # 20 x 4" = two slots (fixed + mid_1)
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+			front_1_custom_slot = ship_gw_heavy_sponsons_1              # wing turrets
+		}
+	}
+
+	# Armored Cruisers
+	create_equipment_variant = {   # Emperador Carlos V: 2 x 11" (280 mm) (2 single), 8 x 5.5" (140 mm), 6 tubes = one module, ~20 kn
+		name = "Carlos V Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1           # NOTE: heavy battery only fits the fixed slot on this hull
+			# custom
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+	create_equipment_variant = {   # Princesa de Asturias, Cataluna: 2 x 9.4" (240 mm) (2 single), 8 x 5.5" (140 mm), 5 tubes = one module, ~20 kn
+		name = "Princesa de Asturias Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+
+	# Protected Cruisers
+	create_equipment_variant = {   # Reina Regente (1908): 5,287 t, 10 x 5.9" (150 mm) (2 twin + 6 casemate), 3 tubes, ~20 kn
+		name = "Reina Regente Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+
+	# Small Cruisers
+	create_equipment_variant = {   # Rio de la Plata: 1,950 t, 2 x 5.5" (140 mm) + 4 x 3.9" (100 mm), 2 tubes, ~20 kn; Extremadura (2,180 t, 8 x 4" (101 mm), same speed) rolled in
+		name = "Rio de la Plata Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+
+	# Destroyers
+	create_equipment_variant = {   # Audaz, Osado, Proserpina: 400-457 t, 30 kn, 2 x 3" (75 mm) + 2 x 57 mm, 2 tubes; Terror (Furor class, 1896, 28 kn) rolled in
+		name = "Audaz Class Early Destroyer"
+		type = ship_gw_hull_coastal_destroyer
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+		obsolete = yes
+	}
 }
 
 ###########################################################################################

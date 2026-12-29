@@ -11,7 +11,7 @@ set_convoys = 25
 
 1910.1.1 = {
 	oob = "SWE_1910"
-	#set_naval_oob = "SWE_1910_naval_mtg"
+	set_naval_oob = "SWE_1910_naval_mtg"
 
 	create_country_leader={ name = "Oscar II" desc=SWE_oscar_ii_DESC picture="gfx/portraits/SWE/country_leaders/SWE_oscar_ii.dds" expire="1935.1.1" ideology=conservatism traits={  } }
 	create_country_leader={ name = "Zeth Höglund" desc=SWE_zeth_hoglund_DESC picture="gfx/portraits/SWE/country_leaders/SWE_zeth_hoglund.dds" expire="1935.1.1" ideology=leninism traits={  } }
@@ -57,18 +57,99 @@ set_convoys = 25
 
 		# Naval
 		ww1_destroyer1 = 1
-		#ww1_light_cruiser1 = 1
-		#ww1_heavy_cruiser1 = 1
+		ww1_smoke_generator = 1
+		ww1_cruiser1 = 1
 		ww1_battleship1 = 1
 		ww1_submarine1 = 1
-		ww1_transport = 1
+		ww1_ship_armor1 = 1
 
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_basic_fire_targetting = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		chemical_research = 1
 		ww1_fortification1 = 1
 
 		# Industry
+	}
+
+
+	#--------------- SHIP VARIANTS ----------------#
+
+	# Coastal Defence Ships
+	create_equipment_variant = {   # Svea, Goeta, Thule: 2 x 10" (254 mm), 4 x 6" (152 mm), 3 x 15" (381 mm) tubes = 2 modules, ~16 kn
+		name = "Svea Class"
+		type = ship_gw_hull_coastal_defense_ship_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1         # 4 guns = one slot
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			mid_1_custom_slot = ship_gw_torpedo_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+	create_equipment_variant = {   # Oden, Thor, Niord, Dristigheten, Aran, Wasa, Tapperheten, Manligheten: 2 x 8.2-9.4" (210-240 mm), 6 x 4.7-6" (120-152 mm), 1-2 tubes, 16-17 kn; Oden-class gun data conflicts between sources
+		name = "Aran Class"
+		type = ship_gw_hull_coastal_defense_ship_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			mid_1_custom_slot = ship_gw_torpedo_1
+		}
+	}
+	create_equipment_variant = {   # Oscar II: 2 x 8.3" (210 mm), 8 x 6" (152 mm) in four twin turrets, 2 tubes, 18 kn; 2 secondaries slots abstracts her heavier 6" broadside over Svea's 1
+		name = "Oscar II Class"
+		type = ship_gw_hull_coastal_defense_ship_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			mid_1_custom_slot = ship_gw_secondaries_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+ 
+	# Armored Cruisers
+	create_equipment_variant = {   # Fylgia: 4,310 t, 8 x 6" (152 mm) in four twin mounts, 2 tubes, 22 kn; no heavier guns, so light-medium battery plus 2 secondaries slots (Mesudiye precedent)
+		name = "Fylgia Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			mid_1_custom_slot = ship_gw_secondaries_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+ 
+	# Destroyers
+	create_equipment_variant = {   # Mode, Magne, Wale, Ragnar, Sigurd, Vidar, Hugin: ~350-450 t, 2-4 x 3" (75 mm) and 4-6 x 57 mm, 2 tubes, 30 kn
+		name = "Ragnar Class Destroyer"
+		type = ship_gw_hull_light_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
 	}
 }
 

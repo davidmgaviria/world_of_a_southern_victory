@@ -10,7 +10,7 @@ set_convoys = 80
 
 1910.1.1 = {
 	oob = "NOR_1910"
-	#set_naval_oob = "NOR_1910_naval_mtg"
+	set_naval_oob = "NOR_1910_naval_mtg"
 
 	create_country_leader={ name = "Johan Mowinckel" desc=NOR_johan_mowinckel_DESC picture="gfx/portraits/NOR/country_leaders/NOR_johan_mowinckel.dds" expire="1935.1.1" ideology=liberalism traits={  } }
 	create_country_leader={ name = "Jens Bratlie" desc=NOR_jens_bratlie_DESC picture="gfx/portraits/NOR/country_leaders/NOR_jens_bratlie.dds" expire="1935.1.1" ideology=conservatism traits={  } }
@@ -60,11 +60,15 @@ set_convoys = 80
 
 		# Naval
 		ww1_destroyer1 = 1
-		#ww1_light_cruiser1 = 1
-		#ww1_heavy_cruiser1 = 1
+		ww1_cruiser1 = 1
 		ww1_battleship1 = 1
 		ww1_submarine1 = 1
-		ww1_transport = 1
+		ww1_ship_armor1 = 1
+
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_naval_mine = 1
 
 
 		# Engineering
@@ -72,6 +76,51 @@ set_convoys = 80
 		ww1_fortification1 = 1
 
 		# Industry
+	}
+
+
+	#--------------- SHIP VARIANTS ----------------#
+
+	# Coastal Defence Ships
+	create_equipment_variant = {   # Eidsvold, Norge, Harald Haarfagre, Tordenskjold: 2 x 8.3" (210 mm), 6 x 4.7-5.9" (120-150 mm), 2 tubes, ~17 kn
+		name = "Eidsvold Class"
+		type = ship_gw_hull_coastal_defense_ship_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			mid_1_custom_slot = ship_gw_torpedo_1
+		}
+	}
+ 
+	# Destroyers
+	create_equipment_variant = {   # Draug (+ Troll on a production line): 587 t, 6 x 3" (76 mm), 3 tubes, 26.5 kn
+		name = "Draug Class Destroyer"
+		type = ship_gw_hull_light_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+	}
+	create_equipment_variant = {   # Valkyrjen (1896): 2 x 76 mm (3"), 4 x 37 mm, 2 tubes, ~23 kn
+		name = "Valkyrjen Class Early Destroyer"
+		type = ship_gw_hull_coastal_destroyer
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+		obsolete = yes
 	}
 }
 

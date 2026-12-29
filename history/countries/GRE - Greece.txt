@@ -10,7 +10,7 @@ set_research_slots = 3
 
 1910.1.1 = {
 	oob = "GRE_1910"
-	#set_naval_oob = "GRE_1910_naval_mtg"
+	set_naval_oob = "GRE_1910_naval_mtg"
 
 	set_variable = { 
 		var = claiming_balkan_states
@@ -74,14 +74,70 @@ set_research_slots = 3
 
 		# Naval
 		ww1_destroyer1 = 1
-		#ww1_light_cruiser1 = 1
-		#ww1_heavy_cruiser1 = 1
-		ww1_transport = 1
+		ww1_cruiser1 = 1
+		ww1_ship_armor1 = 1
+
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		ww1_fortification1 = 1
 
 		# Industry
+	}
+
+
+	#--------------- SHIP VARIANTS ----------------#
+
+	# Coastal Defence Ships
+	create_equipment_variant = {   # Hydra, Spetsai, Psara: 3 x 10.8" (274 mm) = 2 slots, 5 x 5.9" (150 mm), 3 tubes, 17 kn
+		name = "Hydra Class"
+		type = ship_gw_hull_coastal_defense_ship_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_torpedo_1
+			mid_2_custom_slot = ship_gw_torpedo_1   # second torpedo module for the 3 tubes
+		}
+	}
+ 
+	# Armored Cruisers
+	create_equipment_variant = {   # Georgios Averof (production line, commissioned May 1911): 4 x 9.2" (234 mm) (2 twin), 8 x 7.5" (190 mm) (4 twin), 16 x 3", 3 tubes, ~23 kn
+		name = "Georgios Averof Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1         # 3" guns
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			front_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_medium_battery_1                # 6 twin turrets = four slots
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+ 
+	# Destroyers
+	create_equipment_variant = {   # Niki (4), Thyella (4): 350-380 t, 30 kn, 2 x 3" + 4 x 57 mm, 2 tubes
+		name = "Niki Class Destroyer"
+		type = ship_gw_hull_light_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
 	}
 }
 

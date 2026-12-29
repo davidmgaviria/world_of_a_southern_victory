@@ -24,7 +24,7 @@ create_country_leader={ name = "Claudio Williman" desc=URG_claudio_williman_DESC
 
 1910.1.1 = {
 	oob = "URG_1910"
-	#set_naval_oob = "URG_1910_naval_mtg"
+	set_naval_oob = "URG_1910_naval_mtg"
 
 	set_politics = {
 	    ruling_party = democratic
@@ -57,8 +57,13 @@ create_country_leader={ name = "Claudio Williman" desc=URG_claudio_williman_DESC
 
 		# Naval
 		ww1_destroyer1 = 1
-		#ww1_light_cruiser1 = 1
-		#ww1_heavy_cruiser1 = 1
+		ww1_cruiser1 = 1
+		ww1_ship_armor1 = 1
+
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1  
+		ww1_naval_mine = 1
 
 		# Engineering
 		electronic_mechanical_engineering = 1
@@ -66,6 +71,38 @@ create_country_leader={ name = "Claudio Williman" desc=URG_claudio_williman_DESC
 		# Industry
 		#ww1_fortification1 = 1
 	}	
+
+	#--------------- SHIP VARIANTS ----------------#
+
+	# Light Cruiser
+	create_equipment_variant = {   # Montevideo (ex-Dogali): 2,050 t, 6 x 6" (152 mm) = three battery modules, 9 x 57 mm (2.2"), torpedo tubes, 17.7 kn
+		name = "Montevideo Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+			front_1_custom_slot = ship_gw_light_medium_battery_1
+		}
+	}
+ 
+	# Destroyer
+	create_equipment_variant = {   # Uruguay (torpedo gunboat, 1910): 1,400 t, 23 kn, rated a cruiser by Uruguay
+		name = "Uruguay Class Early Destroyer"
+		type = ship_gw_hull_coastal_destroyer
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+		obsolete = yes
+	}
 }
 
 

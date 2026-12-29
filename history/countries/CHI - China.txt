@@ -8,6 +8,7 @@ set_research_slots = 3
 
 1910.1.1 = {
 	oob = "CHI_1910"
+	set_naval_oob = "CHI_1910_naval_mtg"
 
 	create_country_leader={
 		name="Sun Wen"
@@ -57,6 +58,46 @@ set_research_slots = 3
 	
 		# Naval
 		ww1_destroyer1 = 1
+		ww1_cruiser1 = 1
+		ww1_ship_armor1 = 1
+
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_naval_mine = 1
+	}
+
+
+	#--------------- SHIP VARIANTS ----------------#
+
+	# Protected Cruisers
+	create_equipment_variant = {   # Hai Chi: 4,300 t, 2 x 8" (203 mm), 10 x 4.7" (120 mm), 5 tubes, ~24 kn
+		name = "Hai Chi Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1         # 10 guns = two slots (fixed + mid_1)
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			mid_1_custom_slot = ship_gw_secondaries_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+ 
+	# Small Cruisers
+	create_equipment_variant = {   # Hai Yung, Hai Chou, Hai Chen: 2,680 t, 3 x 6" (152 mm) = 2 slots, 8 x 4" (102 mm), 3 tubes, 19.5 kn
+		name = "Hai Yung Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
 	}
 }
 
