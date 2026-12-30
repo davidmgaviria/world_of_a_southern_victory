@@ -1,0 +1,398 @@
+## ----------------------------------------------------------------- ##
+## Example Doctrine
+## ----------------------------------------------------------------- ##
+
+# mission_type_tactics = {
+#     track = operations
+#     name = SUBDOCTRINE_MISSION_TYPE_TACTICS
+#     description = SUBDOCTRINE_MISSION_TYPE_TACTICS_DESC
+#     icon = GFX_doctrine_mission_type_tactics_medium
+
+#     xp_cost = 100
+#     xp_type = army
+
+#     ai_will_do = {
+
+#         base = 1
+#         modifier = {
+#             factor = 50
+#             OR = {
+#                 original_tag = GER
+#                 original_tag = FIN
+#             }
+#         }
+
+#         modifier = {
+#             factor = 0.5
+#             is_major = no 
+#             NOT = {
+#                 original_tag = FIN 
+#             }
+#         }
+
+#     }
+
+#     available = {
+#         always = yes
+#     }
+#     # EFFECTS
+#     command_power_gain = 0.2
+#     category_all_infantry = {
+#         max_organisation = 15
+#     }
+
+    
+
+#      rewards = {
+#         low_level_delegation ={
+#         #1
+#             category_all_infantry = {
+#                 default_morale = 0.1
+#             }
+# 			category_regimental_support_artillery = {
+# 				max_organisation = 5
+# 				soft_attack = 0.05
+# 			}
+#         }
+#         flexible_command = {
+#         #2
+#             org_loss_when_moving = -0.15
+#         }
+#         maneouver_drills = {
+#         #3           
+#             land_reinforce_rate = 0.02
+#             category_all_armor = {
+#                 maximum_speed = 0.1
+#             }
+            
+#         }
+#         flexible_combat_formations = {
+#         #4
+#             category_all_infantry = {
+#                 breakthrough = 0.1
+#                 max_organisation = 10
+#             }
+#         }
+#         control_zone_responsibilities = {
+#         #5
+        
+#             category_all_infantry = {
+#                 default_morale = 0.2
+#             }
+#             category_tanks = {
+#                 default_morale = 0.1
+#             }
+
+#         }
+#     }
+# }
+
+## ----------------------------------------------------------------- ##
+
+
+### -- 'War of Material' subdoctrine
+war_of_material = {
+    track = operations
+    name = SUBDOCTRINE_WAR_OF_MATERIAL
+    description = SUBDOCTRINE_WAR_OF_MATERIAL_DESC
+    icon = GFX_doctrine_war_of_material_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    ai_will_do = {
+        base = 1
+    }
+
+    available = {
+        always = yes                        ## TODO - who selects?
+    } 
+
+    # EFFECTS
+    supply_consumption_factor = -0.05
+    roduction_speed_supply_node_factor = 0.1
+    # some other benefit?
+
+     rewards = {
+        firepower_kills ={
+        #1
+            category_all_infantry = {
+                soft_attack = 0.05
+            }
+			category_artillery = {
+				soft_attack = 0.1
+			}
+        }
+        support_company_importance = {
+        #2
+            category_support_battalions = {
+                max_organisation = 5   
+                soft_attack = 0.1
+            }
+        }
+        methodical_battle = { 
+        #3           
+            max_planning_factor = 0.2
+            max_command_power_mult = 0.1
+            category_all_infantry = {
+                max_organisation = 10
+            }
+            category_artillery = {
+				max_organisation = 5
+			}
+        }
+        armored_support = {
+        #4
+            category_tank_regimental_support = {   ## TODO- must define
+                soft_attack = 0.1
+                breakthrough = 0.1
+                max_organisation = 5
+            }
+            category_tanks = {  # stacks
+                soft_attack = 0.1
+                breakthrough = 0.05
+                max_organisation = 5
+            }
+        }
+        combined_arms_warfare = {
+        #5
+            coordination_bonus = 0.2
+            category_all_infantry = {
+                default_morale = 0.15
+                breakthrough = 0.1
+            }
+            category_tanks = {
+                default_morale = 0.1
+                breakthrough = 0.1
+            }
+            category_artillery = {
+                default_morale = 0.1
+                breakthrough = 0.1
+            }
+        }
+    }
+}
+
+
+
+
+### -- 'Multifront War' subdoctrine
+multifront_war = {
+    track = operations
+    name = SUBDOCTRINE_MULTIFRONT_WAR
+    description = SUBDOCTRINE_MULTIFRONT_WAR_DESC
+    icon = GFX_doctrine_multifront_war_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    ai_will_do = {
+        base = 0   
+        modifier = {     # only germany takes this
+            add = 50 
+            original_tag = GER
+        }
+    }
+
+    available = {
+        tag = GER               ## TODO - later make that all countries bordered by two enemies can take
+    } 
+
+    # EFFECTS
+    max_command_power_mult = 0.25
+    command_power_gain_mult = 0.15
+  
+    # some other benefit?
+    rewards = {
+        firestrike_operations ={
+        #1
+            category_army = {
+                soft_attack = 0.05
+                breakthrough = 0.1
+            }
+            army_speed_factor = 0.15
+        }
+        rapid_troop_relocation = {
+        #2
+            org_loss_when_moving = -0.25
+            land_reinforce_rate = 0.01
+        }
+        popular_mobilization = {
+        #3
+            conscription_factor = 0.15
+            mobilization_speed = 0.05
+        }
+        defensive_works = {   
+        #4           
+            production_speed_bunker_factor = 0.2
+            dig_in_speed_factor = 0.1
+            max_dig_in = 10    
+        }
+        final_offensive = {
+        #5
+            category_army = {
+                soft_attack = 0.1
+                breakthrough = 0.15
+                default_morale = 0.1
+            }
+        }
+    }
+}
+
+
+
+# ### -- 'Attack to Excess' subdoctrine
+# attack_to_excess = {
+#     track = operations
+#     name = SUBDOCTRINE_ATTACK_TO_EXCESS
+#     description = SUBDOCTRINE_ATTACK_TO_EXCESS_DESC
+#     icon = GFX_doctrine_attack_to_excess_medium
+
+#     xp_cost = 100
+#     xp_type = army
+
+#     ai_will_do = {
+#         base = 1
+#         modifier = {
+#             factor = 25
+#             OR = {
+#                 original_tag = FRA
+#             }
+#         }
+#     }
+
+#     available = {
+#         always = yes                        
+#     } 
+
+#     # EFFECTS
+#     army_morale_factor = 0.1
+#     army_attack_factor = 0.1
+
+
+#     # some other benefit?
+#     rewards = {
+#         spirit_of_infantryman ={
+#         #1
+#             category_all_infantry = {
+#                 soft_attack = 0.1
+#                 default_morale = 0.15
+#             }
+#             unlock_tactic = tactic_bayonet_charge
+#         }
+#         sustained_assault = {
+#         #2
+#             land_reinforce_rate = 0.02
+#             category_all_infantry = {
+#                 max_organisation = 10
+#             }
+#         }
+#         field_hospital_improvements = {   
+#         #3           
+#             field_hospital = {
+#                 casualty_trickleback = 0.1
+#             }
+#             category_all_infantry = {
+#                 defense = 0.05
+#             }
+#         }
+#         assault_trenches = {
+#         #4
+#            category_light_infantry = {
+#                 soft_attack = 0.1
+#                 breakthrough = 0.15
+#            }
+#         }
+#         assault_armor_support = {
+#         #5
+#             category_tanks = { 
+#                 soft_attack = 0.15
+#                 default_morale = 0.1
+#                 max_organisation = 5
+#             }
+#         }
+#     }
+# }
+
+
+
+# ## --- 'Desperate Defense' doctrine
+# last_stand = {
+#     track = operations
+#     name = SUBDOCTRINE_LAST_STAND
+#     description = SUBDOCTRINE_LAST_STAND_DESC
+#     icon = GFX_doctrine_last_stand_medium
+#     xp_cost = 100
+#     xp_type = army
+
+#     available = {
+#         if = {
+#             limit = {
+#                 NOT = {
+#                     original_tag = INS
+#                 }
+#             }
+#             OR = {
+#                 has_defensive_war = yes
+#                 AND = {
+#                     surrender_progress > 0.1
+#                     has_war_support > 0.5
+#                 }                
+#             }            
+#         }
+#         else = {
+#             OR = {
+#                 has_defensive_war = yes
+#                 AND = {
+#                     surrender_progress > 0.1
+#                     has_war_support > 0.5
+#                 }
+#                 has_country_flag = INS_revolution_has_started
+#             }
+#         }
+#     }
+#     # EFFECTS
+#     conscription = 0.05
+
+#     ai_will_do = {
+
+#         base = 0
+
+#         }
+
+#     rewards = {
+#         werwolf_groups = {
+#         #1
+#             resistance_damage_to_garrison_on_our_occupied_states = 0.25
+#         }
+
+#         pocket_consolidation = {
+#         #2
+#             category_all_infantry = {
+#                 defense = 0.1
+#             }
+#         }
+#         digging_in = {
+#         #3
+#             out_of_supply_factor = -0.20
+#             category_all_infantry = {
+#                 entrenchment = 0.1
+#             }
+#         }
+#         stocking_up = {
+#         #4
+#             no_supply_grace = 72 
+#         }
+#         breaking_out = {
+#         #5
+#             category_army = {
+#                 soft_attack = 0.15
+#             }
+# 			category_regimental_support_artillery = {
+# 				max_organisation = 5
+# 				soft_attack = 0.1
+# 			}
+#         }
+#     }
+# }
+

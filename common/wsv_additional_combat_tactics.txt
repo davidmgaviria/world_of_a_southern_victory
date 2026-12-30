@@ -1,0 +1,164 @@
+#### COMBAT TACTICS ###########################################################
+#
+# NOTE: tactics must start with "tactic_" in their name to work with techs.
+###############################################################################
+
+
+# ! NOTE: 'active = yes' means everyone has it by default
+
+
+## ----------------------------------------------------------------- ##
+## Example Tactics
+## ----------------------------------------------------------------- ##
+
+# phases = { # phase = no is the standard phase
+# 	close_combat
+# 	tactical_withdrawal
+# 	seize_bridge
+# 	hold_bridge
+# 	street_fighting
+# }
+
+
+# tactic_basic_attack = {
+
+# 	is_attacker = yes
+# 	trigger = { # combined scope for both country and combatant
+# 		is_attacker = yes
+# 		phase = no
+# 	}
+	
+# 	active = yes
+
+# 	base =  { factor = 4 }
+# 	picture = attack
+	
+# 	countered_by = tactic_counterattack
+
+# 	attacker = 0.05
+# }
+
+# tactic_basic_defend = {
+# 	is_attacker = no
+# 	trigger = {
+# 		is_attacker = no
+# 		phase = no
+# 	}
+	
+# 	active = yes
+	
+# 	base =  { factor = 4 }
+# 	picture = defend
+	
+# 	defender = 0.05
+# }
+
+# tactic_counterattack = { # counters basic attack, assault
+# 	is_attacker = no
+# 	trigger = {
+# 		is_attacker = no
+# 		skill_advantage > 0
+# 		phase = no
+# 	}
+	
+# 	active = yes
+	
+# 	base =  {
+# 		factor = 4
+# 		modifier = {
+# 			add = 4
+# 			has_trait = unyielding_defender
+# 		}
+# 	}
+# 	picture = counterattack
+	
+# 	defender = 0.25
+# }
+
+
+
+## ----------------------------------------------------------------- ##
+
+
+tactic_human_wave_attack = {   # copied fom vanilla 'tactic_human_wave_tactics'
+	is_attacker = yes
+	trigger = {
+		is_attacker = yes
+		phase = no
+		frontage_full = yes
+		has_reserves = yes
+	}
+	
+	active = no
+	
+	base =  {
+		factor = 4
+	}
+	picture = tactic_human_wave_tactics
+	
+	combat_width = 0.5
+	attacker = 0.1 
+	defender = 0.1
+}
+
+
+tactic_bayonet_charge = {  # copied from vanilla 'banzai charge'
+	is_attacker = yes
+	trigger = {
+		is_attacker = yes
+		phase = no
+	}
+	
+	active = no
+	
+	countered_by = tactic_overwhelming_fire
+	
+	base =  { factor = 4 }
+	picture = tactic_banzai_charge  # reuse banzai charge pic
+	
+	attacker_movement_speed = 0.1
+	attacker = 0.25 
+	defender = 0.1
+}
+
+
+tactic_long_barrage = {  # represents early 'days long barrage' tactics
+	is_attacker = yes
+	trigger = {
+		is_attacker = yes
+		phase = no
+		OWNER = { NOT = { has_tactic = tactic_suppressive_barrage } } # Suppressive barrage is better
+	}
+	
+	active = no
+	
+	base =  {
+		factor = 4
+	}
+	#picture = tactic_barrage
+	
+	attacker = 0.1
+	attacker_org_damage_modifier = 0.1
+	defender = -0.05	
+
+	countered_by = elastic_defence
+}
+
+
+tactic_suppressive_barrage = { 
+	is_attacker = yes
+	trigger = {
+		is_attacker = yes
+		phase = no
+	}
+	
+	active = no
+	
+	base =  {
+		factor = 4
+	}
+	#picture = tactic_barrage
+	
+	attacker = 0.1
+	defender = -0.2	
+}

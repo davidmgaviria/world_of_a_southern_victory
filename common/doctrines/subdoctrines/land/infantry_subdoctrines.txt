@@ -1,0 +1,148 @@
+
+## ----------------------------------------------------------------- ##
+## Example Doctrine
+## ----------------------------------------------------------------- ##
+
+# mobile_infantry = {
+#     track = infantry
+#     name = SUBDOCTRINE_MOBILE_INFANTRY
+#     description = SUBDOCTRINE_MOBILE_INFANTRY_DESC
+#     icon = GFX_doctrine_mobile_infantry_medium
+
+#     xp_cost = 100
+#     xp_type = army
+
+#     available = {
+#         always = yes
+#     }
+
+#     ai_will_do = { 
+#         base = 1
+#         modifier = {
+#             factor = 95
+#             original_tag = GER
+#         }
+#         modifier = {
+#             factor = 0.5
+#             is_major = no
+#         }
+    
+#     }
+
+#     # EFFECTS
+#     enable_tactic = tactic_overwhelming_fire
+#     category_all_infantry = {
+#         breakthrough = 0.1
+#     }
+#     effect = {
+#         add_tech_bonus = {
+#             bonus = 0.5
+#             uses = 1
+#             category = motorized_equipment
+#             name = SUBDOCTRINE_MOBILE_INFANTRY
+#         }
+#     }
+
+#     rewards = {
+#         cavalry_charge = {
+#             category_cavalry = {
+#                 breakthrough = 0.20
+#             }
+#             recon = {
+#                 breakthrough = 0.1
+#                 defense = 0.1
+#             }
+#         }
+#         combined_arms_planning = {
+#             category_all_infantry = {
+#                 max_organisation = 10
+#                 maximum_speed = 0.05
+#             }
+#         }
+#         decisive_operations = {
+#             category_vehicle_infantry = {
+#                 max_organisation = 20
+#             }
+# 			category_regimental_support_artillery = {
+#                 soft_attack = 0.1
+#                 breakthrough = 0.05
+#                 defense = 0.05
+#             }
+#         }
+#         delegated_authority = {
+#             category_vehicle_infantry = {
+#                 default_morale = 0.1
+#                 soft_attack = 0.1
+#             }
+#         }
+#         maneuver_warfare = {
+#             category_all_infantry = {
+#                 max_organisation = 10
+#                 maximum_speed = 0.2
+#             }
+# 			mot_fire_support = {
+#                 max_organisation = 10				
+# 				soft_attack = 0.1
+# 			}
+#         }
+
+#     }
+# }
+
+## ----------------------------------------------------------------- ##
+
+greatwar_infantry = {
+    track = infantry
+    name = SUBDOCTRINE_GREATWAR_INFANTRY
+    description = SUBDOCTRINE_GREATWAR_INFANTRY_DESC
+    icon = GFX_doctrine_mobile_infantry_medium
+
+    xp_cost = 100
+    xp_type = army
+
+    available = {
+        always = yes
+    }
+
+    ai_will_do = { 
+        base = 1
+    }
+
+    # EFFECTS
+    enable_tactic = tactic_human_wave_attack
+    category_all_infantry = {
+        max_organisation = 0.1
+    }
+
+    rewards = {
+		multi_wave_attacks = {
+		#1
+			land_reinforce_rate = 0.02
+		}
+		trench_warfare = {
+		#2
+			max_dig_in = 10
+			dig_in_speed = 0.25
+        }
+		support_company_improvment = {
+		#3
+			category_support_battalions = {
+				max_organisation = 10
+			}
+		}
+		assault_trenches = {
+		#4
+            category_all_infantry = {
+				breakthrough = 0.1
+				soft_attack = 0.1
+			}
+        }
+		small_unit_tactics = {
+		#5
+            category_all_infantry = {
+				max_organisation = 10
+				breakthrough = 0.1
+			}
+        }
+    }
+}
