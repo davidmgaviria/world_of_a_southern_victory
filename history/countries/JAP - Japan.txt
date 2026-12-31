@@ -11,6 +11,7 @@ set_major = yes		#gotta make sure its a major
 
 1910.1.1 = {
 	oob = "JAP_1910"
+	set_naval_oob = "JAP_1910_naval_mtg"
 	#create_faction = japan_sphere
 
 	puppet = KOR
@@ -105,13 +106,20 @@ set_major = yes		#gotta make sure its a major
 
 		# Naval
 		ww1_destroyer1 = 1
-		ww1_light_cruiser1 = 1
-		ww1_heavy_cruiser1 = 1
+		ww1_smoke_generator = 1
+		ww1_cruiser1 = 1
 		ww1_battleship1 = 1
-		ww1_battleship2 = 1
-		ww1_battlecruiser0 = 1
 		ww1_submarine1 = 1
+		ww1_ship_armor1 = 1
+		ww1_ship_armor2 = 1
+
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_basic_fire_targetting = 1
+		ww1_basic_damage_control = 1  
 		ww1_transport = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		chemical_research = 1
@@ -119,6 +127,307 @@ set_major = yes		#gotta make sure its a major
 
 		# Industry
 	}
+
+
+
+	#--------------- SHIP VARIANTS ----------------#
+
+	# Russian variants are defined in the Russian variant file and are not repeated here
+
+	# ===== PRE-DREADNOUGHTS (in service) =====
+	# Russian variants used:
+	#   Iwami (ex-Oryol) -> "Evstafi Class"
+	#   Hizen (ex-Retvizan), Tango (ex-Poltava), Sagami (ex-Peresvet), Suwo (ex-Pobeda) -> "Dvenadsat Apostolov / Rostislav Class"
+
+	# Dreadnoughts
+	create_equipment_variant = {   # Kawachi, Settsu (production line only): 12 x 12" (6 twin: 4 x 50 cal fore/aft, 8 x 45 cal wings), 10 x 6" + 8 x 4.7", ~21 kn turbines
+		name = "Kawachi Class"
+		type = ship_gw_hull_heavy_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_bb_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1         # 18 x 6" / 4.7" = two slots (fixed + mid_1)
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			rear_2_custom_slot = ship_gw_heavy_sponsons_1
+			front_1_custom_slot = ship_gw_heavy_sponsons_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+
+	# Pre-Dreadnoughts
+	create_equipment_variant = {   # Satsuma, Aki (production line only): 4 x 12" (2 twin), 12 x 10" (6 twin), 12 x 4.7" (Aki 8 x 6"), 18-20 kn (Aki has turbines)
+		name = "Satsuma Class"
+		type = ship_gw_hull_heavy_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			rear_2_custom_slot = ship_gw_heavy_secondaries_1            # 10" guns (above the module's 7-8.5" range, accepted)
+			mid_1_custom_slot = ship_gw_heavy_secondaries_1             # 10" guns
+			front_1_custom_slot = ship_gw_heavy_secondaries_1           # 10" guns
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Katori, Kashima: 4 x 12" (2 twin), 4 x 10" (4 single, corners), 12 x 6", ~18.5 kn
+		name = "Katori Class"
+		type = ship_gw_predreadnought_hull
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_heavy_secondaries_1             # 10" corner guns (above the module's 7-8.5" range, accepted)
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Fuji, Shikishima, Asahi, Mikasa: 4 x 12" (2 twin), 10-14 x 6", ~18 kn
+		name = "Fuji / Shikishima Class"
+		type = ship_gw_predreadnought_hull
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+		obsolete = yes
+	}
+
+
+	# Coastal Defense Cruiser
+	create_equipment_variant = {   # Mishima, Okinoshima (ex-Russian Admiral Senyavin, General-Admiral Apraksin): 4 x 10" (254 mm, 2 twin), 4 x 4.7" (120 mm) or 6 x 6" (152 mm), 4 tubes, 15-16 kn
+		name = "Mishima / Okinoshima Class"
+		type = ship_gw_hull_coastal_defense_ship_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_torpedo_1
+			mid_2_custom_slot = ship_gw_torpedo_1   # second torpedo module for the 4 tubes
+		}
+	}
+
+
+	# ===== # First-Class Cruisers
+	# Russian variants used:
+	#   Aso (ex-Bayan) -> "Bayan Class Armored Cruiser"
+	#   Soya (ex-Varyag) -> "Bogatyr / Askold Class Protected Cruiser"
+	#   Tsugaru (ex-Pallada) -> "Pallada Class Protected Cruiser"
+
+	create_equipment_variant = {   # Asama, Tokiwa, Izumo, Iwate, Yakumo, Azuma, Nisshin: 4 x 8" (2 twin), 12-14 x 6"; Kasuga: 1 x 10" + 2 x 8", 14 x 6"; ~20-21 kn
+		name = "Asama / Izumo Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+	create_equipment_variant = {   # Tsukuba, Ikoma: 4 x 12" (2 twin), 12 x 6" + 12 x 4.7", ~20.5 kn
+		name = "Tsukuba / Ikoma Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1   # NOTE: heavy battery only fits the fixed slot on this hull
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1   # NOTE: stand-in for the aft 12" turret
+			mid_1_custom_slot = ship_gw_secondaries_1
+			mid_2_custom_slot = ship_gw_secondaries_1
+		}
+	}
+	create_equipment_variant = {   # Ibuki, Kurama (production line): 4 x 12" (2 twin), 8 x 8" (4 twin), 14 x 4.7", ~21 kn
+		name = "Ibuki Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1   # 14 x 4.7", capped at one slot
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1   # NOTE: heavy battery only fits the fixed slot on this hull
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1   # NOTE: stand-in for the aft 12" turret
+			mid_1_custom_slot = ship_gw_heavy_secondaries_1   # 8 x 8" wing turrets
+			mid_2_custom_slot = ship_gw_heavy_secondaries_1
+		}
+	}
+	create_equipment_variant = {   # Kasagi, Chitose: 2 x 8", 10 x 4.7", 12 x 12-pdr, 4-5 tubes, ~22.5 kn
+		name = "Kasagi / Chitose Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+	create_equipment_variant = {   # Tone (production line, completed May 1910): 2 x 6", 10-12 x 4.7", 4 x 12-pdr, 3 tubes, ~23 kn
+		name = "Tone Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+	create_equipment_variant = {   # Naniwa, Takachiho: 8 x 6" (2 main + 6 broadside); Akitsushima: 4 x 6" + 6 x 4.7", 19 kn
+		name = "Naniwa / Akitsushima Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+		}
+	}
+	
+
+	# ===== LIGHT CRUISERS =====
+	# Russian variants used: none
+	create_equipment_variant = {   # Niitaka, Tsushima: 6 x 6", 10 x 12-pdr, no torpedoes, 20 kn
+		name = "Niitaka Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+			front_1_custom_slot = ship_gw_light_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Suma, Akashi, Otowa, Izumi: 2 x 6", 6 x 4.7", 2 tubes, ~20 kn (Izumi's 1910 armament disputed)
+		name = "Suma / Otowa Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Chiyoda: 10 x 4.7", 14 x 3-pdr, 3 tubes, 19 kn
+		name = "Chiyoda Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_quickfire_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_quickfire_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+		obsolete = yes
+	}
+
+
+	# ===== DESTROYERS =====
+	# Russian variants used:
+	#   Yamabiko (ex-Reshitelny), Satsuki (ex-Bedovy), Fumizuki (ex-Silny) -> "Sokol / Boiki Class Early Destroyer"
+	# Cut: Makigumo (ex-Vsadnik), Shikinami (ex-Gaidamak), ex-Russian gunboats
+	create_equipment_variant = {   # Ikazuchi, Murakumo, Shirakumo, Akatsuki classes: 1-2 x 12-pdr + 4-5 x 6-pdr, 2 x 18" tubes, ~30 kn
+		name = "Ikazuchi / Murakumo Class Early Destroyer"
+		type = ship_gw_hull_coastal_destroyer
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_quickfire_battery_1
+			# custom
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Harusame class: 1 x 12-pdr + 5 x 6-pdr, 2 x 18" tubes, ~29 kn
+		name = "Harusame Class Destroyer"
+		type = ship_gw_hull_light_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_quickfire_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_quickfire_battery_1
+		}
+	}
+	create_equipment_variant = {   # Kamikaze class (32): 2 x 12-pdr (12 cwt) + 4 x 12-pdr (8 cwt), 2 x 18" tubes, 29 kn
+		name = "Kamikaze Class Destroyer"
+		type = ship_gw_hull_light_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_quickfire_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_quickfire_battery_1
+			mid_1_custom_slot = ship_gw_quickfire_battery_1
+		}
+	}
+
+	# ===== SUBMARINES =====
+	# Russian variants used: none
+	# Cut: Nos. 6-7 (experimental)
+	create_equipment_variant = {   # Holland Nos. 1-5: 1 x 18" tube; Ha-1 class (Nos. 8-9, ex-Vickers C class): 18" bow tubes
+		name = "Holland / Ha-1 Class Submarine"
+		type = ship_gw_hull_coastal_sub_1
+		#name_group = JAP_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = sub_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_sub_1
+		}
+	}
+
 }
 
 
@@ -127,689 +436,689 @@ set_major = yes		#gotta make sure its a major
 ##################################  SECOND GREAT WAR    ###################################
 ###########################################################################################
 
-1937.1.1 = {
-	set_political_power = 0
-	oob = "JAP_1937"
-	set_stability = 0.2 #baseline, THE EMPEROR PROTECTS
-	set_war_support = 0.65
-	load_focus_tree = "generic_2_focus"
-
-	set_province_name = { id = 10000   name = "Qingdao" }
-	745 = { set_state_name = "Qingdao" }
-	
-	#set_research_slots = 4
-	set_fuel_ratio = 0.7
-
-	#dismantle_faction = yes
-	create_faction = east_asia_sphere
-	end_puppet = KOR
-	puppet = MAN
-	puppet = MEN
-	
-	add_ideas = {
-		#laws
-		state_shintoism
-		limited_conscription
-		closed_economy
-	}
-
-	#if = {
-	#	limit = { has_dlc = "Waking the Tiger" }
-	#	add_ideas = {
-	#		JAP_interservice_rivalry_balanced		
-	#	}
-	#}
-
-
-	set_politics = {
-		ruling_party = fascism
-		last_election = "1936.1.1"
-		election_frequency = 48
-		elections_allowed = no
-	}
-	set_popularities = {
-	    democratic = 10
-	    neutrality = 25
-	    communism = 5
-	    fascism = 60
-	}
-
-
-	create_country_leader = {
-		name = "Kyuichi Tokuda"
-		desc = "POLITICS_Hirohito_DESC"
-		picture = "GFX_Portrait_kyuichi_tokuda"
-		expire = "1989.1.1"
-		ideology = marxism
-		traits = {
-		}
-	}
-
-	create_country_leader = {
-		name = "Tetsu Katayama"
-		desc = "POLITICS_Hirohito_DESC"
-		picture = "GFX_Portrait_tetsu_katayama"
-		expire = "1989.1.1"
-		ideology = liberalism
-		traits = {
-		}
-	}
-
-	create_country_leader = {
-		name = "Hirohito"
-		desc = "POLITICS_Hirohito_DESC"
-		picture = "Portrait_Japan_Hirohito.dds"
-		expire = "1989.1.1"
-		ideology = despotism
-		traits = {
-			warrior_code
-			emperor_showa
-			imperial_sanction
-		}
-		#id = 700 #Hirohito
-	}
-	create_country_leader = {
-		name = "Hirohito"
-		desc = "POLITICS_Hirohito_DESC"
-		picture = "Portrait_Japan_Hirohito.dds"
-		expire = "1989.1.1"
-		ideology = fascism_ideology
-		traits = {
-			warrior_code
-			emperor_showa
-			imperial_sanction
-		}
-		#id = 700 #Hirohito
-	}
-
-
-	### TECH ###
-	# full_modernize_tech_effect = yes
-	set_technology = {
-		# Infantry 
-		infantry_weapons1 = 1
-		#ww2_motorised_infantry = 1
-		marines2 = 1
-
-		# Armor
-		basic_light_tank = 1
-
-		# Support
-		tech_engineers2 = 1
-		tech_recon2 = 1
-		tech_military_police = 1
-
-		# Naval
-		early_destroyer = 1
-		basic_destroyer = 1
-		early_light_cruiser = 1
-		early_heavy_cruiser = 1
-		early_battleship = 1
-		ww1_carrier = 1
-		early_carrier = 1
-		early_submarine = 1
-
-		# Aircraft
-		#early_fighter = 1
-		#cv_early_fighter = 1
-		fighter1 = 1
-		ww1_transport_plane = 1
-		#early_bomber = 1
-	}
-
-
-	if = {
-		limit = {
-			not = { has_dlc = "Man the Guns" }
-		}
-		### VARIANTS ###
-		# 1936 Start #
-		### Carrier Variants
-		create_equipment_variant = {
-			name = "Akagi Class"
-			type = carrier_1
-			parent_version = 0
-			upgrades = {
-				ship_deckspace_upgrade = 5
-				carrier_armor_upgrade = 2
-				ship_engine_upgrade = 2
-				ship_reliability_upgrade = 3
-			}
-			obsolete = yes
-		}
-		### Battleship Variants	
-		create_equipment_variant = {
-			name = "Ise Class"
-			type = battleship_1
-			parent_version = 0
-			upgrades = {
-				ship_reliability_upgrade = 2
-				ship_engine_upgrade = 3
-				ship_armor_upgrade = 1
-				ship_gun_upgrade = 1
-			}
-			obsolete = yes
-		}
-		create_equipment_variant = {
-			name = "Nagato Class"
-			type = battleship_1
-			parent_version = 1
-			upgrades = {
-				ship_reliability_upgrade = 3
-				ship_engine_upgrade = 4
-				ship_armor_upgrade = 3
-				ship_gun_upgrade = 4
-			}
-			obsolete = yes
-		}
-		### Heavy Cruiser Variants	
-		create_equipment_variant = {
-			name = "Myoko Class"
-			type = heavy_cruiser_1
-			parent_version = 0
-			upgrades = {
-				ship_reliability_upgrade = 2
-				ship_engine_upgrade = 2
-				ship_armor_upgrade = 2
-				ship_gun_upgrade = 3
-			}
-			obsolete = yes
-		}
-		### Light Cruiser Variants	
-		# create_equipment_variant = {
-		# 	name = "Kuma Class"
-		# 	type = light_cruiser_1
-		# 	parent_version = 0
-		# 	upgrades = {
-		# 		ship_reliability_upgrade = 2
-		# 		ship_engine_upgrade = 2
-		# 		ship_gun_upgrade = 1
-		# 		ship_anti_air_upgrade = 1
-		# 	}
-		# 	obsolete = yes
-		# }
-		# create_equipment_variant = {
-		# 	name = "Sendai Class"
-		# 	type = light_cruiser_1
-		# 	parent_version = 1
-		# 	upgrades = {
-		# 		ship_reliability_upgrade = 2
-		# 		ship_engine_upgrade = 3
-		# 		ship_gun_upgrade = 1
-		# 		ship_anti_air_upgrade = 2
-		# 	}
-		# 	obsolete = yes
-		# }
-		### Destroyer Variants
-		create_equipment_variant = {
-			name = "Fubuki Class"
-			type = destroyer_1
-			parent_version = 0
-			upgrades = {
-				ship_torpedo_upgrade = 2
-				destroyer_engine_upgrade = 4
-				ship_ASW_upgrade = 2
-				ship_anti_air_upgrade = 2
-			}
-		}	
-		### Submarine Variants	
-		create_equipment_variant = {
-			name = "Kaidai III Class"
-			type = submarine_1
-			parent_version = 0
-			upgrades = {
-				ship_reliability_upgrade = 3
-				sub_engine_upgrade = 3
-				sub_stealth_upgrade = 1
-				sub_torpedo_upgrade = 2
-			}
-			obsolete = yes
-		}	
-	}
-
-
-	create_corps_commander = {
-		name = "Tomoyuki Yamashita"
-			picture = "Portrait_Japan_Tomoyuki_Yamashita.dds"
-		traits = {
-			trickster trait_engineer brilliant_strategist politically_connected
-		}
-		skill = 5
-		attack_skill = 4
-		defense_skill = 5
-		planning_skill = 3
-		logistics_skill = 4
-	}
-
-	create_field_marshal = {
-		name = "Hisaichi Terauchi"
-		picture = "Portrait_Japan_Hisaichi_Terauchi.dds"
-		traits = { 
-			offensive_doctrine
-			JAP_samurai_lineage   # hakushaku
-			politically_connected
-		}
-		skill = 4
-		attack_skill = 4
-		defense_skill = 4
-		planning_skill = 3
-		logistics_skill = 2
-	}
-
-	create_field_marshal = {
-		name = "Shunroku Hata"
-			picture = "Portrait_Japan_Shunroku_Hata.dds"
-		traits = { offensive_doctrine JAP_samurai_lineage }
-		skill = 4
-		attack_skill = 3
-		defense_skill = 4
-		planning_skill = 2
-		logistics_skill = 4
-	}
-
-	create_corps_commander = {
-		name = "Akira Muto"
-			picture = "Portrait_Japan_Akira_Muto.dds"
-		traits = { career_officer  }
-		skill = 2
-		attack_skill = 2
-		defense_skill = 2
-		planning_skill = 2
-		logistics_skill = 1
-	}
-
-	create_corps_commander = {
-		name = "Kanji Ishiwara"
-			picture = "Portrait_Japan_Kanji_Ishiwara.dds"
-		traits = { JAP_samurai_lineage }
-		skill = 1 
-		attack_skill = 1
-		defense_skill = 1
-		planning_skill = 1
-		logistics_skill = 1
-	}
-
-	create_corps_commander = {
-		name = "Shizuichi Tanaka"
-			picture = "Portrait_Japan_Shizuichi_Tanaka.dds"
-		traits = { trickster career_officer infantry_officer }
-		skill = 4
-		attack_skill = 4
-		defense_skill = 3
-		planning_skill = 2
-		logistics_skill = 4
-	}
-
-	create_corps_commander = {
-		name = "Yasuji Okamura"
-			picture = "Portrait_Japan_Yasuji_Okamura.dds"
-		traits = { trait_reckless }
-		skill = 1
-		attack_skill = 1
-		defense_skill = 1
-		planning_skill = 1
-		logistics_skill = 1
-	}
-
-	create_corps_commander = {
-		name = "Toshizo Nishio" #Toshizo
-			picture = "Portrait_Japan_Toshizo_Nishio.dds"
-		traits = { brilliant_strategist infantry_officer }
-		skill = 3
-		attack_skill = 3
-		defense_skill = 2
-		planning_skill = 3
-		logistics_skill = 2
-	}
-
-	create_corps_commander = {
-		name = "Rikichi Ando" #Ando
-			picture = "Portrait_Japan_Rikichi_Ando.dds"
-		traits = { career_officer }
-		skill = 3
-		attack_skill = 1
-		defense_skill = 3
-		planning_skill = 3
-		logistics_skill = 3
-	}
-
-	create_corps_commander = {
-		name = "Naruhiko Higashikuni"
-		picture = "Portrait_Japan_Naruhiko_Higashikuni.dds"
-		traits = { JAP_samurai_lineage politically_connected }
-		skill = 3 
-		attack_skill = 3
-		defense_skill = 3
-		planning_skill = 2
-		logistics_skill = 2
-	}
-
-	create_corps_commander = {
-		name = "Seishiro Itagaki"
-			picture = "Portrait_Japan_Seishiro_Itagaki.dds"
-		traits = { JAP_samurai_lineage inflexible_strategist trait_reckless }
-		skill = 3
-		attack_skill = 3
-		defense_skill = 3
-		planning_skill = 2
-		logistics_skill = 2
-	}
-
-	create_corps_commander = {
-		name = "Takashi Sakai"
-			picture = "Portrait_Japan_Takashi_Sakai.dds"
-		traits = { infantry_officer trait_reckless }
-		skill = 3
-		attack_skill = 2
-		defense_skill = 2
-		planning_skill = 3
-		logistics_skill = 3
-	}
-
-	create_corps_commander = {
-		name = "Kenji Doihara"
-			picture = "Portrait_Japan_Kenji_Doihara.dds"
-		traits = { career_officer substance_abuser }
-		skill = 1 
-		attack_skill = 1
-		defense_skill = 1
-		planning_skill = 1
-		logistics_skill = 1
-	}
-
-	create_corps_commander = {
-		name = "Kenkichi Ueda"
-			picture = "Portrait_Japan_Kenkichi_Ueda.dds"
-		traits = { old_guard cavalry_officer trait_reckless }
-		skill = 4
-		attack_skill = 3
-		defense_skill = 2
-		planning_skill = 4
-		logistics_skill = 4
-	}
-
-	create_corps_commander = {
-		name = "Shigeru Honjo"
-			picture = "Portrait_Japan_Shigeru_Honjo.dds"
-		traits = { old_guard war_hero }
-		skill = 1
-		attack_skill = 1
-		defense_skill = 1
-		planning_skill = 1
-		logistics_skill = 1
-	}
-
-	create_corps_commander = {
-		name = "Yoshijiro Umezu"
-			picture = "Portrait_Japan_Yoshijiro_Umezu.dds"
-		traits = { trait_cautious politically_connected }
-		skill = 3
-		attack_skill = 3
-		defense_skill = 3
-		planning_skill = 1
-		logistics_skill = 3
-	}
-
-	create_corps_commander = {
-		name = "Otozo Yamada"
-			picture = "Portrait_Japan_Otozo_Yamada.dds"
-		traits = { cavalry_officer career_officer }
-		skill = 3
-		attack_skill = 3
-		defense_skill = 1
-		planning_skill = 3
-		logistics_skill = 3
-	}
-
-	create_corps_commander = {
-		name = "Hatazo Adachi"
-			picture = "Portrait_Japan_Hatazo_Adachi.dds"
-		traits = { trickster JAP_samurai_lineage trait_reckless infantry_officer }
-		skill = 2
-		attack_skill = 1
-		defense_skill = 2
-		planning_skill = 2
-		logistics_skill = 2
-	}
-
-	create_corps_commander = {
-		name = "Iwane Matsui"
-			picture = "Portrait_Japan_Iwane_Matsui.dds"
-		traits = { old_guard trait_reckless }
-		skill = 1
-		attack_skill = 1
-		defense_skill = 1
-		planning_skill = 1
-		logistics_skill = 1
-	}
-	create_corps_commander = {
-		name = "Sadao Araki"
-			picture = "Portrait_Japan_Sadao_Araki.dds"
-		traits = { JAP_samurai_lineage }
-		skill = 2
-		attack_skill = 1
-		defense_skill = 2
-		planning_skill = 2
-		logistics_skill = 2
-	}
-
-	create_corps_commander = {
-		name = "Keisuke Fujie"
-			picture = "Portrait_Japan_Keisuke_Fujie.dds"
-		traits = { fortress_buster career_officer politically_connected } 
-		skill = 3
-		attack_skill = 1
-		defense_skill = 3
-		planning_skill = 3
-		logistics_skill = 3
-	}
-	create_corps_commander = {
-		name = "Kiichiro Higuchi"
-			picture = "Portrait_Japan_Kiichiro_Higuchi.dds"
-		traits = { career_officer trait_cautious }
-		skill = 2
-		attack_skill = 2
-		defense_skill = 2
-		planning_skill = 2
-		logistics_skill = 1
-	}
-
-	create_corps_commander = {
-		name = "Masaharu Homma"
-			picture = "Portrait_Japan_Masaharu_Homma.dds"
-		traits = { media_personality trait_cautious }
-		skill = 2
-		attack_skill = 2
-		defense_skill = 2
-		planning_skill = 1
-		logistics_skill = 2
-	}
-
-	create_corps_commander = {
-		name = "Harukichi Hyakutake"
-			picture = "Portrait_Japan_Harukichi_Hyakutake.dds"
-		traits = { infantry_officer  }
-		skill = 3
-		attack_skill = 2
-		defense_skill = 2
-		planning_skill = 3
-		logistics_skill = 3
-	}
-
-	create_corps_commander = {
-		name = "Jo Iimura"
-			picture = "Portrait_Japan_Jo_Iimura.dds"
-		traits = { career_officer }
-		skill = 2
-		attack_skill = 1
-		defense_skill = 2
-		planning_skill = 2
-		logistics_skill = 2
-	}
-
-	create_corps_commander = {
-		name = "Hitoshi Imamura"
-			picture = "Portrait_Japan_Hitoshi_Imamura.dds"
-		traits = {  commando career_officer infantry_officer }
-		skill = 3
-		attack_skill = 3
-		defense_skill = 1
-		planning_skill = 3
-		logistics_skill = 3
-	}
-
-	create_corps_commander = {
-		name = "Masatane Kanda"
-			picture = "Portrait_Japan_Masatane_Kanda.dds"
-		traits = { trait_cautious }
-		skill = 2
-		attack_skill = 2
-		defense_skill = 2
-		planning_skill = 1
-		logistics_skill = 2
-	}
-
-	create_corps_commander = {
-		name = "Kuniaki Koiso"
-			picture = "Portrait_Japan_Kuniaki_Koiso.dds"
-		traits = { JAP_samurai_lineage old_guard politically_connected }
-		skill = 2
-		attack_skill = 2
-		defense_skill = 2
-		planning_skill = 2
-		logistics_skill = 1
-	}
-
-	create_navy_leader = {
-		name = "Isoroku Yamamoto"
-			picture = "Portrait_Japan_Isoroku_Yamamoto.dds"
-		traits = { aviation_enthusiast bold air_controller flight_deck_manager superior_tactician spotter }
-		skill = 5
-		attack_skill = 5
-		defense_skill = 2
-		maneuvering_skill = 3
-		coordination_skill = 6
-	}
-
-	create_navy_leader = {
-		name = "Mineichi Koga"
-			picture = "Portrait_Japan_Mineichi_Koga.dds"
-		traits = { bold battleship_adherent superior_tactician spotter }
-		skill = 4
-		attack_skill = 4
-		defense_skill = 2
-		maneuvering_skill = 4
-		coordination_skill = 3
-	}
-
-	create_navy_leader = {
-		name = "Kiyoshi Hasegawa"
-			picture = "Portrait_Japan_Hasegawa_Kiyoshi.dds"
-		traits = { gentlemanly }
-		skill = 2
-		attack_skill = 2
-		defense_skill = 2
-		maneuvering_skill = 1
-		coordination_skill = 2
-	}
-
-	# Keen on planes
-	create_navy_leader = {
-		name = "Shigeyoshi Inoue"
-			picture = "Portrait_Japan_Shigeyoshi_Inoue.dds"
-		traits = { aviation_enthusiast navy_career_officer }
-		skill = 2
-		attack_skill = 2
-		defense_skill = 1
-		maneuvering_skill = 1
-		coordination_skill = 3
-	}
-
-	create_navy_leader = {
-		name = "Nobutake Kondō"
-			picture = "Portrait_Japan_Nobutake_Kondo.dds"
-		traits = { battleship_adherent naval_lineage fly_swatter }
-		skill = 3
-		attack_skill = 4
-		defense_skill = 2
-		maneuvering_skill = 2
-		coordination_skill = 2
-	}
-
-	create_navy_leader = {
-		name = "Takeo Takagi"
-			picture = "Portrait_Japan_Takeo_Takagi.dds"
-		traits = { spotter }
-		skill = 3
-		attack_skill = 3
-		defense_skill = 1
-		maneuvering_skill = 3
-		coordination_skill = 3
-	}
-
-	create_navy_leader = {
-		name = "Soemu Toyoda"
-			picture = "Portrait_Japan_Soemu_Toyoda.dds"
-		traits = { bold ironside old_guard_navy }
-		skill = 3
-		attack_skill = 5
-		defense_skill = 1
-		maneuvering_skill = 2
-		coordination_skill = 2
-	}
-
-	create_navy_leader = {
-		name = "Jisaburo Ozawa"
-			picture = "Portrait_Japan_Jisaburo_Ozawa.dds"
-		traits = { bold aviation_enthusiast navy_career_officer blockade_runner superior_tactician }
-		skill = 5
-		attack_skill = 5
-		defense_skill = 3
-		maneuvering_skill = 3
-		coordination_skill = 4
-	}
-
-	create_navy_leader = {
-		name = "Zengo Yoshida"
-			picture = "Portrait_Japan_Zengo_Yoshida.dds"
-		traits = { old_guard_navy }
-		skill = 2
-		attack_skill = 2
-		defense_skill = 2
-		maneuvering_skill = 1
-		coordination_skill = 2
-	}
-
-	create_navy_leader = {
-		name = "Hiroaki Abe"
-			picture = "Portrait_Japan_Hiroaki_Abe.dds"
-		traits = { battleship_adherent }
-		skill = 2
-		attack_skill = 3
-		defense_skill = 1
-		maneuvering_skill = 2
-		coordination_skill = 1
-	}
-
-	create_navy_leader = {
-		name = "Tadashige Daigo"
-			picture = "Portrait_Japan_Tadashige_Daigo.dds"
-		traits = { navy_career_officer seawolf }
-		skill = 1
-		attack_skill = 1
-		defense_skill = 1
-		maneuvering_skill = 1
-		coordination_skill = 1
-	}
-
-	create_navy_leader = {
-		name = "Gengo Hyakutake"
-			picture = "Portrait_Japan_Gengo_Hyakutake.dds"
-		traits = { gentlemanly }
-		skill = 2
-		attack_skill = 1
-		defense_skill = 2
-		maneuvering_skill = 2
-		coordination_skill = 2
-	}
-}
+#1937.1.1 = {
+#	set_political_power = 0
+#	oob = "JAP_1937"
+#	set_stability = 0.2 #baseline, THE EMPEROR PROTECTS
+#	set_war_support = 0.65
+#	load_focus_tree = "generic_2_focus"
+#
+#	set_province_name = { id = 10000   name = "Qingdao" }
+#	745 = { set_state_name = "Qingdao" }
+#	
+#	#set_research_slots = 4
+#	set_fuel_ratio = 0.7
+#
+#	#dismantle_faction = yes
+#	create_faction = east_asia_sphere
+#	end_puppet = KOR
+#	puppet = MAN
+#	puppet = MEN
+#	
+#	add_ideas = {
+#		#laws
+#		state_shintoism
+#		limited_conscription
+#		closed_economy
+#	}
+#
+#	#if = {
+#	#	limit = { has_dlc = "Waking the Tiger" }
+#	#	add_ideas = {
+#	#		JAP_interservice_rivalry_balanced		
+#	#	}
+#	#}
+#
+#
+#	set_politics = {
+#		ruling_party = fascism
+#		last_election = "1936.1.1"
+#		election_frequency = 48
+#		elections_allowed = no
+#	}
+#	set_popularities = {
+#	    democratic = 10
+#	    neutrality = 25
+#	    communism = 5
+#	    fascism = 60
+#	}
+#
+#
+#	create_country_leader = {
+#		name = "Kyuichi Tokuda"
+#		desc = "POLITICS_Hirohito_DESC"
+#		picture = "GFX_Portrait_kyuichi_tokuda"
+#		expire = "1989.1.1"
+#		ideology = marxism
+#		traits = {
+#		}
+#	}
+#
+#	create_country_leader = {
+#		name = "Tetsu Katayama"
+#		desc = "POLITICS_Hirohito_DESC"
+#		picture = "GFX_Portrait_tetsu_katayama"
+#		expire = "1989.1.1"
+#		ideology = liberalism
+#		traits = {
+#		}
+#	}
+#
+#	create_country_leader = {
+#		name = "Hirohito"
+#		desc = "POLITICS_Hirohito_DESC"
+#		picture = "Portrait_Japan_Hirohito.dds"
+#		expire = "1989.1.1"
+#		ideology = despotism
+#		traits = {
+#			warrior_code
+#			emperor_showa
+#			imperial_sanction
+#		}
+#		#id = 700 #Hirohito
+#	}
+#	create_country_leader = {
+#		name = "Hirohito"
+#		desc = "POLITICS_Hirohito_DESC"
+#		picture = "Portrait_Japan_Hirohito.dds"
+#		expire = "1989.1.1"
+#		ideology = fascism_ideology
+#		traits = {
+#			warrior_code
+#			emperor_showa
+#			imperial_sanction
+#		}
+#		#id = 700 #Hirohito
+#	}
+#
+#
+#	### TECH ###
+#	# full_modernize_tech_effect = yes
+#	set_technology = {
+#		# Infantry 
+#		infantry_weapons1 = 1
+#		#ww2_motorised_infantry = 1
+#		marines2 = 1
+#
+#		# Armor
+#		basic_light_tank = 1
+#
+#		# Support
+#		tech_engineers2 = 1
+#		tech_recon2 = 1
+#		tech_military_police = 1
+#
+#		# Naval
+#		early_destroyer = 1
+#		basic_destroyer = 1
+#		early_light_cruiser = 1
+#		early_heavy_cruiser = 1
+#		early_battleship = 1
+#		#ww1_carrier = 1
+#		early_carrier = 1
+#		early_submarine = 1
+#
+#		# Aircraft
+#		#early_fighter = 1
+#		#cv_early_fighter = 1
+#		fighter1 = 1
+#		ww1_transport_plane = 1
+#		#early_bomber = 1
+#	}
+#
+#
+#	# if = {
+#	# 	limit = {
+#	# 		not = { has_dlc = "Man the Guns" }
+#	# 	}
+#	# 	### VARIANTS ###
+#	# 	# 1936 Start #
+#	# 	### Carrier Variants
+#	# 	create_equipment_variant = {
+#	# 		name = "Akagi Class"
+#	# 		type = carrier_1
+#	# 		parent_version = 0
+#	# 		upgrades = {
+#	# 			ship_deckspace_upgrade = 5
+#	# 			carrier_armor_upgrade = 2
+#	# 			ship_engine_upgrade = 2
+#	# 			ship_reliability_upgrade = 3
+#	# 		}
+#	# 		obsolete = yes
+#	# 	}
+#	# 	### Battleship Variants	
+#	# 	create_equipment_variant = {
+#	# 		name = "Ise Class"
+#	# 		type = battleship_1
+#	# 		parent_version = 0
+#	# 		upgrades = {
+#	# 			ship_reliability_upgrade = 2
+#	# 			ship_engine_upgrade = 3
+#	# 			ship_armor_upgrade = 1
+#	# 			ship_gun_upgrade = 1
+#	# 		}
+#	# 		obsolete = yes
+#	# 	}
+#	# 	create_equipment_variant = {
+#	# 		name = "Nagato Class"
+#	# 		type = battleship_1
+#	# 		parent_version = 1
+#	# 		upgrades = {
+#	# 			ship_reliability_upgrade = 3
+#	# 			ship_engine_upgrade = 4
+#	# 			ship_armor_upgrade = 3
+#	# 			ship_gun_upgrade = 4
+#	# 		}
+#	# 		obsolete = yes
+#	# 	}
+#	# 	### Heavy Cruiser Variants	
+#	# 	create_equipment_variant = {
+#	# 		name = "Myoko Class"
+#	# 		type = heavy_cruiser_1
+#	# 		parent_version = 0
+#	# 		upgrades = {
+#	# 			ship_reliability_upgrade = 2
+#	# 			ship_engine_upgrade = 2
+#	# 			ship_armor_upgrade = 2
+#	# 			ship_gun_upgrade = 3
+#	# 		}
+#	# 		obsolete = yes
+#	# 	}
+#	# 	### Light Cruiser Variants	
+#	# 	# create_equipment_variant = {
+#	# 	# 	name = "Kuma Class"
+#	# 	# 	type = light_cruiser_1
+#	# 	# 	parent_version = 0
+#	# 	# 	upgrades = {
+#	# 	# 		ship_reliability_upgrade = 2
+#	# 	# 		ship_engine_upgrade = 2
+#	# 	# 		ship_gun_upgrade = 1
+#	# 	# 		ship_anti_air_upgrade = 1
+#	# 	# 	}
+#	# 	# 	obsolete = yes
+#	# 	# }
+#	# 	# create_equipment_variant = {
+#	# 	# 	name = "Sendai Class"
+#	# 	# 	type = light_cruiser_1
+#	# 	# 	parent_version = 1
+#	# 	# 	upgrades = {
+#	# 	# 		ship_reliability_upgrade = 2
+#	# 	# 		ship_engine_upgrade = 3
+#	# 	# 		ship_gun_upgrade = 1
+#	# 	# 		ship_anti_air_upgrade = 2
+#	# 	# 	}
+#	# 	# 	obsolete = yes
+#	# 	# }
+#	# 	### Destroyer Variants
+#	# 	create_equipment_variant = {
+#	# 		name = "Fubuki Class"
+#	# 		type = destroyer_1
+#	# 		parent_version = 0
+#	# 		upgrades = {
+#	# 			ship_torpedo_upgrade = 2
+#	# 			destroyer_engine_upgrade = 4
+#	# 			ship_ASW_upgrade = 2
+#	# 			ship_anti_air_upgrade = 2
+#	# 		}
+#	# 	}	
+#	# 	### Submarine Variants	
+#	# 	create_equipment_variant = {
+#	# 		name = "Kaidai III Class"
+#	# 		type = submarine_1
+#	# 		parent_version = 0
+#	# 		upgrades = {
+#	# 			ship_reliability_upgrade = 3
+#	# 			sub_engine_upgrade = 3
+#	# 			sub_stealth_upgrade = 1
+#	# 			sub_torpedo_upgrade = 2
+#	# 		}
+#	# 		obsolete = yes
+#	# 	}	
+#	# }
+#
+#
+#	create_corps_commander = {
+#		name = "Tomoyuki Yamashita"
+#			picture = "Portrait_Japan_Tomoyuki_Yamashita.dds"
+#		traits = {
+#			trickster trait_engineer brilliant_strategist politically_connected
+#		}
+#		skill = 5
+#		attack_skill = 4
+#		defense_skill = 5
+#		planning_skill = 3
+#		logistics_skill = 4
+#	}
+#
+#	create_field_marshal = {
+#		name = "Hisaichi Terauchi"
+#		picture = "Portrait_Japan_Hisaichi_Terauchi.dds"
+#		traits = { 
+#			offensive_doctrine
+#			JAP_samurai_lineage   # hakushaku
+#			politically_connected
+#		}
+#		skill = 4
+#		attack_skill = 4
+#		defense_skill = 4
+#		planning_skill = 3
+#		logistics_skill = 2
+#	}
+#
+#	create_field_marshal = {
+#		name = "Shunroku Hata"
+#			picture = "Portrait_Japan_Shunroku_Hata.dds"
+#		traits = { offensive_doctrine JAP_samurai_lineage }
+#		skill = 4
+#		attack_skill = 3
+#		defense_skill = 4
+#		planning_skill = 2
+#		logistics_skill = 4
+#	}
+#
+#	create_corps_commander = {
+#		name = "Akira Muto"
+#			picture = "Portrait_Japan_Akira_Muto.dds"
+#		traits = { career_officer  }
+#		skill = 2
+#		attack_skill = 2
+#		defense_skill = 2
+#		planning_skill = 2
+#		logistics_skill = 1
+#	}
+#
+#	create_corps_commander = {
+#		name = "Kanji Ishiwara"
+#			picture = "Portrait_Japan_Kanji_Ishiwara.dds"
+#		traits = { JAP_samurai_lineage }
+#		skill = 1 
+#		attack_skill = 1
+#		defense_skill = 1
+#		planning_skill = 1
+#		logistics_skill = 1
+#	}
+#
+#	create_corps_commander = {
+#		name = "Shizuichi Tanaka"
+#			picture = "Portrait_Japan_Shizuichi_Tanaka.dds"
+#		traits = { trickster career_officer infantry_officer }
+#		skill = 4
+#		attack_skill = 4
+#		defense_skill = 3
+#		planning_skill = 2
+#		logistics_skill = 4
+#	}
+#
+#	create_corps_commander = {
+#		name = "Yasuji Okamura"
+#			picture = "Portrait_Japan_Yasuji_Okamura.dds"
+#		traits = { trait_reckless }
+#		skill = 1
+#		attack_skill = 1
+#		defense_skill = 1
+#		planning_skill = 1
+#		logistics_skill = 1
+#	}
+#
+#	create_corps_commander = {
+#		name = "Toshizo Nishio" #Toshizo
+#			picture = "Portrait_Japan_Toshizo_Nishio.dds"
+#		traits = { brilliant_strategist infantry_officer }
+#		skill = 3
+#		attack_skill = 3
+#		defense_skill = 2
+#		planning_skill = 3
+#		logistics_skill = 2
+#	}
+#
+#	create_corps_commander = {
+#		name = "Rikichi Ando" #Ando
+#			picture = "Portrait_Japan_Rikichi_Ando.dds"
+#		traits = { career_officer }
+#		skill = 3
+#		attack_skill = 1
+#		defense_skill = 3
+#		planning_skill = 3
+#		logistics_skill = 3
+#	}
+#
+#	create_corps_commander = {
+#		name = "Naruhiko Higashikuni"
+#		picture = "Portrait_Japan_Naruhiko_Higashikuni.dds"
+#		traits = { JAP_samurai_lineage politically_connected }
+#		skill = 3 
+#		attack_skill = 3
+#		defense_skill = 3
+#		planning_skill = 2
+#		logistics_skill = 2
+#	}
+#
+#	create_corps_commander = {
+#		name = "Seishiro Itagaki"
+#			picture = "Portrait_Japan_Seishiro_Itagaki.dds"
+#		traits = { JAP_samurai_lineage inflexible_strategist trait_reckless }
+#		skill = 3
+#		attack_skill = 3
+#		defense_skill = 3
+#		planning_skill = 2
+#		logistics_skill = 2
+#	}
+#
+#	create_corps_commander = {
+#		name = "Takashi Sakai"
+#			picture = "Portrait_Japan_Takashi_Sakai.dds"
+#		traits = { infantry_officer trait_reckless }
+#		skill = 3
+#		attack_skill = 2
+#		defense_skill = 2
+#		planning_skill = 3
+#		logistics_skill = 3
+#	}
+#
+#	create_corps_commander = {
+#		name = "Kenji Doihara"
+#			picture = "Portrait_Japan_Kenji_Doihara.dds"
+#		traits = { career_officer substance_abuser }
+#		skill = 1 
+#		attack_skill = 1
+#		defense_skill = 1
+#		planning_skill = 1
+#		logistics_skill = 1
+#	}
+#
+#	create_corps_commander = {
+#		name = "Kenkichi Ueda"
+#			picture = "Portrait_Japan_Kenkichi_Ueda.dds"
+#		traits = { old_guard cavalry_officer trait_reckless }
+#		skill = 4
+#		attack_skill = 3
+#		defense_skill = 2
+#		planning_skill = 4
+#		logistics_skill = 4
+#	}
+#
+#	create_corps_commander = {
+#		name = "Shigeru Honjo"
+#			picture = "Portrait_Japan_Shigeru_Honjo.dds"
+#		traits = { old_guard war_hero }
+#		skill = 1
+#		attack_skill = 1
+#		defense_skill = 1
+#		planning_skill = 1
+#		logistics_skill = 1
+#	}
+#
+#	create_corps_commander = {
+#		name = "Yoshijiro Umezu"
+#			picture = "Portrait_Japan_Yoshijiro_Umezu.dds"
+#		traits = { trait_cautious politically_connected }
+#		skill = 3
+#		attack_skill = 3
+#		defense_skill = 3
+#		planning_skill = 1
+#		logistics_skill = 3
+#	}
+#
+#	create_corps_commander = {
+#		name = "Otozo Yamada"
+#			picture = "Portrait_Japan_Otozo_Yamada.dds"
+#		traits = { cavalry_officer career_officer }
+#		skill = 3
+#		attack_skill = 3
+#		defense_skill = 1
+#		planning_skill = 3
+#		logistics_skill = 3
+#	}
+#
+#	create_corps_commander = {
+#		name = "Hatazo Adachi"
+#			picture = "Portrait_Japan_Hatazo_Adachi.dds"
+#		traits = { trickster JAP_samurai_lineage trait_reckless infantry_officer }
+#		skill = 2
+#		attack_skill = 1
+#		defense_skill = 2
+#		planning_skill = 2
+#		logistics_skill = 2
+#	}
+#
+#	create_corps_commander = {
+#		name = "Iwane Matsui"
+#			picture = "Portrait_Japan_Iwane_Matsui.dds"
+#		traits = { old_guard trait_reckless }
+#		skill = 1
+#		attack_skill = 1
+#		defense_skill = 1
+#		planning_skill = 1
+#		logistics_skill = 1
+#	}
+#	create_corps_commander = {
+#		name = "Sadao Araki"
+#			picture = "Portrait_Japan_Sadao_Araki.dds"
+#		traits = { JAP_samurai_lineage }
+#		skill = 2
+#		attack_skill = 1
+#		defense_skill = 2
+#		planning_skill = 2
+#		logistics_skill = 2
+#	}
+#
+#	create_corps_commander = {
+#		name = "Keisuke Fujie"
+#			picture = "Portrait_Japan_Keisuke_Fujie.dds"
+#		traits = { fortress_buster career_officer politically_connected } 
+#		skill = 3
+#		attack_skill = 1
+#		defense_skill = 3
+#		planning_skill = 3
+#		logistics_skill = 3
+#	}
+#	create_corps_commander = {
+#		name = "Kiichiro Higuchi"
+#			picture = "Portrait_Japan_Kiichiro_Higuchi.dds"
+#		traits = { career_officer trait_cautious }
+#		skill = 2
+#		attack_skill = 2
+#		defense_skill = 2
+#		planning_skill = 2
+#		logistics_skill = 1
+#	}
+#
+#	create_corps_commander = {
+#		name = "Masaharu Homma"
+#			picture = "Portrait_Japan_Masaharu_Homma.dds"
+#		traits = { media_personality trait_cautious }
+#		skill = 2
+#		attack_skill = 2
+#		defense_skill = 2
+#		planning_skill = 1
+#		logistics_skill = 2
+#	}
+#
+#	create_corps_commander = {
+#		name = "Harukichi Hyakutake"
+#			picture = "Portrait_Japan_Harukichi_Hyakutake.dds"
+#		traits = { infantry_officer  }
+#		skill = 3
+#		attack_skill = 2
+#		defense_skill = 2
+#		planning_skill = 3
+#		logistics_skill = 3
+#	}
+#
+#	create_corps_commander = {
+#		name = "Jo Iimura"
+#			picture = "Portrait_Japan_Jo_Iimura.dds"
+#		traits = { career_officer }
+#		skill = 2
+#		attack_skill = 1
+#		defense_skill = 2
+#		planning_skill = 2
+#		logistics_skill = 2
+#	}
+#
+#	create_corps_commander = {
+#		name = "Hitoshi Imamura"
+#			picture = "Portrait_Japan_Hitoshi_Imamura.dds"
+#		traits = {  commando career_officer infantry_officer }
+#		skill = 3
+#		attack_skill = 3
+#		defense_skill = 1
+#		planning_skill = 3
+#		logistics_skill = 3
+#	}
+#
+#	create_corps_commander = {
+#		name = "Masatane Kanda"
+#			picture = "Portrait_Japan_Masatane_Kanda.dds"
+#		traits = { trait_cautious }
+#		skill = 2
+#		attack_skill = 2
+#		defense_skill = 2
+#		planning_skill = 1
+#		logistics_skill = 2
+#	}
+#
+#	create_corps_commander = {
+#		name = "Kuniaki Koiso"
+#			picture = "Portrait_Japan_Kuniaki_Koiso.dds"
+#		traits = { JAP_samurai_lineage old_guard politically_connected }
+#		skill = 2
+#		attack_skill = 2
+#		defense_skill = 2
+#		planning_skill = 2
+#		logistics_skill = 1
+#	}
+#
+#	create_navy_leader = {
+#		name = "Isoroku Yamamoto"
+#			picture = "Portrait_Japan_Isoroku_Yamamoto.dds"
+#		traits = { aviation_enthusiast bold air_controller flight_deck_manager superior_tactician spotter }
+#		skill = 5
+#		attack_skill = 5
+#		defense_skill = 2
+#		maneuvering_skill = 3
+#		coordination_skill = 6
+#	}
+#
+#	create_navy_leader = {
+#		name = "Mineichi Koga"
+#			picture = "Portrait_Japan_Mineichi_Koga.dds"
+#		traits = { bold battleship_adherent superior_tactician spotter }
+#		skill = 4
+#		attack_skill = 4
+#		defense_skill = 2
+#		maneuvering_skill = 4
+#		coordination_skill = 3
+#	}
+#
+#	create_navy_leader = {
+#		name = "Kiyoshi Hasegawa"
+#			picture = "Portrait_Japan_Hasegawa_Kiyoshi.dds"
+#		traits = { gentlemanly }
+#		skill = 2
+#		attack_skill = 2
+#		defense_skill = 2
+#		maneuvering_skill = 1
+#		coordination_skill = 2
+#	}
+#
+#	# Keen on planes
+#	create_navy_leader = {
+#		name = "Shigeyoshi Inoue"
+#			picture = "Portrait_Japan_Shigeyoshi_Inoue.dds"
+#		traits = { aviation_enthusiast navy_career_officer }
+#		skill = 2
+#		attack_skill = 2
+#		defense_skill = 1
+#		maneuvering_skill = 1
+#		coordination_skill = 3
+#	}
+#
+#	create_navy_leader = {
+#		name = "Nobutake Kondō"
+#			picture = "Portrait_Japan_Nobutake_Kondo.dds"
+#		traits = { battleship_adherent naval_lineage fly_swatter }
+#		skill = 3
+#		attack_skill = 4
+#		defense_skill = 2
+#		maneuvering_skill = 2
+#		coordination_skill = 2
+#	}
+#
+#	create_navy_leader = {
+#		name = "Takeo Takagi"
+#			picture = "Portrait_Japan_Takeo_Takagi.dds"
+#		traits = { spotter }
+#		skill = 3
+#		attack_skill = 3
+#		defense_skill = 1
+#		maneuvering_skill = 3
+#		coordination_skill = 3
+#	}
+#
+#	create_navy_leader = {
+#		name = "Soemu Toyoda"
+#			picture = "Portrait_Japan_Soemu_Toyoda.dds"
+#		traits = { bold ironside old_guard_navy }
+#		skill = 3
+#		attack_skill = 5
+#		defense_skill = 1
+#		maneuvering_skill = 2
+#		coordination_skill = 2
+#	}
+#
+#	create_navy_leader = {
+#		name = "Jisaburo Ozawa"
+#			picture = "Portrait_Japan_Jisaburo_Ozawa.dds"
+#		traits = { bold aviation_enthusiast navy_career_officer blockade_runner superior_tactician }
+#		skill = 5
+#		attack_skill = 5
+#		defense_skill = 3
+#		maneuvering_skill = 3
+#		coordination_skill = 4
+#	}
+#
+#	create_navy_leader = {
+#		name = "Zengo Yoshida"
+#			picture = "Portrait_Japan_Zengo_Yoshida.dds"
+#		traits = { old_guard_navy }
+#		skill = 2
+#		attack_skill = 2
+#		defense_skill = 2
+#		maneuvering_skill = 1
+#		coordination_skill = 2
+#	}
+#
+#	create_navy_leader = {
+#		name = "Hiroaki Abe"
+#			picture = "Portrait_Japan_Hiroaki_Abe.dds"
+#		traits = { battleship_adherent }
+#		skill = 2
+#		attack_skill = 3
+#		defense_skill = 1
+#		maneuvering_skill = 2
+#		coordination_skill = 1
+#	}
+#
+#	create_navy_leader = {
+#		name = "Tadashige Daigo"
+#			picture = "Portrait_Japan_Tadashige_Daigo.dds"
+#		traits = { navy_career_officer seawolf }
+#		skill = 1
+#		attack_skill = 1
+#		defense_skill = 1
+#		maneuvering_skill = 1
+#		coordination_skill = 1
+#	}
+#
+#	create_navy_leader = {
+#		name = "Gengo Hyakutake"
+#			picture = "Portrait_Japan_Gengo_Hyakutake.dds"
+#		traits = { gentlemanly }
+#		skill = 2
+#		attack_skill = 1
+#		defense_skill = 2
+#		maneuvering_skill = 2
+#		coordination_skill = 2
+#	}
+#}

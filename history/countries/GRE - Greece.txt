@@ -10,6 +10,7 @@ set_research_slots = 3
 
 1910.1.1 = {
 	oob = "GRE_1910"
+	set_naval_oob = "GRE_1910_naval_mtg"
 
 	set_variable = { 
 		var = claiming_balkan_states
@@ -73,14 +74,70 @@ set_research_slots = 3
 
 		# Naval
 		ww1_destroyer1 = 1
-		ww1_light_cruiser1 = 1
-		ww1_heavy_cruiser1 = 1
-		ww1_transport = 1
+		ww1_cruiser1 = 1
+		ww1_ship_armor1 = 1
+
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		ww1_fortification1 = 1
 
 		# Industry
+	}
+
+
+	#--------------- SHIP VARIANTS ----------------#
+
+	# Coastal Defence Ships
+	create_equipment_variant = {   # Hydra, Spetsai, Psara: 3 x 10.8" (274 mm) = 2 slots, 5 x 5.9" (150 mm), 3 tubes, 17 kn
+		name = "Hydra Class"
+		type = ship_gw_hull_coastal_defense_ship_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_torpedo_1
+			mid_2_custom_slot = ship_gw_torpedo_1   # second torpedo module for the 3 tubes
+		}
+	}
+ 
+	# Armored Cruisers
+	create_equipment_variant = {   # Georgios Averof (production line, commissioned May 1911): 4 x 9.2" (234 mm) (2 twin), 8 x 7.5" (190 mm) (4 twin), 16 x 3", 3 tubes, ~23 kn
+		name = "Georgios Averof Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1         # 3" guns
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			front_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_medium_battery_1                # 6 twin turrets = four slots
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+ 
+	# Destroyers
+	create_equipment_variant = {   # Niki (4), Thyella (4): 350-380 t, 30 kn, 2 x 3" + 4 x 57 mm, 2 tubes
+		name = "Niki Class Destroyer"
+		type = ship_gw_hull_light_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
 	}
 }
 
@@ -92,120 +149,120 @@ set_research_slots = 3
 ###########################################################################################
 
 
-1937.1.1 = {
-	set_political_power = 0
-
-	oob = "GRE_1937"
-	load_focus_tree = "generic_2_focus"
-	set_war_support = 0.1
-	set_convoys = 10
-
-	set_politics = {
-		ruling_party = neutrality
-		last_election = "1935.6.9"
-		election_frequency = 12
-		elections_allowed = yes # none after offset 1
-	}
-	set_popularities = {
-		democratic = 10
-		fascism = 23
-		communism = 2
-		neutrality = 65
-	}
-
-	remove_ideas = {
-		generic_balkan_nationalism
-	}
-
-	create_country_leader = {
-		name = "Markos Vafiadis"
-		desc = "POLITICS_MARKOS_VAFIADIS_DESC"
-		picture = "Portrait_Greece_Markos_Vafiadis.dds"
-		expire = "1965.1.1"
-		ideology = marxism
-		traits = {
-			#
-		}
-	}
-	create_country_leader = {
-		name = "Konstantinos Tsaldaris"
-		desc = "POLITICS_KONSTANTINOS_TSALDARIS_DESC"
-		picture = "gfx/leaders/Europe/Portrait_Europe_Generic_2.dds"
-		expire = "1965.1.1"
-		ideology = conservatism
-		traits = {
-			#
-		}
-	}
-	create_country_leader = {
-		name = "Georgios Kosmidis"
-		desc = "POLITICS_GEORGIOS_KOSMIDIS_DESC"
-		picture = "gfx/leaders/Europe/Portrait_Europe_Generic_land_1.dds"
-		expire = "1965.1.1"
-		ideology = nazism
-		traits = {
-			#
-		}
-	}
-	create_country_leader = {
-		name = "Ioannis Metaxas"
-		desc = "POLITICS_IOANNIS_METAXAS_DESC"
-		picture = "Portrait_Greece_Ioannis_Metaxas.dds"
-		expire = "1965.1.1"
-		ideology = despotism
-		traits = {
-			#
-		}
-	}
-
-
-
-	### TECH ###
-	# full_modernize_tech_effect = yes
-	set_technology = {
-		# Support
-		tech_support = 1
-		tech_engineers = 1
-		tech_recon = 1
-		tech_engineers2 = 1
-
-		# Naval
-		early_destroyer = 1
-		early_light_cruiser = 1
-		early_heavy_cruiser = 1
-		early_battleship = 1
-
-		# Aircraft
-		#early_fighter = 1
-		ww1_transport_plane = 1
-	}
-
-
-
-	# 1936 Start #
-	if = {
-		limit = { not = { has_dlc = "Man the Guns" } }
-		### Ship Variants ###
-		create_equipment_variant = {
-			name = "Hydra Class"
-			type = destroyer_1
-			upgrades = {
-				ship_torpedo_upgrade = 2
-				destroyer_engine_upgrade = 2
-				ship_ASW_upgrade = 2
-				ship_anti_air_upgrade = 2
-			}
-		}
-	}
-
-	create_corps_commander = {
-		name = "Markos Drakos"
-		portrait_path = "gfx/leaders/Europe/Portrait_Europe_Generic_land_5.dds"
-		traits = { hill_fighter }
-		skill = 3
-		attack_skill = 1
-		defense_skill = 3
-		planning_skill = 3
-		logistics_skill = 3
-	}
-}
+#1937.1.1 = {
+#	set_political_power = 0
+#
+#	oob = "GRE_1937"
+#	load_focus_tree = "generic_2_focus"
+#	set_war_support = 0.1
+#	set_convoys = 10
+#
+#	set_politics = {
+#		ruling_party = neutrality
+#		last_election = "1935.6.9"
+#		election_frequency = 12
+#		elections_allowed = yes # none after offset 1
+#	}
+#	set_popularities = {
+#		democratic = 10
+#		fascism = 23
+#		communism = 2
+#		neutrality = 65
+#	}
+#
+#	remove_ideas = {
+#		generic_balkan_nationalism
+#	}
+#
+#	create_country_leader = {
+#		name = "Markos Vafiadis"
+#		desc = "POLITICS_MARKOS_VAFIADIS_DESC"
+#		picture = "Portrait_Greece_Markos_Vafiadis.dds"
+#		expire = "1965.1.1"
+#		ideology = marxism
+#		traits = {
+#			#
+#		}
+#	}
+#	create_country_leader = {
+#		name = "Konstantinos Tsaldaris"
+#		desc = "POLITICS_KONSTANTINOS_TSALDARIS_DESC"
+#		picture = "gfx/leaders/Europe/Portrait_Europe_Generic_2.dds"
+#		expire = "1965.1.1"
+#		ideology = conservatism
+#		traits = {
+#			#
+#		}
+#	}
+#	create_country_leader = {
+#		name = "Georgios Kosmidis"
+#		desc = "POLITICS_GEORGIOS_KOSMIDIS_DESC"
+#		picture = "gfx/leaders/Europe/Portrait_Europe_Generic_land_1.dds"
+#		expire = "1965.1.1"
+#		ideology = nazism
+#		traits = {
+#			#
+#		}
+#	}
+#	create_country_leader = {
+#		name = "Ioannis Metaxas"
+#		desc = "POLITICS_IOANNIS_METAXAS_DESC"
+#		picture = "Portrait_Greece_Ioannis_Metaxas.dds"
+#		expire = "1965.1.1"
+#		ideology = despotism
+#		traits = {
+#			#
+#		}
+#	}
+#
+#
+#
+#	### TECH ###
+#	# full_modernize_tech_effect = yes
+#	set_technology = {
+#		# Support
+#		tech_support = 1
+#		tech_engineers = 1
+#		tech_recon = 1
+#		tech_engineers2 = 1
+#
+#		# Naval
+#		early_destroyer = 1
+#		early_light_cruiser = 1
+#		early_heavy_cruiser = 1
+#		early_battleship = 1
+#
+#		# Aircraft
+#		#early_fighter = 1
+#		ww1_transport_plane = 1
+#	}
+#
+#
+#
+#	# 1936 Start #
+#	if = {
+#		limit = { not = { has_dlc = "Man the Guns" } }
+#		### Ship Variants ###
+#		create_equipment_variant = {
+#			name = "Hydra Class"
+#			type = destroyer_1
+#			upgrades = {
+#				ship_torpedo_upgrade = 2
+#				destroyer_engine_upgrade = 2
+#				ship_ASW_upgrade = 2
+#				ship_anti_air_upgrade = 2
+#			}
+#		}
+#	}
+#
+#	create_corps_commander = {
+#		name = "Markos Drakos"
+#		portrait_path = "gfx/leaders/Europe/Portrait_Europe_Generic_land_5.dds"
+#		traits = { hill_fighter }
+#		skill = 3
+#		attack_skill = 1
+#		defense_skill = 3
+#		planning_skill = 3
+#		logistics_skill = 3
+#	}
+#}

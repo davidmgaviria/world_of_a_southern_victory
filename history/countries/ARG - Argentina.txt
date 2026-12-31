@@ -9,6 +9,7 @@ set_research_slots = 3
 
 1910.1.1 = {
 	oob = "ARG_1910"
+	set_naval_oob = "ARG_1910_naval_mtg"
 
 	create_country_leader={ name = "Agustín P. Justo" desc=ARG_agustin_p_justo_DESC picture="gfx/portraits/ARG/country_leaders/ARG_agustin_p_justo.dds" expire="1935.1.1" ideology=despotism  traits={  } }
 	create_country_leader={ name = "Hipólito Yrigoyen" desc=ARG_hipolito_yrigoyen_DESC picture="gfx/portraits/ARG/country_leaders/ARG_hipolito_yrigoyen.dds" expire="1935.1.1" ideology=marxism traits={  } }
@@ -65,11 +66,14 @@ set_research_slots = 3
 
 		# Naval
 		ww1_destroyer1 = 1
-		ww1_light_cruiser1 = 1
-		ww1_heavy_cruiser1 = 1
-		ww1_battleship1 = 1
-		ww1_battleship2 = 1
+		ww1_cruiser1 = 1
+		#ww1_battleship1 = 1
+		ww1_ship_armor1 = 1
 
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		chemical_research = 1
@@ -77,8 +81,83 @@ set_research_slots = 3
 
 		# Industry
 	}
-}
 
+
+	#--------------- SHIP VARIANTS ----------------#
+
+	# Coastal Defence Ships
+	create_equipment_variant = {   # Libertad, Independencia: 2 x 9.4" (238 mm), 4 x 4.7" (120 mm), 2 tubes, ~14 kn
+		name = "Libertad Class"
+		type = ship_gw_hull_coastal_defense_ship_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			mid_1_custom_slot = ship_gw_torpedo_1
+		}
+	}
+
+	# Armored Cruisers
+	create_equipment_variant = {   # Garibaldi, San Martin, General Belgrano, Pueyrredon: 2 x 10" (254 mm), 10 x 6", 6 x 4.7", 4 tubes, ~20 kn
+		name = "Garibaldi Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1         # 16 guns = two slots (fixed + mid_1)
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			mid_1_custom_slot = ship_gw_secondaries_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+
+	# Protected Cruisers
+	create_equipment_variant = {   # Veinticinco de Mayo: 2 x 8.2" (210 mm), 8 x 4.9"; Buenos Aires: 2 x 8" (203 mm), 4 x 6", 6 x 4.7", ~20-22 kn
+		name = "Veinticinco de Mayo Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+	create_equipment_variant = {   # Nueve de Julio: 4 x 6" (152 mm), 8 x 4.7", 5 tubes, ~22 kn
+		name = "Nueve de Julio Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+
+	# Destroyers
+	create_equipment_variant = {   # Corrientes, Entre Rios, Misiones: 280 t, 27 kn, 1 x 3" + 5 x 6-pdr, 3 tubes
+		name = "Corrientes Class Early Destroyer"
+		type = ship_gw_hull_coastal_destroyer
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+		obsolete = yes
+	}
+}
 
 
 
@@ -88,163 +167,163 @@ set_research_slots = 3
 ###########################################################################################
 
 
-1937.1.1 = {
-	set_political_power = 0
-	oob = "ARG_1937"
-	load_focus_tree = "generic_2_focus"
-	set_war_support = 0.1
-	set_convoys = 5
-
-	set_politics = {
-		ruling_party = neutrality
-		last_election = "1937.9.5"
-		election_frequency = 108
-		elections_allowed = yes
-	}
-
-	set_popularities = {
-		democratic = 5
-		fascism = 5
-		communism = 12
-		neutrality = 78
-	}
-
-	create_country_leader = {
-		name = "Nimo de Anquín"
-		desc = "POLITICS_NIMO_DE_ANQUIN_DESC"
-		picture = "gfx/leaders/South America/Portrait_South_America_Generic_3.dds"
-		expire = "1965.1.1"
-		ideology = fascism_ideology
-		traits = {
-			#
-		}
-	}
-
-	create_country_leader = {
-		name = "Marcelo T. de Alvear"
-		desc = "POLITICS_MARCELO_ALVEAR_DESC"
-		picture = "gfx/leaders/South America/Portrait_South_America_Generic_land_3.dds"
-		expire = "1965.1.1"
-		ideology = socialism
-		traits = {
-			#
-		}
-	}
-
-	create_country_leader = {
-		name = "Fanny Jabcovsky"
-		desc = "POLITICS_FANNY_JABCOVSKY_DESC"
-		picture = "Portrait_Argentina_Fanny_Jabcovsky.dds"
-		expire = "1965.1.1"
-		ideology = marxism
-		female = yes
-		traits = {
-			#
-		}
-	}
-	create_country_leader = {
-		name = "Agustín Pedro Justo"
-		desc = "POLITICS_AGUSTIN_PEDRO_JUSTO_DESC"
-		picture = "Portrait_Argentina_Agustin_Pedro_Justo.dds"
-		expire = "1965.1.1"
-		ideology = despotism
-		traits = {
-			#
-		}
-	}
-	create_country_leader = {
-		name = "Roberto María Ortiz"
-		desc = "POLITICS_ROBERTO_MARIA_ORTIZ_DESC"
-		picture = "gfx/leaders/South America/Portrait_South_America_Generic_2.dds"
-		expire = "1965.1.1"
-		ideology = despotism
-		traits = {
-			#
-		}
-	}
-
-
-
-	### TECH ###
-	# full_modernize_tech_effect = yes
-	set_technology = {
-		# Support
-		tech_support = 1
-		tech_engineers = 1
-		tech_recon = 1
-		tech_military_police = 1
-
-		# Naval
-		early_destroyer = 1
-		early_light_cruiser = 1
-		early_heavy_cruiser = 1
-		early_battleship = 1
-		ww1_carrier = 1
-
-		# Aircraft
-		#early_fighter = 1
-		ww1_transport_plane = 1
-	}
-
-	
-
-	### VARIANTS ###
-	# 1936 Start #
-	if = {
-		limit = { not = { has_dlc = "Man the Guns" } }
-		### Ship Variants ###
-		create_equipment_variant = {
-			name = "Cervantes Class"
-			type = destroyer_1
-			upgrades = {
-				ship_torpedo_upgrade = 1
-				destroyer_engine_upgrade = 1
-				ship_ASW_upgrade = 1
-				ship_anti_air_upgrade = 1
-			}
-		}
-		create_equipment_variant = {
-			name = "Veinticinco de Mayo Class"
-			type = heavy_cruiser_1
-			upgrades = {
-				ship_reliability_upgrade = 1
-				ship_engine_upgrade = 1
-				ship_armor_upgrade = 1
-				ship_gun_upgrade = 1
-			}
-		}
-	}
-
-	create_field_marshal = {
-		name = "Arturo Rawson"
-		portrait_path = "gfx/leaders/South America/Portrait_South_America_Generic_land_2.dds"
-		traits = { defensive_doctrine }
-		skill = 3
-	    attack_skill = 4
-	    defense_skill = 3
-	    planning_skill = 1
-	    logistics_skill = 2
-	}
-
-	create_corps_commander = {
-		name = "Juan Pistarini"
-		portrait_path = "gfx/leaders/South America/Portrait_South_America_Generic_land_3.dds"
-		traits = { urban_assault_specialist fortress_buster }
-		skill = 3
-	    attack_skill = 1
-	    defense_skill = 2
-	    planning_skill = 4
-	    logistics_skill = 3
-	}
-
-	create_navy_leader = {
-		name = "Alberto Teisaire"
-		portrait_path = "gfx/leaders/South America/Portrait_South_America_Generic_navy_1.dds"
-		traits = { chief_engineer }
-		skill = 3
-		attack_skill = 2
-		defense_skill = 2
-		maneuvering_skill = 3
-		coordination_skill = 3
-	}
-}
+#1937.1.1 = {
+#	set_political_power = 0
+#	oob = "ARG_1937"
+#	load_focus_tree = "generic_2_focus"
+#	set_war_support = 0.1
+#	set_convoys = 5
+#
+#	set_politics = {
+#		ruling_party = neutrality
+#		last_election = "1937.9.5"
+#		election_frequency = 108
+#		elections_allowed = yes
+#	}
+#
+#	set_popularities = {
+#		democratic = 5
+#		fascism = 5
+#		communism = 12
+#		neutrality = 78
+#	}
+#
+#	create_country_leader = {
+#		name = "Nimo de Anquín"
+#		desc = "POLITICS_NIMO_DE_ANQUIN_DESC"
+#		picture = "gfx/leaders/South America/Portrait_South_America_Generic_3.dds"
+#		expire = "1965.1.1"
+#		ideology = fascism_ideology
+#		traits = {
+#			#
+#		}
+#	}
+#
+#	create_country_leader = {
+#		name = "Marcelo T. de Alvear"
+#		desc = "POLITICS_MARCELO_ALVEAR_DESC"
+#		picture = "gfx/leaders/South America/Portrait_South_America_Generic_land_3.dds"
+#		expire = "1965.1.1"
+#		ideology = socialism
+#		traits = {
+#			#
+#		}
+#	}
+#
+#	create_country_leader = {
+#		name = "Fanny Jabcovsky"
+#		desc = "POLITICS_FANNY_JABCOVSKY_DESC"
+#		picture = "Portrait_Argentina_Fanny_Jabcovsky.dds"
+#		expire = "1965.1.1"
+#		ideology = marxism
+#		female = yes
+#		traits = {
+#			#
+#		}
+#	}
+#	create_country_leader = {
+#		name = "Agustín Pedro Justo"
+#		desc = "POLITICS_AGUSTIN_PEDRO_JUSTO_DESC"
+#		picture = "Portrait_Argentina_Agustin_Pedro_Justo.dds"
+#		expire = "1965.1.1"
+#		ideology = despotism
+#		traits = {
+#			#
+#		}
+#	}
+#	create_country_leader = {
+#		name = "Roberto María Ortiz"
+#		desc = "POLITICS_ROBERTO_MARIA_ORTIZ_DESC"
+#		picture = "gfx/leaders/South America/Portrait_South_America_Generic_2.dds"
+#		expire = "1965.1.1"
+#		ideology = despotism
+#		traits = {
+#			#
+#		}
+#	}
+#
+#
+#
+#	### TECH ###
+#	# full_modernize_tech_effect = yes
+#	set_technology = {
+#		# Support
+#		tech_support = 1
+#		tech_engineers = 1
+#		tech_recon = 1
+#		tech_military_police = 1
+#
+#		# Naval
+#		early_destroyer = 1
+#		early_light_cruiser = 1
+#		early_heavy_cruiser = 1
+#		early_battleship = 1
+#		#ww1_carrier = 1
+#
+#		# Aircraft
+#		#early_fighter = 1
+#		ww1_transport_plane = 1
+#	}
+#
+#	
+#
+#	### VARIANTS ###
+#	# 1936 Start #
+#	if = {
+#		limit = { not = { has_dlc = "Man the Guns" } }
+#		### Ship Variants ###
+#		create_equipment_variant = {
+#			name = "Cervantes Class"
+#			type = destroyer_1
+#			upgrades = {
+#				ship_torpedo_upgrade = 1
+#				destroyer_engine_upgrade = 1
+#				ship_ASW_upgrade = 1
+#				ship_anti_air_upgrade = 1
+#			}
+#		}
+#		create_equipment_variant = {
+#			name = "Veinticinco de Mayo Class"
+#			type = heavy_cruiser_1
+#			upgrades = {
+#				ship_reliability_upgrade = 1
+#				ship_engine_upgrade = 1
+#				ship_armor_upgrade = 1
+#				ship_gun_upgrade = 1
+#			}
+#		}
+#	}
+#
+#	create_field_marshal = {
+#		name = "Arturo Rawson"
+#		portrait_path = "gfx/leaders/South America/Portrait_South_America_Generic_land_2.dds"
+#		traits = { defensive_doctrine }
+#		skill = 3
+#	    attack_skill = 4
+#	    defense_skill = 3
+#	    planning_skill = 1
+#	    logistics_skill = 2
+#	}
+#
+#	create_corps_commander = {
+#		name = "Juan Pistarini"
+#		portrait_path = "gfx/leaders/South America/Portrait_South_America_Generic_land_3.dds"
+#		traits = { urban_assault_specialist fortress_buster }
+#		skill = 3
+#	    attack_skill = 1
+#	    defense_skill = 2
+#	    planning_skill = 4
+#	    logistics_skill = 3
+#	}
+#
+#	create_navy_leader = {
+#		name = "Alberto Teisaire"
+#		portrait_path = "gfx/leaders/South America/Portrait_South_America_Generic_navy_1.dds"
+#		traits = { chief_engineer }
+#		skill = 3
+#		attack_skill = 2
+#		defense_skill = 2
+#		maneuvering_skill = 3
+#		coordination_skill = 3
+#	}
+#}

@@ -11,6 +11,7 @@ set_research_slots = 3 #was 3, then 2, now 3
 
 1910.1.1 = {
 	oob = "POR_1910"
+	set_naval_oob = "POR_1910_naval_mtg"
 
 
 	create_country_leader={ name = "Bernadino Machado" desc=POR_bernadino_machado_DESC picture="gfx/leaders/POR_bernadino_machado.dds" expire="1935.1.1" ideology=liberalism traits={  } }
@@ -66,11 +67,14 @@ set_research_slots = 3 #was 3, then 2, now 3
 
 		# Naval
 		ww1_destroyer1 = 1
-		ww1_light_cruiser1 = 1
-		ww1_heavy_cruiser1 = 1
+		ww1_cruiser1 = 1
 		ww1_battleship1 = 1
-		ww1_submarine1 = 1
-		ww1_transport = 1
+		ww1_ship_armor1 = 1
+
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_naval_mine = 1
 
 
 		# Engineering
@@ -78,6 +82,77 @@ set_research_slots = 3 #was 3, then 2, now 3
 		ww1_fortification1 = 1
 
 		# Industry
+	}
+
+
+	#--------------- SHIP VARIANTS ----------------#
+
+		# Coastal Defence Ships
+	create_equipment_variant = {   # Vasco da Gama (rebuilt 1903): 2 x 8" (203 mm), 1 x 5.9" (150 mm), 1 x 3", 6 x 47 mm, ~15.5 kn
+		name = "Vasco da Gama Class"
+		type = ship_gw_hull_coastal_defense_ship_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+		}
+	}
+ 
+	# Protected Cruisers
+	create_equipment_variant = {   # Dom Carlos I: 4 x 6" (152 mm), 8 x 4.7" (120 mm), 5 tubes (2 after 1900), ~22 kn
+		name = "Dom Carlos I Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+ 
+	# Small Cruisers
+	create_equipment_variant = {   # Sao Gabriel, Sao Rafael: 2 x 6" (152 mm), 2-4 x 4.7" (120 mm), 1 tube, 17.5 kn; Adamastor: 2 x 5.9" (150 mm), 4 x 4.1" (105 mm), 3 tubes, 18 kn
+		name = "Sao Gabriel Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+	create_equipment_variant = {   # Rainha Dona Amelia: 1,683 t, 4 x 5.9" (150 mm), 2 x 3.9" (100 mm), 2 tubes, ~20 kn
+		name = "Rainha Dona Amelia Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+ 
+	# Destroyers
+	create_equipment_variant = {   # Tejo: 522 t, 25 kn, 1904
+		name = "Tejo Class Destroyer"
+		type = ship_gw_hull_light_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
 	}
 }
 
@@ -88,98 +163,98 @@ set_research_slots = 3 #was 3, then 2, now 3
 ###########################################################################################
 
 
-1937.1.1 = {
-	set_political_power = 0
-
-	oob = "POR_1937"
-	load_focus_tree = "generic_2_focus"
-	set_war_support = 0.1
-	set_convoys = 50
-	set_stability = 0.75
-	set_research_slots = 3  #1936 increase
-
-	
-	set_politics = {
-		ruling_party = neutrality
-		last_election = "1933.3.5"
-		election_frequency = 48
-		elections_allowed = no
-	}
-	set_popularities = {
-		fascism = 10
-		communism = 10
-		neutrality = 60
-		democratic = 20
-	}
-
-
-	create_country_leader = {
-		name = "Bento Gonçalves"
-		desc = "POLITICS_BENTO_GONCALVES_DESC"
-		picture = "gfx/leaders/South America/Portrait_South_America_Generic_land_5.dds"
-		expire = "1965.1.1"
-		ideology = marxism
-		traits = {
-			#
-		}
-	}
-	create_country_leader = {
-		name = "Francisco de Barcelos Rolão Preto"
-		desc = "POLITICS_FRANSISCO_BARCELOS_ROLAO_PRETO_DESC"
-		picture = "gfx/leaders/South America/Portrait_South_America_Generic_land_4.dds"
-		expire = "1965.1.1"
-		ideology = fascism_ideology
-		traits = {
-			#
-		}
-	}
-	create_country_leader = {
-		name = "António de Oliveira Salazar"
-		desc = "POLITICS_ANTÓNIO_DE_OLIVEIRA_SALAZAR_DESC"
-		picture = "gfx/leaders/POR/portrait_por_antonio_de_oliveira_salazar.dds"
-		expire = "1965.1.1"
-		ideology = despotism
-		traits = {
-			conservative_nationalist_lar
-		}
-	}
-
-	create_corps_commander = {
-		name = "José Vicente de Freitas"
-		portrait_path = "gfx/leaders/Europe/Portrait_Europe_Generic_land_3.dds"
-		traits = {  }
-		skill = 3
-	
-		attack_skill = 2
-		defense_skill = 3
-		planning_skill = 2
-		logistics_skill = 3
-	}
-
-
-
-	### TECH ###
-	# full_modernize_tech_effect = yes
-	set_technology = {
-		# Support
-		tech_support = 1
-		tech_engineers = 1
-		tech_recon = 1
-		tech_engineers2 = 1
-		tech_recon2 = 1
-		tech_military_police = 1
-
-		# Naval
-		early_destroyer = 1
-		early_light_cruiser = 1
-		early_heavy_cruiser = 1
-		early_battleship = 1
-		ww1_carrier = 1
-
-		# Aircraft
-		#early_fighter = 1
-		ww1_transport_plane = 1
-	}
-}
+#1937.1.1 = {
+#	set_political_power = 0
+#
+#	oob = "POR_1937"
+#	load_focus_tree = "generic_2_focus"
+#	set_war_support = 0.1
+#	set_convoys = 50
+#	set_stability = 0.75
+#	set_research_slots = 3  #1936 increase
+#
+#	
+#	set_politics = {
+#		ruling_party = neutrality
+#		last_election = "1933.3.5"
+#		election_frequency = 48
+#		elections_allowed = no
+#	}
+#	set_popularities = {
+#		fascism = 10
+#		communism = 10
+#		neutrality = 60
+#		democratic = 20
+#	}
+#
+#
+#	create_country_leader = {
+#		name = "Bento Gonçalves"
+#		desc = "POLITICS_BENTO_GONCALVES_DESC"
+#		picture = "gfx/leaders/South America/Portrait_South_America_Generic_land_5.dds"
+#		expire = "1965.1.1"
+#		ideology = marxism
+#		traits = {
+#			#
+#		}
+#	}
+#	create_country_leader = {
+#		name = "Francisco de Barcelos Rolão Preto"
+#		desc = "POLITICS_FRANSISCO_BARCELOS_ROLAO_PRETO_DESC"
+#		picture = "gfx/leaders/South America/Portrait_South_America_Generic_land_4.dds"
+#		expire = "1965.1.1"
+#		ideology = fascism_ideology
+#		traits = {
+#			#
+#		}
+#	}
+#	create_country_leader = {
+#		name = "António de Oliveira Salazar"
+#		desc = "POLITICS_ANTÓNIO_DE_OLIVEIRA_SALAZAR_DESC"
+#		picture = "gfx/leaders/POR/portrait_por_antonio_de_oliveira_salazar.dds"
+#		expire = "1965.1.1"
+#		ideology = despotism
+#		traits = {
+#			conservative_nationalist_lar
+#		}
+#	}
+#
+#	create_corps_commander = {
+#		name = "José Vicente de Freitas"
+#		portrait_path = "gfx/leaders/Europe/Portrait_Europe_Generic_land_3.dds"
+#		traits = {  }
+#		skill = 3
+#	
+#		attack_skill = 2
+#		defense_skill = 3
+#		planning_skill = 2
+#		logistics_skill = 3
+#	}
+#
+#
+#
+#	### TECH ###
+#	# full_modernize_tech_effect = yes
+#	set_technology = {
+#		# Support
+#		tech_support = 1
+#		tech_engineers = 1
+#		tech_recon = 1
+#		tech_engineers2 = 1
+#		tech_recon2 = 1
+#		tech_military_police = 1
+#
+#		# Naval
+#		early_destroyer = 1
+#		early_light_cruiser = 1
+#		early_heavy_cruiser = 1
+#		early_battleship = 1
+#		#ww1_carrier = 1
+#
+#		# Aircraft
+#		#early_fighter = 1
+#		ww1_transport_plane = 1
+#	}
+#}
 
 

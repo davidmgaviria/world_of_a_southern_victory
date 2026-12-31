@@ -11,6 +11,7 @@ set_major = yes		#gotta make sure its a major
 
 1910.1.1 = {
 	oob = "USA_1910"
+	set_naval_oob = "USA_1910_naval_mtg"
 	#load_focus_tree = usa_focus   ## TODO - disabled to allow testing of 'Europe Great War'
 
 	# US Politics
@@ -151,18 +152,176 @@ set_major = yes		#gotta make sure its a major
 
 		# Naval
 		ww1_destroyer1 = 1
-		ww1_light_cruiser1 = 1
-		ww1_heavy_cruiser1 = 1
+		ww1_smoke_generator = 1
+		ww1_cruiser1 = 1
 		ww1_battleship1 = 1
-		ww1_battleship2 = 1
 		ww1_submarine1 = 1
+		ww1_ship_armor1 = 1
+		ww1_ship_armor2 = 1
+
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_basic_fire_targetting = 1
 		ww1_transport = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		chemical_research = 1
 		ww1_fortification1 = 1
 
 		# Industry
+	}
+
+
+	#--------------- SHIP VARIANTS ----------------#
+	#   - 10 variants, all the US's own (structures copied from the German variants, nothing reused, no US dreadnought is in service yet
+
+	# Coastal Defense Ships
+	create_equipment_variant = {   # design (6): 4 x 10" (254 mm) (2 twin), 5-6" secondaries, no tubes, ~14 kn
+		name = "Nevada Class"
+		type = ship_gw_hull_coastal_defense_ship_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+		}
+	}
+
+	# Pre-Dreadnoughts
+	create_equipment_variant = {   # design (8; Indiana types rolled in): 4 x 12-13" (305-330 mm) (2 twin), 4 x 8" (203 mm) (2 twin), 5-6" secondaries, ~16 kn
+		name = "Kearsarge Class"
+		type = ship_gw_predreadnought_hull
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_heavy_secondaries_1
+		}
+	}
+	create_equipment_variant = {   # design (6): 4 x 12" (305 mm) (2 twin), 8 x 8" (203 mm) (4 twin), 5-6" secondaries, ~18 kn
+		name = "Connecticut Class"
+		type = ship_gw_predreadnought_hull
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_heavy_secondaries_1
+			mid_2_custom_slot = ship_gw_heavy_secondaries_1
+		}
+	}
+
+	# Dreadnought (production line)
+	create_equipment_variant = {   # design (6: 2 in service, 2 about 70% built, 2 ordered 1909): 12 x 12" (305 mm) (6 twin, Nassau pattern), 5" (127 mm) secondaries, ~20 kn
+		name = "Remembrance Class"
+		type = ship_gw_hull_heavy_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_bb_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			rear_2_custom_slot = ship_gw_heavy_sponsons_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+			front_1_custom_slot = ship_gw_heavy_sponsons_1
+		}
+	}
+
+	# Armored Cruisers
+	create_equipment_variant = {   # design (6): 4 x 10" (254 mm) (2 twin), 4 x 8" (203 mm) casemate group, 6" (152 mm) secondaries, no tubes, ~22 kn
+		name = "California Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_heavy_secondaries_1
+		}
+	}
+
+	# Protected Cruisers
+	create_equipment_variant = {   # design (4): 2 x 8" (203 mm), 8 x 5-6" (127-152 mm), no tubes, ~20 kn
+		name = "Baltimore Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+		}
+	}
+
+	# Scout Cruisers
+	create_equipment_variant = {   # design (7): 2 x 5" (127 mm) + 6 x 3" (76 mm), 2 tubes, ~26 kn turbines
+		name = "Chester Class Scout Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_quickfire_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_quickfire_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+
+	# Destroyers
+	create_equipment_variant = {   # design (about 14): 2 x 3" (76 mm) + 5 x 6-pdr (57 mm), 2 tubes, ~28 kn
+		name = "Bainbridge Class Destroyer"
+		type = ship_gw_hull_light_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # design (about 20): 5 x 3" (76 mm), 3 tubes, ~29 kn
+		name = "Smith Class Destroyer"
+		type = ship_gw_hull_light_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+			mid_1_custom_slot = ship_gw_light_battery_1
+		}
+	}
+
+	# Submarines
+	create_equipment_variant = {   # design (8): Holland family, 1-2 x 18" (457 mm) bow tubes, coastal boats
+		name = "Plunger Class Submarine"
+		type = ship_gw_hull_coastal_sub_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = sub_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_sub_1
+		}
 	}
 }
 
@@ -236,249 +395,249 @@ set_major = yes		#gotta make sure its a major
 ##################################  SECOND GREAT WAR    ###################################
 ###########################################################################################
 
-1937.1.1 = {
-	set_political_power = 0
-	oob = "USA_1937"
-	give_guarantee = QUE
-	give_guarantee = IRE
-	load_focus_tree = "usa_2_focus"
-	set_research_slots = 4
-	
-	set_convoys = 450
-	set_stability = 0.5
-
-	create_faction = "American Empire"
-	diplomatic_relation = { country = GER   relation = non_aggression_pact  active = no }
-	#add_to_faction = QUE
-
-
-	# Active Country Leader
-	recruit_character = USA_al_smith
-	promote_character = USA_al_smith
-
-	# Civil Advisors
-	recruit_character = USA_henry_morgenthau
-	recruit_character = USA_robert_taft
-	recruit_character = USA_flora_blackford
-	recruit_character = USA_donald_nelson
-	recruit_character = USA_cylde_kendal
-	recruit_character = USA_archie_sawyer
-	recruit_character = USA_john_winant
-
-	# Military
-	recruit_character = USA_john_abell
-	recruit_character = USA_dwight_ironhewer
-	recruit_character = USA_abner_dowling
-	recruit_character = USA_irwing_morrell
-	recruit_character = USA_sam_carsten
-	recruit_character = USA_warren_clark
-	recruit_character = USA_jim_thornton
-	recruit_character = USA_daniel_macarthur
-	recruit_character = USA_orville_sutton
-	recruit_character = USA_leo_perez
-	recruit_character = USA_ralph_hines
-	recruit_character = USA_herman_stanley
-	recruit_character = USA_will_carlson
-	recruit_character = USA_earnest_underwood
-	recruit_character = USA_ted_riddle
-	recruit_character = USA_gerald_marsh
-	recruit_character = USA_benjamin_griffith
-	recruit_character = USA_willard_ziegler
-	recruit_character = USA_louis_mccann
-	recruit_character = USA_chester_w._nimitz
-	recruit_character = USA_william_halsey_jr.
-	recruit_character = USA_frank_jack_fletcher
-	recruit_character = USA_ernest_reid
-	recruit_character = USA_victor_morrow
-	recruit_character = USA_francis_doubleday
-	recruit_character = USA_willard_leonard
-	recruit_character = USA_peter_mcclure
-	recruit_character = USA_stephen_mckenzie
-	recruit_character = USA_franklin_roosevelt
-	recruit_character = USA_charles_william
-	recruit_character = USA_jack_fletcher
-	
-
-
-	set_politics = {
-	    ruling_party = communism
-	    last_election = "1936.11.5"
-	    election_frequency = 48
-	    elections_allowed = yes
-	}
-	set_popularities = {
-	    democratic = 41
-	    fascism = 3
-	    communism = 56
-	    neutrality = 0
-	}
-
-	add_ideas = {
-		limited_conscription
-		civilian_economy
-
-		USA_socialist_policies
-		USA_victor_of_great_war
-		#USA_lessons_of_the_japanese_war
-		USA_american_empire
-		USA_great_depression_1
-		USA_utah_occupation
-		USA_underfunded_military
-	}
-	remove_ideas = {
-		USA_remembrance_day
-		USA_democrat_dynasty
-		USA_prussian_model
-	}
-
-	############### RESISTANCE ##############
-
-	### AMERICA ###
-	#utah
-	380 = {	start_resistance = yes 	set_compliance = 40	set_resistance = 16	 add_resistance_target = 10 } #mormons like to fight
-	#houston
-	815 = {	start_resistance = yes	set_compliance = 18	set_resistance = 7 }
-	#sequoyah
-	374 = {	start_resistance = yes	set_compliance = 22  set_resistance = 4 }
-	#kentucky
-	369 = {	start_resistance = yes	set_compliance = 24  set_resistance = 5 }
-	#arlington
-	814 = {	start_resistance = yes	set_compliance = 30	set_resistance = 4 }
-	#sonora tip
-	816 = {	start_resistance = yes	set_compliance = 17	set_resistance = 3 }	
-	#arkansas tip	
-	817 = {	start_resistance = yes	set_compliance = 14 set_resistance = 5 }		
-
-	######### CANADA
-	739 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
-	740 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
-	471 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
-	473 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
-	470 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
-	469 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
-	467 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
-	682 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
-	683 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
-	276 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
-	465 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
-	464 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
-	331 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
-	332 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
-	
-	#########################################
-
-
-	### TECH ###
-	# full_modernize_tech_effect = yes
-	set_technology = {
-		# Support
-		tech_engineers2 = 1
-		tech_recon2 = 1
-		tech_military_police = 1
-
-		# Naval
-		early_destroyer = 1
-		basic_destroyer = 1
-		early_light_cruiser = 1
-		early_heavy_cruiser = 1
-		early_battleship = 1
-		ww1_carrier = 1
-		early_carrier = 1
-		early_submarine = 1
-
-		# Aircraft
-		#early_fighter = 1
-		#cv_early_fighter = 1
-		ww1_transport_plane = 1
-		#early_bomber = 1
-	}
-
-
-	### VARIANTS ###
-	# 1936 Start #
-	if = {
-		limit = { not = { has_dlc = "Man the Guns" } }
-		### Ship Variants ###
-		create_equipment_variant = {
-			name = "Barracuda Class"
-			type = submarine_1
-			upgrades = {
-				ship_reliability_upgrade = 1
-				sub_engine_upgrade = 1
-				sub_stealth_upgrade = 1
-				sub_torpedo_upgrade = 1
-			}
-			obsolete = yes
-		}
-
-		create_equipment_variant = {
-			name = "Farragut Class"
-			type = destroyer_1
-			upgrades = {
-				ship_torpedo_upgrade = 3
-				destroyer_engine_upgrade = 3
-				ship_ASW_upgrade = 3
-				ship_anti_air_upgrade = 3
-			}
-		}
-
-		create_equipment_variant = {
-			name = "Portland Class"
-			type = heavy_cruiser_1
-			upgrades = {
-				ship_reliability_upgrade = 2
-				ship_engine_upgrade = 2
-				ship_armor_upgrade = 2
-				ship_gun_upgrade = 2
-			}
-		}
-
-		create_equipment_variant = {
-			name = "Pennsylvania Class"
-			type = battleship_1
-			upgrades = {
-				ship_reliability_upgrade = 1
-				ship_engine_upgrade = 1
-				ship_armor_upgrade = 1
-				ship_gun_upgrade = 1
-			}
-			obsolete = yes
-		}
-
-		create_equipment_variant = {
-			name = "New Mexico Class"
-			type = battleship_1
-			upgrades = {
-				ship_reliability_upgrade = 2
-				ship_engine_upgrade = 2
-				ship_armor_upgrade = 2
-				ship_gun_upgrade = 2
-			}
-		}
-
-		create_equipment_variant = {
-			name = "Colorado Class"
-			type = battleship_1
-			upgrades = {
-				ship_reliability_upgrade = 3
-				ship_engine_upgrade = 3
-				ship_armor_upgrade = 3
-				ship_gun_upgrade = 4
-			}
-		}
-
-		create_equipment_variant = {
-			name = "Yorktown Class"
-			type = carrier_2
-			upgrades = {
-				ship_deckspace_upgrade = 1
-				carrier_armor_upgrade = 1
-				ship_engine_upgrade = 1
-				ship_reliability_upgrade = 1
-			}
-		}
-	}
-}
+#1937.1.1 = {
+#	set_political_power = 0
+#	oob = "USA_1937"
+#	give_guarantee = QUE
+#	give_guarantee = IRE
+#	load_focus_tree = "usa_2_focus"
+#	set_research_slots = 4
+#	
+#	set_convoys = 450
+#	set_stability = 0.5
+#
+#	create_faction = "American Empire"
+#	diplomatic_relation = { country = GER   relation = non_aggression_pact  active = no }
+#	#add_to_faction = QUE
+#
+#
+#	# Active Country Leader
+#	recruit_character = USA_al_smith
+#	promote_character = USA_al_smith
+#
+#	# Civil Advisors
+#	recruit_character = USA_henry_morgenthau
+#	recruit_character = USA_robert_taft
+#	recruit_character = USA_flora_blackford
+#	recruit_character = USA_donald_nelson
+#	recruit_character = USA_cylde_kendal
+#	recruit_character = USA_archie_sawyer
+#	recruit_character = USA_john_winant
+#
+#	# Military
+#	recruit_character = USA_john_abell
+#	recruit_character = USA_dwight_ironhewer
+#	recruit_character = USA_abner_dowling
+#	recruit_character = USA_irwing_morrell
+#	recruit_character = USA_sam_carsten
+#	recruit_character = USA_warren_clark
+#	recruit_character = USA_jim_thornton
+#	recruit_character = USA_daniel_macarthur
+#	recruit_character = USA_orville_sutton
+#	recruit_character = USA_leo_perez
+#	recruit_character = USA_ralph_hines
+#	recruit_character = USA_herman_stanley
+#	recruit_character = USA_will_carlson
+#	recruit_character = USA_earnest_underwood
+#	recruit_character = USA_ted_riddle
+#	recruit_character = USA_gerald_marsh
+#	recruit_character = USA_benjamin_griffith
+#	recruit_character = USA_willard_ziegler
+#	recruit_character = USA_louis_mccann
+#	recruit_character = USA_chester_w._nimitz
+#	recruit_character = USA_william_halsey_jr.
+#	recruit_character = USA_frank_jack_fletcher
+#	recruit_character = USA_ernest_reid
+#	recruit_character = USA_victor_morrow
+#	recruit_character = USA_francis_doubleday
+#	recruit_character = USA_willard_leonard
+#	recruit_character = USA_peter_mcclure
+#	recruit_character = USA_stephen_mckenzie
+#	recruit_character = USA_franklin_roosevelt
+#	recruit_character = USA_charles_william
+#	recruit_character = USA_jack_fletcher
+#	
+#
+#
+#	set_politics = {
+#	    ruling_party = communism
+#	    last_election = "1936.11.5"
+#	    election_frequency = 48
+#	    elections_allowed = yes
+#	}
+#	set_popularities = {
+#	    democratic = 41
+#	    fascism = 3
+#	    communism = 56
+#	    neutrality = 0
+#	}
+#
+#	add_ideas = {
+#		limited_conscription
+#		civilian_economy
+#
+#		USA_socialist_policies
+#		USA_victor_of_great_war
+#		#USA_lessons_of_the_japanese_war
+#		USA_american_empire
+#		USA_great_depression_1
+#		USA_utah_occupation
+#		USA_underfunded_military
+#	}
+#	remove_ideas = {
+#		USA_remembrance_day
+#		USA_democrat_dynasty
+#		USA_prussian_model
+#	}
+#
+#	############### RESISTANCE ##############
+#
+#	### AMERICA ###
+#	#utah
+#	380 = {	start_resistance = yes 	set_compliance = 40	set_resistance = 16	 add_resistance_target = 10 } #mormons like to fight
+#	#houston
+#	815 = {	start_resistance = yes	set_compliance = 18	set_resistance = 7 }
+#	#sequoyah
+#	374 = {	start_resistance = yes	set_compliance = 22  set_resistance = 4 }
+#	#kentucky
+#	369 = {	start_resistance = yes	set_compliance = 24  set_resistance = 5 }
+#	#arlington
+#	814 = {	start_resistance = yes	set_compliance = 30	set_resistance = 4 }
+#	#sonora tip
+#	816 = {	start_resistance = yes	set_compliance = 17	set_resistance = 3 }	
+#	#arkansas tip	
+#	817 = {	start_resistance = yes	set_compliance = 14 set_resistance = 5 }		
+#
+#	######### CANADA
+#	739 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
+#	740 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
+#	471 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
+#	473 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
+#	470 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
+#	469 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
+#	467 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
+#	682 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
+#	683 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
+#	276 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
+#	465 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
+#	464 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
+#	331 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
+#	332 = {	start_resistance = yes 	 set_compliance = 24    set_resistance = 8 }
+#	
+#	#########################################
+#
+#
+#	### TECH ###
+#	# full_modernize_tech_effect = yes
+#	set_technology = {
+#		# Support
+#		tech_engineers2 = 1
+#		tech_recon2 = 1
+#		tech_military_police = 1
+#
+#		# Naval
+#		early_destroyer = 1
+#		basic_destroyer = 1
+#		early_light_cruiser = 1
+#		early_heavy_cruiser = 1
+#		early_battleship = 1
+#		#ww1_carrier = 1
+#		early_carrier = 1
+#		early_submarine = 1
+#
+#		# Aircraft
+#		#early_fighter = 1
+#		#cv_early_fighter = 1
+#		ww1_transport_plane = 1
+#		#early_bomber = 1
+#	}
+#
+#
+#	### VARIANTS ###
+#	# 1936 Start #
+#	if = {
+#		limit = { not = { has_dlc = "Man the Guns" } }
+#		### Ship Variants ###
+#		create_equipment_variant = {
+#			name = "Barracuda Class"
+#			type = submarine_1
+#			upgrades = {
+#				ship_reliability_upgrade = 1
+#				sub_engine_upgrade = 1
+#				sub_stealth_upgrade = 1
+#				sub_torpedo_upgrade = 1
+#			}
+#			obsolete = yes
+#		}
+#
+#		create_equipment_variant = {
+#			name = "Farragut Class"
+#			type = destroyer_1
+#			upgrades = {
+#				ship_torpedo_upgrade = 3
+#				destroyer_engine_upgrade = 3
+#				ship_ASW_upgrade = 3
+#				ship_anti_air_upgrade = 3
+#			}
+#		}
+#
+#		create_equipment_variant = {
+#			name = "Portland Class"
+#			type = heavy_cruiser_1
+#			upgrades = {
+#				ship_reliability_upgrade = 2
+#				ship_engine_upgrade = 2
+#				ship_armor_upgrade = 2
+#				ship_gun_upgrade = 2
+#			}
+#		}
+#
+#		create_equipment_variant = {
+#			name = "Pennsylvania Class"
+#			type = battleship_1
+#			upgrades = {
+#				ship_reliability_upgrade = 1
+#				ship_engine_upgrade = 1
+#				ship_armor_upgrade = 1
+#				ship_gun_upgrade = 1
+#			}
+#			obsolete = yes
+#		}
+#
+#		create_equipment_variant = {
+#			name = "New Mexico Class"
+#			type = battleship_1
+#			upgrades = {
+#				ship_reliability_upgrade = 2
+#				ship_engine_upgrade = 2
+#				ship_armor_upgrade = 2
+#				ship_gun_upgrade = 2
+#			}
+#		}
+#
+#		create_equipment_variant = {
+#			name = "Colorado Class"
+#			type = battleship_1
+#			upgrades = {
+#				ship_reliability_upgrade = 3
+#				ship_engine_upgrade = 3
+#				ship_armor_upgrade = 3
+#				ship_gun_upgrade = 4
+#			}
+#		}
+#
+#		create_equipment_variant = {
+#			name = "Yorktown Class"
+#			type = carrier_2
+#			upgrades = {
+#				ship_deckspace_upgrade = 1
+#				carrier_armor_upgrade = 1
+#				ship_engine_upgrade = 1
+#				ship_reliability_upgrade = 1
+#			}
+#		}
+#	}
+#}
 
 
 

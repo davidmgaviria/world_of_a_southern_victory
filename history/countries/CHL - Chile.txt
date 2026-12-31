@@ -8,6 +8,7 @@ set_research_slots = 3
 
 1910.1.1 = {
 	oob = "CHL_1910"
+	set_naval_oob = "CHL_1910_naval_mtg"
 
 	create_country_leader={ name = "Juan Luis Sanfuentes" desc=CHL_juan_luis_sanfuentes_DESC picture="gfx/portraits/CHL/country_leaders/CHL_juan_luis_sanfuentes.dds" expire="1935.1.1" ideology=liberalism traits={  } }
 	create_country_leader={ name = "Elías Fernández Albano" desc=CHL_elias_fernandez_albano_DESC picture="gfx/portraits/CHL/country_leaders/CHL_elias_fernandez_albano.dds" expire="1935.1.1" ideology=liberalism traits={  } }
@@ -56,17 +57,113 @@ set_research_slots = 3
 
 		# Naval
 		ww1_destroyer1 = 1
-		ww1_light_cruiser1 = 1
-		ww1_heavy_cruiser1 = 1
+		ww1_cruiser1 = 1
 		ww1_battleship1 = 1
-		ww1_battleship2 = 1
+		ww1_ship_armor1 = 1
 
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		chemical_research = 1
 		ww1_fortification1 = 1
 
 		# Industry
+	}
+
+	
+	#--------------- SHIP VARIANTS ----------------#
+ 
+	# Pre-Dreadnought
+	create_equipment_variant = {   # Capitan Prat: 4 x 9.4" (240 mm, 4 single), 8 x 4.7" (4 twin), 11.8" (300 mm) belt, tubes dropped, ~19.5 kn
+		name = "Capitan Prat Class"
+		type = ship_gw_predreadnought_hull
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+		}
+		obsolete = yes
+	}
+ 
+	# Armored Cruisers
+	create_equipment_variant = {   # O'Higgins: 4 x 8", 10 x 6", 4 x 4.7"; Esmeralda: 2 x 8", 16 x 6"; Blanco Encalada, Chacabuco: 2 x 8", 10 x 6" / 4.7"; 3 tubes, ~21-23 kn
+		name = "O'Higgins Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1         # 10-16 guns = two slots (fixed + mid_1)
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+ 
+	# Protected Cruisers
+	create_equipment_variant = {   # Ministro Zenteno: 8 x 6" (2 main + 6 broadside), 3 tubes, ~20 kn
+		name = "Ministro Zenteno Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+ 
+	# Small Cruisers
+	create_equipment_variant = {   # Presidente Errazuriz: 2,047 t, 4 x 6" (152 mm) + 2 x 4.7" (rearmed 1908), 3 tubes, 18.3 kn
+		name = "Presidente Errazuriz Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+ 
+	# Destroyers
+	create_equipment_variant = {   # Capitan Orella class (4, 1896): 300 t, 30 kn, 2 tubes
+		name = "Capitan Orella Class Early Destroyer"
+		type = ship_gw_hull_coastal_destroyer
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Capitan Merino Jarpa class (3, 1902): 321 t, 30 kn, 2 tubes
+		name = "Capitan Merino Jarpa Class Destroyer"
+		type = ship_gw_hull_light_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
 	}
 }
 
@@ -76,103 +173,103 @@ set_research_slots = 3
 ###########################################################################################
 
 
-1937.1.1 = {
-	set_political_power = 0
-	oob = "CHL_1937"
-	load_focus_tree = "generic_2_focus"
-	set_war_support = 0.1
-	set_convoys = 5
-
-	set_politics = {
-		ruling_party = democratic
-		last_election = "1932.10.30"
-		election_frequency = 72  #but 4 years after this one in 1938.
-		elections_allowed = yes
-	}
-	set_popularities = {
-		democratic = 98
-		communism = 2
-	}
-
-	create_country_leader = {
-		name = "Jorge González von Marées"
-		desc = "POLITICS_JORGE_GONZÁLEZ_VON_MARÉES_DESC"
-		picture = "gfx/leaders/South America/Portrait_South_America_Generic_land_5.dds"
-		expire = "1965.1.1"
-		ideology = nazism
-		traits = {
-			#
-		}
-	}
-	create_country_leader = {
-		name = "Arturo Alessandri"
-		desc = "POLITICS_ARTURO_ALESSANDRI_DESC"
-		picture = "GFX_Portrait_chile_arturo_alessandri"
-		expire = "1965.1.1"
-		ideology = liberalism
-		traits = {
-			#
-		}
-	}
-
-
-	### TECH ###
-	# full_modernize_tech_effect = yes
-	set_technology = {
-		# Support
-		tech_support = 1
-		tech_engineers = 1
-		tech_recon = 1
-		tech_military_police = 1
-
-		# Naval
-		early_destroyer = 1
-		early_light_cruiser = 1
-		early_heavy_cruiser = 1
-		early_battleship = 1
-		ww1_carrier = 1
-
-		# Aircraft
-		#early_fighter = 1
-		ww1_transport_plane = 1
-	}
-	
-
-	### VARIANTS ###
-	# 1936 Start #
-	if = {
-		limit = { not = { has_dlc = "Man the Guns" } }
-		### Ship Variants ###
-		create_equipment_variant = {
-			name = "Capitán O'Brien Class"
-			type = submarine_1
-			upgrades = {
-				ship_reliability_upgrade = 1
-				sub_engine_upgrade = 1
-				sub_stealth_upgrade = 1
-				sub_torpedo_upgrade = 1
-			}
-		}
-		create_equipment_variant = {
-			name = "Serrano Class"
-			type = destroyer_1
-			upgrades = {
-				ship_torpedo_upgrade = 1
-				destroyer_engine_upgrade = 1
-				ship_ASW_upgrade = 1
-				ship_anti_air_upgrade = 1
-			}
-		}
-	}
-
-	create_corps_commander = {
-		name = "Escudero Oscar Otárola"
-		portrait_path = "gfx/leaders/South America/Portrait_South_America_Generic_land_5.dds"
-		traits = { trait_mountaineer }
-		skill = 4
-		attack_skill = 4
-		defense_skill = 2
-		planning_skill = 4
-		logistics_skill = 3
-	}
-}
+#1937.1.1 = {
+#	set_political_power = 0
+#	oob = "CHL_1937"
+#	load_focus_tree = "generic_2_focus"
+#	set_war_support = 0.1
+#	set_convoys = 5
+#
+#	set_politics = {
+#		ruling_party = democratic
+#		last_election = "1932.10.30"
+#		election_frequency = 72  #but 4 years after this one in 1938.
+#		elections_allowed = yes
+#	}
+#	set_popularities = {
+#		democratic = 98
+#		communism = 2
+#	}
+#
+#	create_country_leader = {
+#		name = "Jorge González von Marées"
+#		desc = "POLITICS_JORGE_GONZÁLEZ_VON_MARÉES_DESC"
+#		picture = "gfx/leaders/South America/Portrait_South_America_Generic_land_5.dds"
+#		expire = "1965.1.1"
+#		ideology = nazism
+#		traits = {
+#			#
+#		}
+#	}
+#	create_country_leader = {
+#		name = "Arturo Alessandri"
+#		desc = "POLITICS_ARTURO_ALESSANDRI_DESC"
+#		picture = "GFX_Portrait_chile_arturo_alessandri"
+#		expire = "1965.1.1"
+#		ideology = liberalism
+#		traits = {
+#			#
+#		}
+#	}
+#
+#
+#	### TECH ###
+#	# full_modernize_tech_effect = yes
+#	set_technology = {
+#		# Support
+#		tech_support = 1
+#		tech_engineers = 1
+#		tech_recon = 1
+#		tech_military_police = 1
+#
+#		# Naval
+#		early_destroyer = 1
+#		early_light_cruiser = 1
+#		early_heavy_cruiser = 1
+#		early_battleship = 1
+#		#ww1_carrier = 1
+#
+#		# Aircraft
+#		#early_fighter = 1
+#		ww1_transport_plane = 1
+#	}
+#	
+#
+#	### VARIANTS ###
+#	# 1936 Start #
+#	if = {
+#		limit = { not = { has_dlc = "Man the Guns" } }
+#		### Ship Variants ###
+#		create_equipment_variant = {
+#			name = "Capitán O'Brien Class"
+#			type = submarine_1
+#			upgrades = {
+#				ship_reliability_upgrade = 1
+#				sub_engine_upgrade = 1
+#				sub_stealth_upgrade = 1
+#				sub_torpedo_upgrade = 1
+#			}
+#		}
+#		create_equipment_variant = {
+#			name = "Serrano Class"
+#			type = destroyer_1
+#			upgrades = {
+#				ship_torpedo_upgrade = 1
+#				destroyer_engine_upgrade = 1
+#				ship_ASW_upgrade = 1
+#				ship_anti_air_upgrade = 1
+#			}
+#		}
+#	}
+#
+#	create_corps_commander = {
+#		name = "Escudero Oscar Otárola"
+#		portrait_path = "gfx/leaders/South America/Portrait_South_America_Generic_land_5.dds"
+#		traits = { trait_mountaineer }
+#		skill = 4
+#		attack_skill = 4
+#		defense_skill = 2
+#		planning_skill = 4
+#		logistics_skill = 3
+#	}
+#}

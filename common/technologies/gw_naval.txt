@@ -1,27 +1,39 @@
 technologies = {
 
 	@1900 = 1
-	@1905 = 7
-	@1910 = 13
-	@1915 = 19
-	@1918 = 23
-	@1920 = 26
+	@1905 = 5
+	@1910 = 10
+	@1913 = 15
+	@1916 = 21
+	@1916a = 22
+	@1916b = 21
+	@1918 = 26
+	@1918a = 26
+	@1918b = 25
 	
+
+	############################
+	## Light Ships
+	############################
 
 	ww1_destroyer1 = {
 
 		enable_equipments = {
-			destroyer_1900
+			#destroyer_1900
+			ship_gw_hull_coastal_destroyer
+			ship_gw_hull_light_1
 		}
-
-		# enable_equipment_modules = {
-	 # 		light_ship_engine_1
-	 # 		ship_torpedo_1
-	 # 		ship_light_battery_1
-	 # 	}
+		enable_equipment_modules = {
+	 		light_gw_ship_engine_1
+	 	}
 		
 		path = {
 			leads_to_tech = ww1_destroyer2
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = ww1_smoke_generator
 			research_cost_coeff = 1
 		}
 		
@@ -54,33 +66,57 @@ technologies = {
 	}
 
 
+	ww1_smoke_generator = {
+
+		naval_retreat_speed = 0.05
+		
+		research_cost = 1.0
+
+		start_year = 1905
+		
+		folder = {
+			name = gw_naval_folder
+			position = { x = 1 y = @1905 }
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 2
+				is_major = yes
+			}
+		}
+		
+		categories = {
+			naval_equipment
+			dd_tech
+		}
+	}
+	
 
 	ww1_destroyer2 = {
 
 		enable_equipments = { 
-			destroyer_1910
+			#destroyer_1910
+			ship_gw_hull_light_2
 		}
+		enable_equipment_modules = {
+	 		light_gw_ship_engine_2
+	 	}
 		
 		path = {
 			leads_to_tech = ww1_destroyer3
 			research_cost_coeff = 1
 		}
 
-		# path = {
-		# 	leads_to_tech = ww1_smoke_generator
-		# 	research_cost_coeff = 1
-		# }
-		
 		research_cost = 2
-		
 		start_year = 1910
 
 		folder = {
 			name = gw_naval_folder
 			position = { x = 0 y = @1910 }
 		}
-
-
 		
 		ai_will_do = {
 			factor = 4
@@ -101,55 +137,40 @@ technologies = {
 		}
 	}
 
-
-	# ww1_smoke_generator = {
-
-	# 	# naval_retreat_speed = 0.1
-	# 	naval_retreat_speed = 0.05
-		
-	# 	research_cost = 1.0
-
-	# 	start_year = 1910
-		
-	# 	folder = {
-	# 		name = gw_naval_folder
-	# 		position = { x = 5 y = -2 }
-	# 	}
-
-	# 	ai_will_do = {
-	# 		factor = 2
-
-	# 		modifier = {
-	# 			factor = 2
-	# 			is_major = yes
-	# 		}
-	# 	}
-		
-	# 	categories = {
-	# 		naval_equipment
-	# 		dd_tech
-	# 	}
-	# }
 
 
 	ww1_destroyer3 = {
 
 		enable_equipments = { 
-			destroyer_1916	
+			#destroyer_1916
+			ship_gw_hull_light_3	
 		}
+		enable_equipment_modules = {
+	 		light_gw_ship_engine_3
+	 	}
 		
+		# path = {
+		# 	leads_to_tech = ww1_destroyer4
+		# 	research_cost_coeff = 1
+		# }
+
 		path = {
-			leads_to_tech = ww1_destroyer4
+			leads_to_tech = ww1_depth_charge1
+			research_cost_coeff = 1
+		}
+
+		path = {
+			leads_to_tech = ww1_sonar1
 			research_cost_coeff = 1
 		}
 		
 		research_cost = 2
 		
-		start_year = 1915
+		start_year = 1916
 
 		folder = {
 			name = gw_naval_folder
-			position = { x = 0 y = @1915 }
+			position = { x = 0 y = @1916 }
 		}
 
 		ai_will_do = {
@@ -172,57 +193,158 @@ technologies = {
 	}
 
 
-	ww1_destroyer4 = {
+	ww1_depth_charge1 = {
 
-		enable_equipments = { 
-			destroyer_1920				
+		enable_equipment_modules = {
+			ship_gw_depth_charge_1
 		}
 		
+		research_cost = 1.0
 
-		research_cost = 2
-		
-		start_year = 1920
+		start_year = 1916
 
-		folder = {
-			name = gw_naval_folder
-			position = { x = 0 y = @1920 }
-		}
-
-
-		
-		ai_will_do = {
-			factor = 4
-
-			modifier = {
-				factor = 1.5
-				is_major = yes
-			}
-			modifier = {
-				factor = 1.5
-				tag = ENG
-			}
-		}
-		
-		categories = {
-			naval_equipment
-			dd_tech
-		}
-	}
-
-
-	ww1_light_cruiser1 = {
-
-		enable_equipments = { 
-			light_cruiser_1900
-		}
-
-		# enable_equipment_modules = {
-	 # 		light_ship_engine_1
-	 # 		ship_light_battery_1
-	 # 	}
-		
 		path = {
-			leads_to_tech = ww1_light_cruiser2
+			leads_to_tech = ww1_depth_charge2
+			research_cost_coeff = 1
+		}
+		
+		folder = {
+			name = gw_naval_folder
+			position = { x = 2 y = @1916b }
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 2
+				is_major = yes
+			}
+		}
+		
+		categories = {
+			naval_equipment
+			dd_tech
+		}
+	}
+
+
+	ww1_sonar1 = {
+
+		enable_equipment_modules = {
+			ship_gw_hydrophone_1
+		}
+
+		research_cost = 1.0
+
+		start_year = 1916
+
+		path = {
+			leads_to_tech = ww1_sonar2
+			research_cost_coeff = 1
+		}
+		
+		folder = {
+			name = gw_naval_folder
+			position = { x = 1 y = @1916a }
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 2
+				is_major = yes
+			}
+		}
+		
+		categories = {
+			naval_equipment
+			dd_tech
+		}
+	}
+
+
+	ww1_depth_charge2 = {
+
+		enable_equipment_modules = {
+			ship_gw_depth_charge_2
+		}
+		
+		research_cost = 1.0
+
+		start_year = 1918
+		
+		folder = {
+			name = gw_naval_folder
+			position = { x = 2 y = @1918b }
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 2
+				is_major = yes
+			}
+		}
+		
+		categories = {
+			naval_equipment
+			dd_tech
+		}
+	}
+
+
+	ww1_sonar2 = {
+
+		enable_equipment_modules = {
+			ship_gw_hydrophone_2
+		}
+		
+		research_cost = 1.0
+
+		start_year = 1918
+		
+		folder = {
+			name = gw_naval_folder
+			position = { x = 1 y = @1918a }
+		}
+
+		ai_will_do = {
+			factor = 2
+
+			modifier = {
+				factor = 2
+				is_major = yes
+			}
+		}
+		
+		categories = {
+			naval_equipment
+			dd_tech
+		}
+	}
+
+
+	############################
+	## Cruisers
+	############################
+
+	ww1_cruiser1 = {
+
+		enable_equipments = { 
+			ship_gw_hull_small_cruiser_1
+			ship_gw_hull_large_cruiser_1
+			ship_gw_hull_coastal_defense_ship_1
+		}
+		enable_equipment_modules = {
+			cruiser_gw_ship_engine_0
+	 		cruiser_gw_ship_engine_1
+	 	}
+
+		path = {
+			leads_to_tech = ww1_cruiser2
 			research_cost_coeff = 1
 		}
 			
@@ -232,7 +354,7 @@ technologies = {
 		
 		folder = {
 			name = gw_naval_folder
-			position = { x = -1 y = @1900 }
+			position = { x = 0 y = @1900 }
 		}
 
 		ai_will_do = {
@@ -255,14 +377,18 @@ technologies = {
 	}
 
 
-	ww1_light_cruiser2 = {
+	ww1_cruiser2 = {
 
 		enable_equipments = { 
-			light_cruiser_1910
+			#light_cruiser_1910
+			ship_gw_hull_small_cruiser_2
 		}
+		enable_equipment_modules = {
+	 		cruiser_gw_ship_engine_2
+	 	}
 		
 		path = {
-			leads_to_tech = ww1_light_cruiser3
+			leads_to_tech = ww1_cruiser3
 			research_cost_coeff = 1
 		}
 		
@@ -272,7 +398,7 @@ technologies = {
 		
 		folder = {
 			name = gw_naval_folder
-			position = { x = -1 y = @1910 }
+			position = { x = 0 y = @1910 }
 		}
 
 		
@@ -296,24 +422,23 @@ technologies = {
 	}
 
 
-	ww1_light_cruiser3 = {
+	ww1_cruiser3 = {
 
 		enable_equipments = { 
-			light_cruiser_1916
+			#light_cruiser_1916
+			ship_gw_hull_small_cruiser_3
 		}
-		
-		path = {
-			leads_to_tech = ww1_light_cruiser4
-			research_cost_coeff = 1
-		}
+		enable_equipment_modules = {
+	 		cruiser_gw_ship_engine_3
+	 	}
 		
 		research_cost = 2
 		
-		start_year = 1915
+		start_year = 1916
 		
 		folder = {
 			name = gw_naval_folder
-			position = { x = -1 y = @1915 }
+			position = { x = 0 y = @1916 }
 		}
 		
 		ai_will_do = {
@@ -336,337 +461,142 @@ technologies = {
 	}
 
 
-	ww1_light_cruiser4 = {
 
-		enable_equipments = { 
-			light_cruiser_1920
-		}
-		#enable_equipment_modules = { 
-		#	ship_depth_charge_1
-		#}
+	############################
+	## Armor Schemes (Battleships, Battlecruisers, Cruisers)
+	############################
+
+	ww1_ship_armor1 = {
+
+		enable_equipment_modules = {
+	 		ship_gw_armor_cruiser_1 # 6" armored cruiser armor
+			ship_gw_armor_bb_0  # sub-11" pre-dreadnought armor
+	 	}
 		
 		path = {
-			leads_to_tech = early_light_cruiser
+			leads_to_tech = ww1_ship_armor2
 			research_cost_coeff = 1
 		}
 
-		#path = {
-		#	leads_to_tech = early_heavy_cruiser 
-		#	research_cost_coeff = 1
-		#}
-		
-		research_cost = 2
-		
-		start_year = 1920
-		
-		folder = {
-			name = gw_naval_folder
-			position = { x = -1 y = @1920 }
-		}
-		
-		ai_will_do = {
-			factor = 3
-
-			modifier = {
-				factor = 1.5
-				is_major = yes
-			}
-			modifier = {
-				factor = 1.5
-				OR = { tag = USA  tag = JAP }
-			}
-		}
-		
-		categories = {
-			naval_equipment
-			cl_tech
-		}
-	}
-
-
-	ww1_heavy_cruiser1 = {
-
-		enable_equipments = { 
-			heavy_cruiser_1900
-		}
-
-		# enable_equipment_modules = {
-	 # 		cruiser_ship_engine_1
-	 # 		ship_armor_cruiser_1
-	 # 		ship_light_battery_1
-	 # 		ship_medium_battery_1
-	 # 		ship_light_medium_battery_1
-	 # 		ship_heavy_battery_1
-	 # 	}
-		
-		#path = {
-		#	leads_to_tech = ww1_light_cruiser2 
-		#	research_cost_coeff = 0.75
-		#}
-		
-		path = {
-			leads_to_tech = ww1_heavy_cruiser2 
-			research_cost_coeff = 1
-		}
-		
-		research_cost = 2
-		
+		research_cost = 1
 		start_year = 1900
 		
 		folder = {
 			name = gw_naval_folder
-			position = { x = 1 y = @1900 }
+			position = { x = 0 y = @1900 }
 		}
 
-
 		ai_will_do = {
-			factor = 2
-
-			modifier = {
-				factor = 1.5
-				is_major = yes
-			}
+			factor = 1
 		}
 		
 		categories = {
 			naval_equipment
-			ca_tech
 		}
 	}
 
 
-	ww1_heavy_cruiser2 = {
+	ww1_ship_armor2 = {
 
-		enable_equipments = { 
-			heavy_cruiser_1910
-		}
-
-		# enable_equipment_modules = {
-	 # 		cruiser_ship_engine_1
-	 # 		ship_armor_cruiser_1
-	 # 		ship_light_battery_1
-	 # 		ship_medium_battery_1
-	 # 		ship_light_medium_battery_1
-	 # 		ship_heavy_battery_1
-	 # 	}
-		
-		#path = {
-		#	leads_to_tech = ww1_light_cruiser2 
-		#	research_cost_coeff = 0.75
-		#}
+		enable_equipment_modules = {
+			ship_gw_armor_cruiser_2  # 7-8" cruiser armor
+			ship_gw_armor_bc_1  # 6" battlecruiser armor
+			ship_gw_armor_bb_1  # 11" dreadnought armor
+	 	}
 		
 		path = {
-			leads_to_tech = ww1_heavy_cruiser3 
+			leads_to_tech = ww1_ship_armor3
 			research_cost_coeff = 1
 		}
-		
-		research_cost = 2
-		
-		start_year = 1910
-		
-		folder = {
-			name = gw_naval_folder
-			position = { x = 1 y = @1910 }
-		}
 
-
-		ai_will_do = {
-			factor = 2
-
-			modifier = {
-				factor = 1.5
-				is_major = yes
-			}
-		}
-		
-		categories = {
-			naval_equipment
-			ca_tech
-		}
-	}
-
-
-	ww1_heavy_cruiser3 = {
-
-		enable_equipments = { 
-			heavy_cruiser_1916
-		}
-
-		# enable_equipment_modules = {
-	 # 		cruiser_ship_engine_1
-	 # 		ship_armor_cruiser_1
-	 # 		ship_light_battery_1
-	 # 		ship_medium_battery_1
-	 # 		ship_light_medium_battery_1
-	 # 		ship_heavy_battery_1
-	 # 	}
-		
-		#path = {
-		#	leads_to_tech = ww1_light_cruiser2 
-		#	research_cost_coeff = 0.75
-		#}
-		
-		path = {
-			leads_to_tech = ww1_heavy_cruiser4 
-			research_cost_coeff = 1
-		}
-		
-		research_cost = 2
-		
-		start_year = 1915
-		
-		folder = {
-			name = gw_naval_folder
-			position = { x = 1 y = @1915 }
-		}
-
-
-		ai_will_do = {
-			factor = 2
-
-			modifier = {
-				factor = 1.5
-				is_major = yes
-			}
-		}
-		
-		categories = {
-			naval_equipment
-			ca_tech
-		}
-	}
-
-
-	ww1_heavy_cruiser4 = {
-
-		enable_equipments = { 
-			heavy_cruiser_1920
-		}
-
-		# enable_equipment_modules = {
-	 # 		cruiser_ship_engine_1
-	 # 		ship_armor_cruiser_1
-	 # 		ship_light_battery_1
-	 # 		ship_medium_battery_1
-	 # 		ship_light_medium_battery_1
-	 # 		ship_heavy_battery_1
-	 # 	}
-		
-		
-		research_cost = 2
-		
-		start_year = 1920
-		
-		folder = {
-			name = gw_naval_folder
-			position = { x = 1 y = @1920 }
-		}
-
-
-		ai_will_do = {
-			factor = 2
-
-			modifier = {
-				factor = 1.5
-				is_major = yes
-			}
-		}
-		
-		categories = {
-			naval_equipment
-			ca_tech
-		}
-	}
-
-	
-	ww1_battlecruiser0 = {
-
-		enable_equipments = { 
-			battle_cruiser_1906
-		}
-
-		path = {
-			leads_to_tech = ww1_battlecruiser2
-			research_cost_coeff = 1
-		}
-		
-		research_cost = 2
-
+		research_cost = 1
 		start_year = 1905
 		
 		folder = {
 			name = gw_naval_folder
-			position = { x = -1 y = @1905 }
+			position = { x = 0 y = @1905 }
 		}
-		
+
 		ai_will_do = {
 			factor = 1
-
-			modifier = {
-				factor = 2
-				is_major = yes
-			}
 		}
 		
 		categories = {
 			naval_equipment
-			bc_tech
 		}
 	}
 
 
-	ww1_battlecruiser2 = {
+	ww1_ship_armor3 = {
 
-		enable_equipments = { 
-			battle_cruiser_1916
-		}
-		# enable_equipment_modules = { 
-		# 	ship_airplane_launcher_1
-		# 	ship_armor_cruiser_2
-		# 	cruiser_ship_engine_2
-		# }
+		enable_equipment_modules = {
+			ship_gw_armor_bc_2   # 9-10" battlecruiser armor
+			ship_gw_armor_bb_2   # 12" battleship belt armor
+	 	}
 		
-		research_cost = 2
+		path = {
+			leads_to_tech = ww1_ship_armor4
+			research_cost_coeff = 1
+		}
 
-		start_year = 1915
+		research_cost = 1
+		start_year = 1910
 		
 		folder = {
 			name = gw_naval_folder
-			position = { x = -1 y = @1915 }
+			position = { x = 0 y = @1910 }
 		}
 
-		
 		ai_will_do = {
 			factor = 1
-
-			modifier = {
-				factor = 2
-				is_major = yes
-			}
 		}
 		
 		categories = {
 			naval_equipment
-			bc_tech
 		}
 	}
 
 
-	####Battleships
+	ww1_ship_armor4 = {  
 
-	## Predreadnought
-	ww1_battleship1 = {
+		enable_equipment_modules = {
+			ship_gw_armor_bc_3   # 12" battlecruiser armor
+			ship_gw_armor_bb_3   # 13-14" battleship armor
+	 	}
 
-		enable_equipments = { 
-			battleship_1900
+		research_cost = 1
+		start_year = 1913
+		
+		folder = {
+			name = gw_naval_folder
+			position = { x = 0 y = @1913 }
 		}
 
-		# enable_equipment_modules = { 
-	 # 		ship_light_battery_1
-	 # 		ship_medium_battery_1
-	 # 		ship_light_medium_battery_1
-	 # 		ship_heavy_battery_1
-	 # 	}
+		ai_will_do = {
+			factor = 1
+		}
+		
+		categories = {
+			naval_equipment
+		}
+	}
+
+
+	############################
+	## Heavy Ships (Battelships + Battlecruisers)
+	############################
+
+	## Predreadnought
+	ww1_battleship1 = {   
+
+		enable_equipments = { 
+			ship_gw_predreadnought_hull
+			ship_gw_hull_heavy_1
+		}
+		enable_equipment_modules = {
+			heavy_gw_ship_engine_0
+			heavy_gw_ship_engine_1
+	 	}
 		
 		path = {
 			leads_to_tech = ww1_battleship2
@@ -705,66 +635,31 @@ technologies = {
 	ww1_battleship2 = {
 
 		enable_equipments = { 
-			battleship_1906
+			ship_gw_hull_heavy_2
 		}
-		
+		enable_equipment_modules = {
+	 		heavy_gw_ship_engine_2
+			ship_gw_seaplane_support
+	 	}
+
 		path = {
 			leads_to_tech = ww1_battleship3
 			research_cost_coeff = 1
 		}
 
 		path = {
-			leads_to_tech = ww1_battlecruiser0
-			research_cost_coeff = 0.8
-		}
-
-		
-		research_cost = 2
-		start_year = 1905
-		
-		folder = {
-			name = gw_naval_folder
-			position = { x = 1 y = @1905 }
-		}
-		
-		ai_will_do = {
-			factor = 2
-
-			modifier = {
-				factor = 3
-				is_major = yes
-			}
-			modifier = {
-				factor = 2
-				has_idea = generic_dreadnought_arms_race
-			}
-		}
-		
-		categories = {
-			naval_equipment
-			bb_tech
-		}
-	}
-
-	ww1_battleship3 = {
-
-		enable_equipments = { 
-			battleship_1910
-		}
-		
-		path = {
-			leads_to_tech = ww1_battleship4
+			leads_to_tech = ww1_better_heavy_engine
 			research_cost_coeff = 1
 		}
 		
-		research_cost = 2.3
+		research_cost = 2
 		start_year = 1910
 		
 		folder = {
 			name = gw_naval_folder
 			position = { x = 1 y = @1910 }
 		}
-
+		
 		ai_will_do = {
 			factor = 2
 
@@ -784,66 +679,47 @@ technologies = {
 		}
 	}
 
-	ww1_battleship4 = {
+
+	ww1_better_heavy_engine = {
+
+		enable_equipment_modules = {
+	 		heavy_gw_ship_engine_3
+	 	}
+		
+		research_cost = 1
+		start_year = 1913
+		
+		folder = {
+			name = gw_naval_folder
+			position = { x = 2 y = @1913 }
+		}
+
+		ai_will_do = {
+			factor = 1
+		}
+		
+		categories = {
+			naval_equipment
+		}
+	}
+
+
+	# Wartime advanced battleships
+	ww1_battleship3 = {
 
 		enable_equipments = { 
-			battleship_1916
+			ship_gw_hull_heavy_3
 		}
-		# enable_equipment_modules = { 
-		# 	ship_airplane_launcher_1
-		# }
-
-		path = {
-			leads_to_tech = ww1_battlecruiser2
-			research_cost_coeff = 0.8
-		}
-		path = {
-			leads_to_tech = ww1_battleship5
-			research_cost_coeff = 1
-		}
+		enable_equipment_modules = {
+	 		heavy_gw_ship_engine_4
+	 	}
 		
 		research_cost = 2.3
-		start_year = 1915
+		start_year = 1916
 		
 		folder = {
 			name = gw_naval_folder
-			position = { x = 1 y = @1915 }
-		}
-
-		ai_will_do = {
-			factor = 2
-
-			modifier = {
-				factor = 3
-				is_major = yes
-			}
-			modifier = {
-				factor = 2
-				has_idea = generic_dreadnought_arms_race
-			}
-		}
-		
-		categories = {
-			naval_equipment
-			bb_tech
-		}
-	}
-
-	ww1_battleship5 = {
-
-		enable_equipments = { 
-			battleship_1920
-		}
-		# enable_equipment_modules = { 
-		# 	ship_airplane_launcher_1
-		# }
-		
-		research_cost = 2.3
-		start_year = 1920
-		
-		folder = {
-			name = gw_naval_folder
-			position = { x = 1 y = @1920 }
+			position = { x = 1 y = @1916 }
 		}
 
 		ai_will_do = {
@@ -866,217 +742,114 @@ technologies = {
 	}
 
 
-	
- 	ww1_transport = {
 
-		naval_invasion_capacity = 4
+	# ############################
+	# ## Carriers
+	# ############################
+	## TODO - add later
+
+	# # Coverted carriers
+	# ww1_carrier = {
+
+	# 	enable_equipments = { 
+	# 		#carrier_1910
+	# 		ship_gw_hull_carrier_1
+	# 	}
+	# 	enable_equipment_modules = {
+	#  		carrier_gw_ship_engine_1
+	# 		ship_gw_deck_space
+	#  	}
 		
-		path = {
-			leads_to_tech = ww1_transport2
-			research_cost_coeff = 1
-		}
+	# 	path = {
+	# 		leads_to_tech = ww1_carrier2 
+	# 		research_cost_coeff = 1
+	# 	}
 		
-		research_cost = 1.5
-		start_year = 1900
+	# 	research_cost = 2
+
+	# 	start_year = 1910
 		
-		folder = {
-			name = gw_naval_folder
-			position = { x = 0 y = @1900 }
-		}
-
+	# 	folder = {
+	# 		name = gw_naval_folder
+	# 		position = { x = 0 y = @1910 }
+	# 	}
 		
-		ai_will_do = {
-			factor = 1
+	# 	ai_will_do = {
+	# 		factor = 1
 
-			modifier = {
-				factor = 4
-				is_major = yes
-			}
-			modifier = {
-				factor = 2
-				OR = { tag = USA  tag = JAP  tag = ENG }
-			} 
-		}
+	# 		modifier = {
+	# 			factor = 2
+	# 			is_major = yes
+	# 		}
+
+	# 		modifier = {
+	# 			factor = 2
+	# 			date > 1917.1.1
+	# 			OR = { tag = USA  tag = JAP  tag = ENG }
+	# 		} 
+	# 	}
 		
-		categories = {
-			naval_equipment
-			tp_tech	
-		}
-	}
+	# 	categories = {
+	# 		naval_equipment
+	# 		cv_tech
+	# 	}
+	# }
 
-	
-	ww1_transport2 = {
 
-		amphibious_invasion = 0.25
-		amphibious_invasion_defence = 0.5
-		naval_invasion_capacity = 10
+	# # First real carriers
+	# ww1_carrier2 = {
+
+	# 	enable_equipments = { 
+	# 		#carrier_1916
+	# 		ship_gw_hull_carrier_2
+	# 	}
+	# 	enable_equipment_modules = {
+	#  		carrier_gw_ship_engine_2
+	#  	}
 		
-		research_cost = 1.5
-		start_year = 1918
+	# 	research_cost = 2
+
+	# 	start_year = 1918
 		
-		folder = {
-			name = gw_naval_folder
-			position = { x = 0 y = @1918 }
-		}
-
+	# 	folder = {
+	# 		name = gw_naval_folder
+	# 		position = { x = 0 y = @1918 }
+	# 	}
 		
-		ai_will_do = {
-			factor = 1
+	# 	ai_will_do = {
+	# 		factor = 1
 
-			modifier = {
-				factor = 4
-				is_major = yes
-			}
-			modifier = {
-				factor = 2
-				OR = { tag = USA  tag = JAP  tag = ENG }
-			} 
-		}
+	# 		modifier = {
+	# 			factor = 2
+	# 			is_major = yes
+	# 		}
+
+	# 		modifier = {
+	# 			factor = 2
+	# 			OR = { tag = USA  tag = JAP  tag = ENG }
+	# 		} 
+	# 	}
 		
-		categories = {
-			naval_equipment
-			tp_tech
-		}
-	}
-
-	
-	ww1_carrier = {
-
-		enable_equipments = { 
-			carrier_1910
-		}
-
-		# enable_equipment_modules = { 
-		# 	ship_airplane_launcher_1
-		# }
-		
-		path = {
-			leads_to_tech = ww1_carrier2 
-			research_cost_coeff = 1
-		}
-		
-		research_cost = 2
-
-		start_year = 1910
-		
-		folder = {
-			name = gw_naval_folder
-			position = { x = 0 y = @1910 }
-		}
-		
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				is_major = yes
-			}
-
-			modifier = {
-				factor = 2
-				date > 1917.1.1
-				OR = { tag = USA  tag = JAP  tag = ENG }
-			} 
-		}
-		
-		categories = {
-			naval_equipment
-			cv_tech
-		}
-	}
+	# 	categories = {
+	# 		naval_equipment
+	# 		cv_tech
+	# 	}
+	# }
 
 
-	ww1_carrier2 = {
-
-		enable_equipments = { 
-			carrier_1916
-		}
-
-		path = {
-			leads_to_tech = ww1_carrier3
-			research_cost_coeff = 1
-		}
-
-		# enable_equipment_modules = { 
-		# 	ship_airplane_launcher_1
-		# }
-		
-		research_cost = 2
-
-		start_year = 1915
-		
-		folder = {
-			name = gw_naval_folder
-			position = { x = 0 y = @1915 }
-		}
-		
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				is_major = yes
-			}
-
-			modifier = {
-				factor = 2
-				OR = { tag = USA  tag = JAP  tag = ENG }
-			} 
-		}
-		
-		categories = {
-			naval_equipment
-			cv_tech
-		}
-	}
-
-
-	ww1_carrier3 = {
-
-		enable_equipments = { 
-			carrier_1920
-		}
-
-		# enable_equipment_modules = { 
-		# 	ship_airplane_launcher_1
-		# }
-		
-		research_cost = 2
-
-		start_year = 1920
-		
-		folder = {
-			name = gw_naval_folder
-			position = { x = 0 y = @1920 }
-		}
-		
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 2
-				is_major = yes
-			}
-
-			modifier = {
-				factor = 2
-				OR = { tag = USA  tag = JAP  tag = ENG }
-			} 
-		}
-		
-		categories = {
-			naval_equipment
-			cv_tech
-		}
-	}
-
-
+	############################
+	## Submarines
+	############################
 	
 	ww1_submarine1 = {
 
 		enable_equipments = { 
-			submarine_1900
+			#submarine_1900
+			ship_gw_hull_coastal_sub_1
 		}
+		enable_equipment_modules = {
+	 		sub_gw_ship_engine_1
+	 	}
 		
 		path = {
 			leads_to_tech = ww1_submarine2 
@@ -1115,8 +888,11 @@ technologies = {
 	ww1_submarine2 = {
 
 		enable_equipments = { 
-			submarine_1910
+			ship_gw_hull_patrol_sub_1
 		}
+		enable_equipment_modules = {
+	 		sub_gw_ship_engine_2
+	 	}
 		
 		path = {
 			leads_to_tech = ww1_submarine3 
@@ -1151,24 +927,23 @@ technologies = {
 		}
 	}
 
-
+	
 	ww1_submarine3 = {
 
 		enable_equipments = { 
-			submarine_1916
+			ship_gw_hull_patrol_sub_2
+			#ship_gw_hull_cruiser_sub_1
 		}
-		
-		path = {
-			leads_to_tech = ww1_submarine4 
-			research_cost_coeff = 1
-		}
+		enable_equipment_modules = {
+	 		sub_gw_ship_engine_3
+	 	}
 		
 		research_cost = 2
-		start_year = 1915
+		start_year = 1916
 
 		folder = {
 			name = gw_naval_folder
-			position = { x = 0 y = @1915 }
+			position = { x = 0 y = @1916 }
 		}
 
 
@@ -1191,44 +966,4 @@ technologies = {
 		}
 	}
 
-
-	ww1_submarine4 = {
-
-		enable_equipments = { 
-			submarine_1920
-		}
-		
-		path = {
-			leads_to_tech = early_submarine 
-			research_cost_coeff = 1
-		}
-		
-		research_cost = 2
-		start_year = 1920
-
-		folder = {
-			name = gw_naval_folder
-			position = { x = 0 y = @1920 }
-		}
-
-		
-		ai_will_do = {
-			factor = 1
-
-			modifier = {
-				factor = 3
-				is_major = yes
-			}
-			modifier = {
-				factor = 3
-				tag = GER
-			}
-		}
-		
-		categories = {
-			naval_equipment
-			ss_tech
-		}
-	}
-	
 }

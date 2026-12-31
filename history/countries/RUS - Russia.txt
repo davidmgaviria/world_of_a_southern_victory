@@ -23,6 +23,7 @@ set_major = yes		#gotta make sure its a major
 
 1910.1.1 = {
 	oob = "RUS_1910"
+	set_naval_oob = "RUS_1910_naval_mtg"
 	load_focus_tree = russia_focus
 
 	# National Morale
@@ -176,12 +177,22 @@ set_major = yes		#gotta make sure its a major
 
 		# Naval
 		ww1_destroyer1 = 1
-		ww1_destroyer2 = 1
-		ww1_light_cruiser1 = 1
-		ww1_heavy_cruiser1 = 1
+		ww1_smoke_generator = 1
+		ww1_cruiser1 = 1
 		ww1_battleship1 = 1
+		ww1_battleship2 = 1  # superdreadnought tech
 		ww1_submarine1 = 1
+		ww1_ship_armor1 = 1
+		ww1_ship_armor2 = 1
+
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_heavy_battery_basic = 1   # superdreadnought tech
+		ww1_torpedo_tech_1 = 1
+		ww1_basic_fire_targetting = 1
+		ww1_basic_damage_control = 1  
 		ww1_transport = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		chemical_research = 1
@@ -189,6 +200,241 @@ set_major = yes		#gotta make sure its a major
 
 		# Industry
 	}
+
+	#--------------- SHIP VARIANTS ----------------#
+
+	# Dreadnoughts
+	create_equipment_variant = {   # Gangut, Poltava, Petropavlovsk, Sevastopol (production line only): 12 x 12" (4 triple), 16 x 4.7", ~23 kn turbines
+		name = "Gangut Class"
+		type = ship_gw_hull_heavy_2
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_2
+			fixed_ship_armor_slot = ship_gw_armor_bb_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			rear_2_custom_slot = ship_gw_heavy_battery_1
+			front_1_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+
+	# Pre-Dreadnoughts
+	create_equipment_variant = {   # Andrei Pervozvanny, Imperator Pavel I (production line only): 4 x 12" (2 twin), 14 x 8" (4 twin + 6 single), 12 x 4.7", ~18 kn
+		name = "Andrei Pervozvanny Class"
+		type = ship_gw_hull_heavy_1
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			rear_2_custom_slot = ship_gw_heavy_secondaries_1            # 8" guns
+			mid_1_custom_slot = ship_gw_heavy_secondaries_1             # 8" guns
+			front_1_custom_slot = ship_gw_heavy_secondaries_1           # 8" guns
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Evstafi, Ioann Zlatoust (production line only): 4 x 12" (2 twin), 4 x 8" (2 twin, wings), 8-12 x 6", ~16 kn
+		name = "Evstafi Class"
+		type = ship_gw_predreadnought_hull
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_heavy_secondaries_1             # 8" wing turrets
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Tsesarevich, Slava, Panteleimon, Tri Sviatitelia: 4 x 12" (2 twin), 8-16 x 6", 16-18 kn
+		name = "Tsesarevich / Tri Sviatitelia Class"
+		type = ship_gw_predreadnought_hull
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Dvenadsat Apostolov: 4 x 12" (2 twin), 4 x 6"; Rostislav: 4 x 10" (2 twin), 8 x 6"; 14-16 kn
+		name = "Dvenadsat Apostolov / Rostislav Class"
+		type = ship_gw_predreadnought_hull
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+		}
+		obsolete = yes
+	}
+
+
+	# First-Class Cruisers
+	create_equipment_variant = {   # Rurik: 4 x 254 mm (10"), 8 x 203 mm (8"), 20 x 120 mm (4.7"), ~21 kn
+		name = "Rurik Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1   # 20 x 4.7", capped at one slot
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_heavy_secondaries_1   # 8 x 8" wing turrets
+			mid_2_custom_slot = ship_gw_heavy_secondaries_1
+		}
+	}
+	create_equipment_variant = {   # Rossia, Gromoboi: 4 x 203 mm (8"), 16-22 x 152 mm (6"), ~20 kn
+		name = "Rossia / Gromoboi Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+			mid_2_custom_slot = ship_gw_secondaries_1
+		}
+	}
+	create_equipment_variant = {   # Bayan, Admiral Makarov, Pallada: 2 x 203 mm (8"), 8 x 152 mm (6"), 22 x 75 mm (3"), ~21 kn
+		name = "Bayan Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+		}
+	}
+	create_equipment_variant = {   # Aurora, Diana: 8 x 152 mm (6"), 24 x 75 mm (3"), ~19 kn
+		name = "Pallada Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+		}
+	}
+	create_equipment_variant = {   # Bogatyr, Oleg, Kagul, Pamiat Merkuria, Askold: 12 x 152 mm (6"), 12 x 75 mm (3"), ~23 kn
+		name = "Bogatyr / Askold Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+		}
+	}
+
+	# Small Cruisers
+	create_equipment_variant = {   # Zhemchug: 6 x 120 mm (4.7"), ~24 kn; Almaz: 7 x 120 mm (4.7"), ~19 kn
+		name = "Zhemchug / Almaz Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_quickfire_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_quickfire_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+		obsolete = yes
+	}
+
+
+	# Destroyers
+	create_equipment_variant = {   # Sokol (19), Burakov (11), Buinyi (4), Kit (3), Groznyi (2): 220-450 t, 1 x 75 mm (3") plus 3-pdrs, 15" (381 mm) tubes
+		name = "Sokol / Boiki Class Early Destroyer"
+		type = ship_gw_hull_coastal_destroyer
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_quickfire_battery_1
+			# custom
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Pushchin (9), Zverev (10), Deyatelnyi (8): 350-450 t, 2 x 75 mm (3") assumed
+		name = "Pushchin / Zverev Class Destroyer"
+		type = ship_gw_hull_light_1
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_quickfire_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_quickfire_battery_1
+		}
+	}
+	create_equipment_variant = {   # Ukraina (8), Emir Bukharsky (4), Vsadnik (4), Okhotnik (4), Shestakov (4): 570-750 t, 2 x 75 mm (3"); Shestakov 120 mm (4.7")
+		name = "Ukraina / Okhotnik Class Destroyer"
+		type = ship_gw_hull_light_1
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_quickfire_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_quickfire_battery_1
+			mid_1_custom_slot = ship_gw_quickfire_battery_1
+		}
+	}
+
+	# Submarines
+	create_equipment_variant = {   # Delfin, Kasatka class (6), Som, Osetr, Karp, Karas, Pochtovy, Minoga: 2-4 x 450 mm (17.7") torpedoes, mostly in external drop collars
+		name = "Kasatka / Karp Class Submarine"
+		type = ship_gw_hull_coastal_sub_1
+		#name_group = RUS_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = sub_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_sub_1
+		}
+	}
+
+
 }
 
 
@@ -266,124 +512,124 @@ set_major = yes		#gotta make sure its a major
 ##################################  SECOND GREAT WAR    ###################################
 ###########################################################################################
 
-1937.1.1 = {
-	set_political_power = 0
-	oob = "RUS_1937"
-	load_focus_tree = rus_2_focus
-	end_puppet = MON
-	#create_faction = "Petrograd Accord"
-	
-	set_province_name = { id = 3151   name = "Petrograd" }
-	195 = { set_state_name = "Petrograd" }
-
-	set_stability = 0.54
-	set_war_support = 0.25
-	set_research_slots = 4 
-	
-	add_ideas = {
-		limited_exports
-		low_economic_mobilisation
-		#generic_bitter_losers
-	}
-	remove_ideas = {
-		RUS_threat_of_revolution
-		RUS_ww1_tsushima_humiliation
-		RUS_russian_staff
-	}
-
-	# Active Country Leader
-	recruit_character = RUS_mikhail_ii
-	promote_character = RUS_mikhail_ii
-
-	# Civil Advisors
-	recruit_character = RUS_goga_makarov
-	recruit_character = RUS_aleksandr_frolov
-	recruit_character = RUS_yevgeniy_popo
-	recruit_character = RUS_yuli_ivanov
-	recruit_character = RUS_feofil_antonov
-	recruit_character = RUS_stefan_gusev
-	recruit_character = RUS_vitaliy_vlasov
-	recruit_character = RUS_prokhor_smirnov
-
-	# Military
-	recruit_character = RUS_pyotr_wrangel
-	recruit_character = RUS_abram_dragomirov
-	recruit_character = RUS_carl_gustaf_emil_mannerheim
-	recruit_character = RUS_ivan_barbovich
-	recruit_character = RUS_grigoriy_semenov
-	recruit_character = RUS_ivan_belyaev
-	recruit_character = RUS_grand_duke_boris_of_russia
-	recruit_character = RUS_alexei_antonov
-	recruit_character = RUS_mikhail_drozdovskiy
-	recruit_character = RUS_semyon_budyonniy
-	recruit_character = RUS_leonid_govorov
-	recruit_character = RUS_vasily_chuikov
-	recruit_character = RUS_vladimir_kappel
-	recruit_character = RUS_hayk_bzhishkyan
-	recruit_character = RUS_mikhail_diterikhs
-	recruit_character = RUS_anatoly_pepelyayev
-	recruit_character = RUS_ivan_yumashev
-	recruit_character = RUS_ivan_isakov
-	recruit_character = RUS_nikolay_kuznetsov
-	recruit_character = RUS_vasily_altfater
-	recruit_character = RUS_nestor_monastyrev
-	recruit_character = RUS_georgy_stark
-	recruit_character = RUS_gerasim_osipov
-	recruit_character = RUS_filipp_sokov
-	recruit_character = RUS_faddei_sokolo
-	recruit_character = RUS_afon_sorokin
-	recruit_character = RUS_timofey_kulikov
-	recruit_character = RUS_zinoviy_mikhaylov
-	recruit_character = RUS_onisim_aleksandrov
-	recruit_character = RUS_semyon_bogdanov
-	recruit_character = RUS_kir_mikhailov
-	recruit_character = RUS_dmitriy_vorobev
-	recruit_character = RUS_gogol_alexeev
-	recruit_character = RUS_fyodor_osipov
-	recruit_character = RUS_kirill_dmitriev
-	recruit_character = RUS_stepan_aleksandrov
-	recruit_character = RUS_borislav_egorov
-	recruit_character = RUS_leontiy_fedoro
-
-
-	set_politics = {
-	    ruling_party = fascism
-	    last_election = "1926.6.15"
-	    election_frequency = 48
-	    elections_allowed = no
-	}
-	set_popularities = {
-	    democratic = 10
-	    neutrality = 35
-	    communism = 5
-	    fascism = 50
-	}
-
-
-
-	### TECH ###
-	# full_modernize_tech_effect = yes
-	set_technology = {
-		# Infantry 
-		#infantry_weapons1 = 1
-
-		# Support
-		tech_engineers2 = 1
-		tech_recon2 = 1
-		tech_military_police = 1
-
-		# Naval
-		early_destroyer = 1
-		early_light_cruiser = 1
-		early_heavy_cruiser = 1
-		early_battleship = 1
-		basic_battleship = 1
-		early_submarine = 1
-
-		# Aircraft
-		#early_fighter = 1
-		ww1_transport_plane = 1
-		#early_bomber = 1
-		ww1_transport_plane = 1
-	}
-}
+#1937.1.1 = {
+#	set_political_power = 0
+#	oob = "RUS_1937"
+#	load_focus_tree = rus_2_focus
+#	end_puppet = MON
+#	#create_faction = "Petrograd Accord"
+#	
+#	set_province_name = { id = 3151   name = "Petrograd" }
+#	195 = { set_state_name = "Petrograd" }
+#
+#	set_stability = 0.54
+#	set_war_support = 0.25
+#	set_research_slots = 4 
+#	
+#	add_ideas = {
+#		limited_exports
+#		low_economic_mobilisation
+#		#generic_bitter_losers
+#	}
+#	remove_ideas = {
+#		RUS_threat_of_revolution
+#		RUS_ww1_tsushima_humiliation
+#		RUS_russian_staff
+#	}
+#
+#	# Active Country Leader
+#	recruit_character = RUS_mikhail_ii
+#	promote_character = RUS_mikhail_ii
+#
+#	# Civil Advisors
+#	recruit_character = RUS_goga_makarov
+#	recruit_character = RUS_aleksandr_frolov
+#	recruit_character = RUS_yevgeniy_popo
+#	recruit_character = RUS_yuli_ivanov
+#	recruit_character = RUS_feofil_antonov
+#	recruit_character = RUS_stefan_gusev
+#	recruit_character = RUS_vitaliy_vlasov
+#	recruit_character = RUS_prokhor_smirnov
+#
+#	# Military
+#	recruit_character = RUS_pyotr_wrangel
+#	recruit_character = RUS_abram_dragomirov
+#	recruit_character = RUS_carl_gustaf_emil_mannerheim
+#	recruit_character = RUS_ivan_barbovich
+#	recruit_character = RUS_grigoriy_semenov
+#	recruit_character = RUS_ivan_belyaev
+#	recruit_character = RUS_grand_duke_boris_of_russia
+#	recruit_character = RUS_alexei_antonov
+#	recruit_character = RUS_mikhail_drozdovskiy
+#	recruit_character = RUS_semyon_budyonniy
+#	recruit_character = RUS_leonid_govorov
+#	recruit_character = RUS_vasily_chuikov
+#	recruit_character = RUS_vladimir_kappel
+#	recruit_character = RUS_hayk_bzhishkyan
+#	recruit_character = RUS_mikhail_diterikhs
+#	recruit_character = RUS_anatoly_pepelyayev
+#	recruit_character = RUS_ivan_yumashev
+#	recruit_character = RUS_ivan_isakov
+#	recruit_character = RUS_nikolay_kuznetsov
+#	recruit_character = RUS_vasily_altfater
+#	recruit_character = RUS_nestor_monastyrev
+#	recruit_character = RUS_georgy_stark
+#	recruit_character = RUS_gerasim_osipov
+#	recruit_character = RUS_filipp_sokov
+#	recruit_character = RUS_faddei_sokolo
+#	recruit_character = RUS_afon_sorokin
+#	recruit_character = RUS_timofey_kulikov
+#	recruit_character = RUS_zinoviy_mikhaylov
+#	recruit_character = RUS_onisim_aleksandrov
+#	recruit_character = RUS_semyon_bogdanov
+#	recruit_character = RUS_kir_mikhailov
+#	recruit_character = RUS_dmitriy_vorobev
+#	recruit_character = RUS_gogol_alexeev
+#	recruit_character = RUS_fyodor_osipov
+#	recruit_character = RUS_kirill_dmitriev
+#	recruit_character = RUS_stepan_aleksandrov
+#	recruit_character = RUS_borislav_egorov
+#	recruit_character = RUS_leontiy_fedoro
+#
+#
+#	set_politics = {
+#	    ruling_party = fascism
+#	    last_election = "1926.6.15"
+#	    election_frequency = 48
+#	    elections_allowed = no
+#	}
+#	set_popularities = {
+#	    democratic = 10
+#	    neutrality = 35
+#	    communism = 5
+#	    fascism = 50
+#	}
+#
+#
+#
+#	### TECH ###
+#	# full_modernize_tech_effect = yes
+#	set_technology = {
+#		# Infantry 
+#		#infantry_weapons1 = 1
+#
+#		# Support
+#		tech_engineers2 = 1
+#		tech_recon2 = 1
+#		tech_military_police = 1
+#
+#		# Naval
+#		early_destroyer = 1
+#		early_light_cruiser = 1
+#		early_heavy_cruiser = 1
+#		early_battleship = 1
+#		basic_battleship = 1
+#		early_submarine = 1
+#
+#		# Aircraft
+#		#early_fighter = 1
+#		ww1_transport_plane = 1
+#		#early_bomber = 1
+#		ww1_transport_plane = 1
+#	}
+#}

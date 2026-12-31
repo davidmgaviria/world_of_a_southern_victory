@@ -9,6 +9,7 @@ set_research_slots = 3 #was 3, then 2, now 3
 
 1910.1.1 = {
 	oob = "HOL_1910"
+	set_naval_oob = "HOL_1910_naval_mtg"
 
 
 	create_country_leader={ 
@@ -86,18 +87,81 @@ set_research_slots = 3 #was 3, then 2, now 3
 
 		# Naval
 		ww1_destroyer1 = 1
-		ww1_light_cruiser1 = 1
-		ww1_heavy_cruiser1 = 1
+		ww1_cruiser1 = 1
 		ww1_battleship1 = 1
 		ww1_submarine1 = 1
-		ww1_transport = 1
+		ww1_ship_armor1 = 1
 
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_transport = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		chemical_research = 1
 		ww1_fortification1 = 1
 
 		# Industry
+	}
+
+
+	#--------------- SHIP VARIANTS ----------------#
+
+	# Coastal Defence Ships
+	create_equipment_variant = {   # Evertsen, Piet Hein, Kortenaer: 3 x 8.2" (210 mm) = 2 slots, 2 x 5.9" (150 mm), 3 tubes = 2 modules, ~16 kn
+		name = "Evertsen Class"
+		type = ship_gw_hull_coastal_defense_ship_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_torpedo_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+	create_equipment_variant = {   # Koningin Regentes, De Ruyter, Hertog Hendrik, M. H. Tromp, J. van Heemskerck: 2 x 9.4" (240 mm), 4-6 x 5.9" (150 mm), 2-3 tubes, ~16.5 kn
+		name = "Koningin Regentes Class"
+		type = ship_gw_hull_coastal_defense_ship_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			mid_1_custom_slot = ship_gw_torpedo_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+	create_equipment_variant = {   # De Zeven Provincien (production line): 2 x 11.1" (280 mm), 4 x 5.9" (150 mm), ~16 kn, torpedo fit unverified so none given
+		name = "De Zeven Provincien Class"
+		type = ship_gw_hull_coastal_defense_ship_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+		}
+	}
+ 
+	# Protected Cruisers
+	create_equipment_variant = {   # Holland, Zeeland, Friesland, Gelderland, Noord Brabant, Utrecht: 2 x 5.9" (150 mm), 6 x 4.7" (120 mm), 2 tubes, 20 kn
+		name = "Holland Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
 	}
 }
 
@@ -108,196 +172,196 @@ set_research_slots = 3 #was 3, then 2, now 3
 ###########################################################################################
 
 
-1937.1.1 = {
-	set_political_power = 0
-	oob = "HOL_1937"  
-	load_focus_tree = "generic_2_focus"
-	set_war_support = 0.1
-	set_convoys = 150
-	set_stability = 0.75
-	set_research_slots = 3  #1936 increase
-
-	set_politics = {
-		ruling_party = neutrality
-		last_election = "1935.10.22"
-		election_frequency = 48
-		elections_allowed = no
-	}
-	set_popularities = {
-		democratic = 20
-		fascism = 8
-		communism = 7
-		neutrality = 65
-	}
-
-
-	create_country_leader = {
-		name = "Hendrikus Colijn"
-		desc = "POLITICS_HENDRIKUS_COLJIN_DESC"
-		picture = "GFX_portrait_holland_hendrikus_colijn"
-		expire = "1965.1.1"
-		ideology = conservatism
-		traits = {
-			strict_austerity_adherent
-		}
-	}
-
-	create_country_leader = {
-		name = "Anton Mussert"
-		desc = "POLITICS_ANTON_MUSSERT_DESC"
-		picture = "GFX_portrait_hol_anton_mussert"
-		expire = "1965.1.1"
-		ideology = fascism_ideology
-		traits = {
-			leider
-		}
-	}
-	create_country_leader = {
-		name = "Lou de Visser"
-		desc = "POLITICS_LOU_DE_VISSER_DESC"
-		picture = "GFX_portrait_HOL_lou_de_visser"
-		expire = "1965.1.1"
-		ideology = leninism
-		traits = {
-			veteran_communist
-		}
-	}
-	create_country_leader = {
-		name = "Willem Schermerhorn"
-		desc = "POLITICS_WIM_SCHERMERHORN_DESC"
-		picture = "GFX_portrait_hol_wim_schermerhorn"
-		expire = "1965.1.1"
-		ideology = centrism
-		traits = {
-			#
-		}
-	}
-	create_country_leader = {
-		name = "Dirk Jan de Geer"
-		desc = "POLITICS_DIRK_JAN_DE_GEER_DESC"
-		picture = "Portrait_Netherlands_Dirk_Jan_de_Geer.dds"
-		expire = "1965.1.1"
-		ideology = despotism
-		traits = {
-			#
-		}
-	}
-
-	add_ideas = {
-		GER_berlin_influence
-	}
-	remove_ideas = {
-		neutrality_idea
-	}
-	
-
-	if = {
-		limit = { not = { has_dlc = "Man the Guns" } }
-		### Ship Variants ###
-		create_equipment_variant = {
-			name = "K-XIV Class"
-			type = submarine_1
-			upgrades = {
-				ship_reliability_upgrade = 2
-				sub_engine_upgrade = 2
-				sub_stealth_upgrade = 2
-				sub_torpedo_upgrade = 2
-			}
-		}
-	}
-
-
-	create_field_marshal = {
-		name = "Izaak Reijnders"
-		id = 980
-		gfx = "GFX_portrait_hol_izaak_reijnders"
-		traits = { old_guard inflexible_strategist trait_reckless }
-		skill = 2
-		attack_skill = 2
-		defense_skill = 1
-		planning_skill = 1
-		logistics_skill = 3
-	}
-
-	create_corps_commander = {
-		name = "Petrus Wilhelmus Best"
-		gfx = "GFX_portrait_hol_petrus_wilhelmus_best"
-		traits = { organizer skilled_staffer }
-		skill = 3
-		attack_skill = 2
-		defense_skill = 3
-		planning_skill = 2
-		logistics_skill = 3
-	}
-
-	create_corps_commander = {
-		name = "Godfried van Voorst tot Voorst"
-		gfx = "GFX_portrait_hol_godfried_van_voorst_tot_voorst"
-		traits = { brilliant_strategist career_officer armor_officer politically_connected }
-		skill = 4
-		attack_skill = 3
-		defense_skill = 4
-		planning_skill = 3
-		logistics_skill = 3
-	}
-
-	create_navy_leader = {
-		name = "Johannes Theodorus Furstner"
-		gfx = "GFX_portrait_hol_johannes_theodorus_furstner"
-		traits = { caustic_personality fly_swatter blockade_runner }
-		skill = 3
-		attack_skill = 2
-		defense_skill = 3
-		maneuvering_skill = 2
-		coordination_skill = 3
-	}
-
-	create_navy_leader = {
-		name = "Conrad Helfrich"
-		gfx = "GFX_portrait_hol_conrad_helfrich"
-		traits = { seawolf superior_tactician bold navy_career_officer }
-		id = 981
-		skill = 4
-		attack_skill = 5
-		defense_skill = 2
-		maneuvering_skill = 3
-		coordination_skill = 2
-	}
-
-	create_navy_leader = {
-		name = "Karel Doorman"
-		gfx = "GFX_portrait_hol_karel_doorman"
-		traits = { fleet_protector naval_lineage bold }
-		skill = 3
-		attack_skill = 3
-		defense_skill = 2
-		maneuvering_skill = 3
-		coordination_skill = 2
-	}
-
-
-	### TECH ###
-	# full_modernize_tech_effect = yes
-	set_technology = {
-		# Support
-		tech_support = 1
-		tech_engineers = 1
-		tech_recon = 1
-		tech_engineers2 = 1
-		tech_recon2 = 1
-		tech_military_police = 1
-
-		# Naval
-		early_destroyer = 1
-		early_light_cruiser = 1
-		early_heavy_cruiser = 1
-		early_battleship = 1
-		ww1_carrier = 1
-
-		# Aircraft
-		#early_fighter = 1
-		ww1_transport_plane = 1
-	}
-}
+#1937.1.1 = {
+#	set_political_power = 0
+#	oob = "HOL_1937"  
+#	load_focus_tree = "generic_2_focus"
+#	set_war_support = 0.1
+#	set_convoys = 150
+#	set_stability = 0.75
+#	set_research_slots = 3  #1936 increase
+#
+#	set_politics = {
+#		ruling_party = neutrality
+#		last_election = "1935.10.22"
+#		election_frequency = 48
+#		elections_allowed = no
+#	}
+#	set_popularities = {
+#		democratic = 20
+#		fascism = 8
+#		communism = 7
+#		neutrality = 65
+#	}
+#
+#
+#	create_country_leader = {
+#		name = "Hendrikus Colijn"
+#		desc = "POLITICS_HENDRIKUS_COLJIN_DESC"
+#		picture = "GFX_portrait_holland_hendrikus_colijn"
+#		expire = "1965.1.1"
+#		ideology = conservatism
+#		traits = {
+#			strict_austerity_adherent
+#		}
+#	}
+#
+#	create_country_leader = {
+#		name = "Anton Mussert"
+#		desc = "POLITICS_ANTON_MUSSERT_DESC"
+#		picture = "GFX_portrait_hol_anton_mussert"
+#		expire = "1965.1.1"
+#		ideology = fascism_ideology
+#		traits = {
+#			leider
+#		}
+#	}
+#	create_country_leader = {
+#		name = "Lou de Visser"
+#		desc = "POLITICS_LOU_DE_VISSER_DESC"
+#		picture = "GFX_portrait_HOL_lou_de_visser"
+#		expire = "1965.1.1"
+#		ideology = leninism
+#		traits = {
+#			veteran_communist
+#		}
+#	}
+#	create_country_leader = {
+#		name = "Willem Schermerhorn"
+#		desc = "POLITICS_WIM_SCHERMERHORN_DESC"
+#		picture = "GFX_portrait_hol_wim_schermerhorn"
+#		expire = "1965.1.1"
+#		ideology = centrism
+#		traits = {
+#			#
+#		}
+#	}
+#	create_country_leader = {
+#		name = "Dirk Jan de Geer"
+#		desc = "POLITICS_DIRK_JAN_DE_GEER_DESC"
+#		picture = "Portrait_Netherlands_Dirk_Jan_de_Geer.dds"
+#		expire = "1965.1.1"
+#		ideology = despotism
+#		traits = {
+#			#
+#		}
+#	}
+#
+#	add_ideas = {
+#		GER_berlin_influence
+#	}
+#	remove_ideas = {
+#		neutrality_idea
+#	}
+#	
+#
+#	if = {
+#		limit = { not = { has_dlc = "Man the Guns" } }
+#		### Ship Variants ###
+#		create_equipment_variant = {
+#			name = "K-XIV Class"
+#			type = submarine_1
+#			upgrades = {
+#				ship_reliability_upgrade = 2
+#				sub_engine_upgrade = 2
+#				sub_stealth_upgrade = 2
+#				sub_torpedo_upgrade = 2
+#			}
+#		}
+#	}
+#
+#
+#	create_field_marshal = {
+#		name = "Izaak Reijnders"
+#		id = 980
+#		gfx = "GFX_portrait_hol_izaak_reijnders"
+#		traits = { old_guard inflexible_strategist trait_reckless }
+#		skill = 2
+#		attack_skill = 2
+#		defense_skill = 1
+#		planning_skill = 1
+#		logistics_skill = 3
+#	}
+#
+#	create_corps_commander = {
+#		name = "Petrus Wilhelmus Best"
+#		gfx = "GFX_portrait_hol_petrus_wilhelmus_best"
+#		traits = { organizer skilled_staffer }
+#		skill = 3
+#		attack_skill = 2
+#		defense_skill = 3
+#		planning_skill = 2
+#		logistics_skill = 3
+#	}
+#
+#	create_corps_commander = {
+#		name = "Godfried van Voorst tot Voorst"
+#		gfx = "GFX_portrait_hol_godfried_van_voorst_tot_voorst"
+#		traits = { brilliant_strategist career_officer armor_officer politically_connected }
+#		skill = 4
+#		attack_skill = 3
+#		defense_skill = 4
+#		planning_skill = 3
+#		logistics_skill = 3
+#	}
+#
+#	create_navy_leader = {
+#		name = "Johannes Theodorus Furstner"
+#		gfx = "GFX_portrait_hol_johannes_theodorus_furstner"
+#		traits = { caustic_personality fly_swatter blockade_runner }
+#		skill = 3
+#		attack_skill = 2
+#		defense_skill = 3
+#		maneuvering_skill = 2
+#		coordination_skill = 3
+#	}
+#
+#	create_navy_leader = {
+#		name = "Conrad Helfrich"
+#		gfx = "GFX_portrait_hol_conrad_helfrich"
+#		traits = { seawolf superior_tactician bold navy_career_officer }
+#		id = 981
+#		skill = 4
+#		attack_skill = 5
+#		defense_skill = 2
+#		maneuvering_skill = 3
+#		coordination_skill = 2
+#	}
+#
+#	create_navy_leader = {
+#		name = "Karel Doorman"
+#		gfx = "GFX_portrait_hol_karel_doorman"
+#		traits = { fleet_protector naval_lineage bold }
+#		skill = 3
+#		attack_skill = 3
+#		defense_skill = 2
+#		maneuvering_skill = 3
+#		coordination_skill = 2
+#	}
+#
+#
+#	### TECH ###
+#	# full_modernize_tech_effect = yes
+#	set_technology = {
+#		# Support
+#		tech_support = 1
+#		tech_engineers = 1
+#		tech_recon = 1
+#		tech_engineers2 = 1
+#		tech_recon2 = 1
+#		tech_military_police = 1
+#
+#		# Naval
+#		early_destroyer = 1
+#		early_light_cruiser = 1
+#		early_heavy_cruiser = 1
+#		early_battleship = 1
+#		#ww1_carrier = 1
+#
+#		# Aircraft
+#		#early_fighter = 1
+#		ww1_transport_plane = 1
+#	}
+#}
 
 

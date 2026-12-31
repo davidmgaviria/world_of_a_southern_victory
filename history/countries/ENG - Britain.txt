@@ -16,6 +16,7 @@ set_major = yes		#gotta make sure its a major
 
 1910.1.1 = {
 	oob = "ENG_1910"
+	set_naval_oob = "ENG_1910_naval_mtg"
 	load_focus_tree = england_focus
 	set_research_slots = 4
 
@@ -227,13 +228,23 @@ set_major = yes		#gotta make sure its a major
 
 		# Naval
 		ww1_destroyer1 = 1
-		ww1_light_cruiser1 = 1
-		ww1_heavy_cruiser1 = 1
+		ww1_smoke_generator = 1
+		ww1_cruiser1 = 1
 		ww1_battleship1 = 1
-		ww1_battleship2 = 1
-		ww1_battlecruiser0 = 1
+		ww1_battleship2 = 1  # superdreadnought tech
 		ww1_submarine1 = 1
+		ww1_ship_armor1 = 1
+		ww1_ship_armor2 = 1
+		ww1_ship_armor3 = 1   # superdreadnought tech
+
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_heavy_battery_basic = 1   # superdreadnought tech
+		ww1_torpedo_tech_1 = 1
+		ww1_basic_fire_targetting = 1
+		ww1_basic_damage_control = 1  
 		ww1_transport = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		chemical_research = 1
@@ -241,7 +252,263 @@ set_major = yes		#gotta make sure its a major
 
 		# Industry
 	}
+
+
+	#--------------- SHIP VARIANTS ----------------#
+	
+	# Dreadnoughts
+	create_equipment_variant = {   ## in production line when game begins   # Orion, Monarch, Conqueror, Thunderer: 10 x 13.5" (5 twin, all centerline), 16 x 4"
+		name = "Orion Class"
+		type = ship_gw_hull_heavy_2
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_2
+			fixed_ship_armor_slot = ship_gw_armor_bb_2
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_2
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_2
+			rear_2_custom_slot = ship_gw_heavy_battery_2
+			front_1_custom_slot = ship_gw_heavy_sponsons_2              # fifth turret (mid slots do not take heavy batteries)
+			mid_2_custom_slot = ship_gw_secondaries_1
+		}
+	}
+	create_equipment_variant = {  # latest / fully deployed' dreadnought   # Dreadnought, Bellerophon (3), St. Vincent (3), Neptune, Colossus (2): 10 x 12" (5 twin), 16-20 x 4" (Dreadnought 27 x 12-pdr)
+		name = "Dreadnought / St. Vincent / Colossus Class"
+		type = ship_gw_hull_heavy_1
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_bb_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			rear_2_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+			front_1_custom_slot = ship_gw_heavy_sponsons_1
+		}
+		obsolete = yes
+	}
+
+	# Pre-Dreadnoughts
+	create_equipment_variant = {   # King Edward VII class (8): 4 x 12" (2 twin), 4 x 9.2" (single), 10 x 6", 14 x 12-pdr; Lord Nelson, Agamemnon: 4 x 12", 10 x 9.2", 24 x 12-pdr
+		name = "King Edward / Lord Nelson Class"			# 'technically' a pre-dreadnought, however in size and armor basically a dreadnought
+		type = ship_gw_hull_heavy_1
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_bb_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			rear_2_custom_slot = ship_gw_heavy_secondaries_1            # 9.2" guns
+			mid_1_custom_slot = ship_gw_secondaries_1
+			front_1_custom_slot = ship_gw_heavy_secondaries_1           # 9.2" guns
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Royal Sovereign (8; 4 x 13.5"), Majestic, Canopus, Formidable, London, Duncan, Swiftsure: 4 x 12" (2 twin), 10-12 x 6"
+		# all the pre-dreadnought classes were basically the same with 4 large guns and a ton of 3-6" guns
+		name = "Royal Sovereign / Majestic / London Class"
+		type = ship_gw_predreadnought_hull
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+		obsolete = yes
+	}
+
+	# Battlecruiser
+	create_equipment_variant = {   # Lion, Princess Royal: 8 x 13.5" (4 twin, centerline), 16 x 4"
+		name = "Lion Class"
+		type = ship_gw_hull_heavy_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_2
+			fixed_ship_armor_slot = ship_gw_armor_bc_2                  # 9" battlecruiser armor
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_2
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_2
+			rear_2_custom_slot = ship_gw_heavy_battery_2
+			front_1_custom_slot = ship_gw_heavy_battery_2
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Invincible, Inflexible, Indomitable: 8 x 12" (4 twin, wing turrets in echelon), 16 x 4"
+		name = "Invincible Class"
+		type = ship_gw_hull_heavy_1
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_bc_1                  # 6" battlecruiser armor
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+			front_1_custom_slot = ship_gw_heavy_sponsons_1
+		}
+		obsolete = yes
+	}
+
+
+	
+	# First-Class Cruisers
+	create_equipment_variant = {   # Duke of Edinburgh, Warrior, Minotaur classes: 4-6 x 9.2in, 4-10 x 7.5in
+		name = "Warrior / Minotaur Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			front_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_heavy_secondaries_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+	create_equipment_variant = {   # Cressy, Drake, Devonshire classes: 2 x 9.2in (Devonshire 4 x 7.5in), 6-16 x 6in
+		name = "Cressy / Devonshire Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_torpedo_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+	create_equipment_variant = {   # Monmouth / Kent class: 14 x 6in (4 in twin turrets, 10 casemates)
+		name = "Monmouth / Kent Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+	create_equipment_variant = {   # no belt; Powerful, Edgar, Blake (2 x 9.2in, 10-12 x 6in), Diadem (16 x 6in)
+		name = "Edgar / Diadem Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_torpedo_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+
+	# Small Cruisers
+	create_equipment_variant = {   # 6in light cruisers: Eclipse, Talbot, Highflyer, Challenger, Arrogant, Doris, Apollo, Astraea, Bristol classes
+		name = "Eclipse / Apollo Class Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # scouts, 12-pdr / 4in guns: Forward, Pathfinder, Adventure, Boadicea, Topaze, Pelorus classes
+		name = "Scout Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_quickfire_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_quickfire_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+		obsolete = yes
+	}
+
+
+	# Destroyers
+	create_equipment_variant = {
+		name = "Destroyer"			
+		type = ship_gw_hull_light_1
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_quickfire_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_quickfire_battery_1
+		}
+	}
+	create_equipment_variant = {
+		name = "Early TB Destroyer"			
+		type = ship_gw_hull_coastal_destroyer
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_quickfire_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_quickfire_battery_1
+		}
+		obsolete = yes
+	}
+
+	# Submarines
+	create_equipment_variant = {
+		name = "Coastal Submarine"			
+		type = ship_gw_hull_coastal_sub_1
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = sub_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_sub_1
+			# custom
+			#rear_1_custom_slot = ship_gw_torpedo_sub_1
+			#front_1_custom_slot = ship_gw_sub_deck_gun
+		}
+	}
 }
+
+
+
+
+
+
 
 
 1910.6.1 = {
@@ -349,269 +616,269 @@ set_major = yes		#gotta make sure its a major
 ##################################  SECOND GREAT WAR    ###################################
 ###########################################################################################
 
-1937.1.1 = {
-	set_political_power = 0
-	oob = "ENG_1937"
-	set_stability = 0.75
-	set_war_support = 0.3
-	load_focus_tree = england_2_focus
-
-	set_research_slots = 4 
-
-	diplomatic_relation = { country = BEL  relation = guarantee  active = no }
-	diplomatic_relation = { country = CSA  relation = guarantee  active = no }
-	puppet=SAF
-
-	# Country Leader
-	recruit_character = ENG_oswald_mosley
-	recruit_character = ENG_stanley_baldwin
-	recruit_character = ENG_neville_chamberlain
-	recruit_character = ENG_harry_pollitt
-	recruit_character = ENG_rajani_palme_dutt
-
-	# Active Country Leader
-	recruit_character = ENG_winston_churchill
-	promote_character = ENG_winston_churchill
-
-	# Civil Advisors
-	recruit_character = ENG_ernest_bevin
-	recruit_character = ENG_leslie_hore_belisha
-	recruit_character = ENG_nevile_henderson
-	recruit_character = ENG_mary_sophia_allen
-	recruit_character = ENG_philip_kerr
-	recruit_character = ENG_maxwell_aitken
-
-	# Military
-	recruit_character = ENG_alan_brooke
-	recruit_character = ENG_bernard_montgomery
-	recruit_character = ENG_claude_auchinleck
-	recruit_character = ENG_neil_ritchie
-	recruit_character = ENG_alan_cunningham
-	recruit_character = ENG_william_slim
-	recruit_character = ENG_richard_oconnor
-	recruit_character = ENG_william_platt
-	recruit_character = ENG_george_giffard
-	recruit_character = ENG_harold_alexander
-	recruit_character = ENG_jackie_smyth
-	recruit_character = ENG_thomas_jacomb_hutton
-	recruit_character = ENG_arthur_percival
-	recruit_character = ENG_merton_beckwithsmith
-	recruit_character = ENG_henry_pownall
-	recruit_character = ENG_john_vereker_lord_gort
-	recruit_character = ENG_henry_wilson
-	recruit_character = ENG_william_gott
-	recruit_character = ENG_jock_campbell
-	recruit_character = ENG_oliver_leese
-	recruit_character = ENG_miles_dempsey
-	recruit_character = ENG_brian_horrocks
-	recruit_character = ENG_archibald_wavell
-	recruit_character = ENG_james_fownes_somerville
-	recruit_character = ENG_henry_harwood
-	recruit_character = ENG_andrew_cunningham
-	recruit_character = ENG_bruce_fraser
-	recruit_character = ENG_john_tovey
-	recruit_character = ENG_bernard_rawlings
-	recruit_character = ENG_john_cunningham
-	recruit_character = ENG_charles_forbes
-	recruit_character = ENG_algernon_willis
-	recruit_character = ENG_arthur_power
-	recruit_character = ENG_edmund_ironside
-	recruit_character = ENG_james_somerville
-	recruit_character = ENG_kenneth_anderson
-	recruit_character = ENG_louis_mountbatten
-	recruit_character = ENG_john_vereker
-	recruit_character = ENG_ernle_chatfield
-	recruit_character = ENG_trafford_leigh_mallory
-	recruit_character = ENG_max_horton
-	recruit_character = ENG_hugh_dowding
-	recruit_character = ENG_charles_portal
-	recruit_character = ENG_dudley_pound
-	recruit_character = ENG_sholto_douglas
-	recruit_character = ENG_frederick_bowhill
-	recruit_character = ENG_cyril_newall
-	recruit_character = ENG_edward_ellington
-
-
-	set_politics = {
-	    ruling_party = fascism
-	    last_election = "1930.11.5"
-	    election_frequency = 48
-	    elections_allowed = no
-	}
-	set_popularities = {
-	    democratic = 30
-	    fascism = 45
-	    communism = 15
-	    neutrality = 10
-	}
-
-	set_party_name = { 
-	    ideology = fascism
-	    long_name = ENG_silver_shirts_long
-	    name = ENG_silver_shirts
-	}
-	
-	add_ideas = {
-		low_economic_mobilisation
-		export_focus
-		ENG_wounded_pride
-		#generic_bitter_losers
-		volunteer_only
-	}
-	remove_ideas = {
-		
-		stiff_upper_lip
-		ENG_british_regulars
-		building_dreadnoughts
-	}
-
-
-
-	### TECH ###
-	# full_modernize_tech_effect = yes
-	set_technology = {
-		# Infantry 
-		#infantry_weapons1 = 1
-		ww2_motorised_infantry = 1
-		marines2 = 1
-
-		# Armor
-		basic_light_tank = 1
-
-		# Support
-		tech_engineers2 = 1
-		tech_recon2 = 1
-		tech_military_police = 1
-
-		# Naval
-		early_destroyer = 1
-		basic_destroyer = 1
-		early_light_cruiser = 1
-		early_heavy_cruiser = 1
-		early_battleship = 1
-		ww1_carrier = 1
-		early_carrier = 1
-		early_submarine = 1
-
-		# Aircraft
-		#early_fighter = 1
-		#cv_early_fighter = 1
-		fighter1 = 1
-		ww1_transport_plane = 1
-		#early_bomber = 1
-	}
-
-
-	if = {
-		limit = { not = { has_dlc = "Man the Guns" } }
-		### Variants ###
-		# Submarines #
-		create_equipment_variant = {
-			name = "O/P/R Class"
-			type = submarine_1
-			parent_version = 0
-			upgrades = {
-				ship_reliability_upgrade = 3
-				sub_engine_upgrade = 2
-				sub_stealth_upgrade = 2
-				sub_torpedo_upgrade = 3
-			}
-		}
-		create_equipment_variant = {
-			name = "S Class"
-			type = submarine_1
-			parent_version = 1
-			upgrades = {
-				ship_reliability_upgrade = 2
-				sub_engine_upgrade = 0
-				sub_stealth_upgrade = 2
-				sub_torpedo_upgrade = 3
-			}
-		}
-		# Destroyers #
-		create_equipment_variant = {
-			name = "A/B/C/D Class"
-			type = destroyer_1
-			parent_version = 0
-			upgrades = {
-				ship_torpedo_upgrade = 1
-				destroyer_engine_upgrade = 3
-				ship_ASW_upgrade = 2
-				ship_anti_air_upgrade = 1
-			}
-			obsolete = yes
-		}
-		
-		# Light Cruisers #
-	#	create_equipment_variant = {
-	# 		name = "Emerald Class"
-	# 		type = light_cruiser_1
-	# 		parent_version = 0
-	# 		upgrades = {
-	# 			ship_reliability_upgrade = 3
-	# 			ship_engine_upgrade = 3
-	# 			ship_gun_upgrade = 2
-	# 			ship_anti_air_upgrade = 3
-	# 		}
-	# 		obsolete = yes
-	# 	}
-	# 	create_equipment_variant = {
-	# 		name = "Amphion Class"
-	# 		type = light_cruiser_1
-	# 		parent_version = 1
-	# 		upgrades = {
-	# 			ship_reliability_upgrade = 3
-	# 			ship_engine_upgrade = 3
-	# 			ship_gun_upgrade = 3
-	# 			ship_anti_air_upgrade = 3
-	# 		}
-	# 	}
-
-		# Heavy Cruisers #
-		create_equipment_variant = {
-			name = "County Class"
-			type = heavy_cruiser_1
-			parent_version = 0
-			upgrades = {
-				ship_reliability_upgrade = 2
-				ship_engine_upgrade = 3
-				ship_armor_upgrade = 3
-				ship_gun_upgrade = 3
-			}
-		}
-		# Battlecruisers #
-		create_equipment_variant = {
-			name = "Admiral Class"
-			type = battle_cruiser_1
-			parent_version = 0
-			upgrades = {
-				ship_reliability_upgrade = 3
-				ship_engine_upgrade = 2
-				ship_armor_upgrade = 3
-				ship_gun_upgrade = 2
-			}
-		}
-		# Battleships #
-		create_equipment_variant = {
-			name = "Nelson Class"
-			type = battleship_1
-			parent_version = 0
-			upgrades = {
-				ship_reliability_upgrade = 3
-				ship_engine_upgrade = 2
-				ship_armor_upgrade = 3
-				ship_gun_upgrade = 3
-			}
-		}
-		create_equipment_variant = {
-			name = "Queen Elizabeth Class"
-			type = battleship_1
-			parent_version = 0
-			upgrades = {
-				ship_reliability_upgrade = 1
-				ship_engine_upgrade = 2
-				ship_armor_upgrade = 1
-			}
-		}
-	}
-}
+#1937.1.1 = {
+#	set_political_power = 0
+#	oob = "ENG_1937"
+#	set_stability = 0.75
+#	set_war_support = 0.3
+#	load_focus_tree = england_2_focus
+#
+#	set_research_slots = 4 
+#
+#	diplomatic_relation = { country = BEL  relation = guarantee  active = no }
+#	diplomatic_relation = { country = CSA  relation = guarantee  active = no }
+#	puppet=SAF
+#
+#	# Country Leader
+#	recruit_character = ENG_oswald_mosley
+#	recruit_character = ENG_stanley_baldwin
+#	recruit_character = ENG_neville_chamberlain
+#	recruit_character = ENG_harry_pollitt
+#	recruit_character = ENG_rajani_palme_dutt
+#
+#	# Active Country Leader
+#	recruit_character = ENG_winston_churchill
+#	promote_character = ENG_winston_churchill
+#
+#	# Civil Advisors
+#	recruit_character = ENG_ernest_bevin
+#	recruit_character = ENG_leslie_hore_belisha
+#	recruit_character = ENG_nevile_henderson
+#	recruit_character = ENG_mary_sophia_allen
+#	recruit_character = ENG_philip_kerr
+#	recruit_character = ENG_maxwell_aitken
+#
+#	# Military
+#	recruit_character = ENG_alan_brooke
+#	recruit_character = ENG_bernard_montgomery
+#	recruit_character = ENG_claude_auchinleck
+#	recruit_character = ENG_neil_ritchie
+#	recruit_character = ENG_alan_cunningham
+#	recruit_character = ENG_william_slim
+#	recruit_character = ENG_richard_oconnor
+#	recruit_character = ENG_william_platt
+#	recruit_character = ENG_george_giffard
+#	recruit_character = ENG_harold_alexander
+#	recruit_character = ENG_jackie_smyth
+#	recruit_character = ENG_thomas_jacomb_hutton
+#	recruit_character = ENG_arthur_percival
+#	recruit_character = ENG_merton_beckwithsmith
+#	recruit_character = ENG_henry_pownall
+#	recruit_character = ENG_john_vereker_lord_gort
+#	recruit_character = ENG_henry_wilson
+#	recruit_character = ENG_william_gott
+#	recruit_character = ENG_jock_campbell
+#	recruit_character = ENG_oliver_leese
+#	recruit_character = ENG_miles_dempsey
+#	recruit_character = ENG_brian_horrocks
+#	recruit_character = ENG_archibald_wavell
+#	recruit_character = ENG_james_fownes_somerville
+#	recruit_character = ENG_henry_harwood
+#	recruit_character = ENG_andrew_cunningham
+#	recruit_character = ENG_bruce_fraser
+#	recruit_character = ENG_john_tovey
+#	recruit_character = ENG_bernard_rawlings
+#	recruit_character = ENG_john_cunningham
+#	recruit_character = ENG_charles_forbes
+#	recruit_character = ENG_algernon_willis
+#	recruit_character = ENG_arthur_power
+#	recruit_character = ENG_edmund_ironside
+#	recruit_character = ENG_james_somerville
+#	recruit_character = ENG_kenneth_anderson
+#	recruit_character = ENG_louis_mountbatten
+#	recruit_character = ENG_john_vereker
+#	recruit_character = ENG_ernle_chatfield
+#	recruit_character = ENG_trafford_leigh_mallory
+#	recruit_character = ENG_max_horton
+#	recruit_character = ENG_hugh_dowding
+#	recruit_character = ENG_charles_portal
+#	recruit_character = ENG_dudley_pound
+#	recruit_character = ENG_sholto_douglas
+#	recruit_character = ENG_frederick_bowhill
+#	recruit_character = ENG_cyril_newall
+#	recruit_character = ENG_edward_ellington
+#
+#
+#	set_politics = {
+#	    ruling_party = fascism
+#	    last_election = "1930.11.5"
+#	    election_frequency = 48
+#	    elections_allowed = no
+#	}
+#	set_popularities = {
+#	    democratic = 30
+#	    fascism = 45
+#	    communism = 15
+#	    neutrality = 10
+#	}
+#
+#	set_party_name = { 
+#	    ideology = fascism
+#	    long_name = ENG_silver_shirts_long
+#	    name = ENG_silver_shirts
+#	}
+#	
+#	add_ideas = {
+#		low_economic_mobilisation
+#		export_focus
+#		ENG_wounded_pride
+#		#generic_bitter_losers
+#		volunteer_only
+#	}
+#	remove_ideas = {
+#		
+#		stiff_upper_lip
+#		ENG_british_regulars
+#		building_dreadnoughts
+#	}
+#
+#
+#
+#	### TECH ###
+#	# full_modernize_tech_effect = yes
+#	set_technology = {
+#		# Infantry 
+#		#infantry_weapons1 = 1
+#		ww2_motorised_infantry = 1
+#		marines2 = 1
+#
+#		# Armor
+#		basic_light_tank = 1
+#
+#		# Support
+#		tech_engineers2 = 1
+#		tech_recon2 = 1
+#		tech_military_police = 1
+#
+#		# Naval
+#		early_destroyer = 1
+#		basic_destroyer = 1
+#		early_light_cruiser = 1
+#		early_heavy_cruiser = 1
+#		early_battleship = 1
+#		#ww1_carrier = 1
+#		early_carrier = 1
+#		early_submarine = 1
+#
+#		# Aircraft
+#		#early_fighter = 1
+#		#cv_early_fighter = 1
+#		fighter1 = 1
+#		ww1_transport_plane = 1
+#		#early_bomber = 1
+#	}
+#
+#
+#	if = {
+#		limit = { not = { has_dlc = "Man the Guns" } }
+#		### Variants ###
+#		# Submarines #
+#		create_equipment_variant = {
+#			name = "O/P/R Class"
+#			type = submarine_1
+#			parent_version = 0
+#			upgrades = {
+#				ship_reliability_upgrade = 3
+#				sub_engine_upgrade = 2
+#				sub_stealth_upgrade = 2
+#				sub_torpedo_upgrade = 3
+#			}
+#		}
+#		create_equipment_variant = {
+#			name = "S Class"
+#			type = submarine_1
+#			parent_version = 1
+#			upgrades = {
+#				ship_reliability_upgrade = 2
+#				sub_engine_upgrade = 0
+#				sub_stealth_upgrade = 2
+#				sub_torpedo_upgrade = 3
+#			}
+#		}
+#		# Destroyers #
+#		create_equipment_variant = {
+#			name = "A/B/C/D Class"
+#			type = destroyer_1
+#			parent_version = 0
+#			upgrades = {
+#				ship_torpedo_upgrade = 1
+#				destroyer_engine_upgrade = 3
+#				ship_ASW_upgrade = 2
+#				ship_anti_air_upgrade = 1
+#			}
+#			obsolete = yes
+#		}
+#		
+#		# Light Cruisers #
+#	#	create_equipment_variant = {
+#	# 		name = "Emerald Class"
+#	# 		type = light_cruiser_1
+#	# 		parent_version = 0
+#	# 		upgrades = {
+#	# 			ship_reliability_upgrade = 3
+#	# 			ship_engine_upgrade = 3
+#	# 			ship_gun_upgrade = 2
+#	# 			ship_anti_air_upgrade = 3
+#	# 		}
+#	# 		obsolete = yes
+#	# 	}
+#	# 	create_equipment_variant = {
+#	# 		name = "Amphion Class"
+#	# 		type = light_cruiser_1
+#	# 		parent_version = 1
+#	# 		upgrades = {
+#	# 			ship_reliability_upgrade = 3
+#	# 			ship_engine_upgrade = 3
+#	# 			ship_gun_upgrade = 3
+#	# 			ship_anti_air_upgrade = 3
+#	# 		}
+#	# 	}
+#
+#		# Heavy Cruisers #
+#		create_equipment_variant = {
+#			name = "County Class"
+#			type = heavy_cruiser_1
+#			parent_version = 0
+#			upgrades = {
+#				ship_reliability_upgrade = 2
+#				ship_engine_upgrade = 3
+#				ship_armor_upgrade = 3
+#				ship_gun_upgrade = 3
+#			}
+#		}
+#		# Battlecruisers #
+#		create_equipment_variant = {
+#			name = "Admiral Class"
+#			type = battle_cruiser_1
+#			parent_version = 0
+#			upgrades = {
+#				ship_reliability_upgrade = 3
+#				ship_engine_upgrade = 2
+#				ship_armor_upgrade = 3
+#				ship_gun_upgrade = 2
+#			}
+#		}
+#		# Battleships #
+#		create_equipment_variant = {
+#			name = "Nelson Class"
+#			type = battleship_1
+#			parent_version = 0
+#			upgrades = {
+#				ship_reliability_upgrade = 3
+#				ship_engine_upgrade = 2
+#				ship_armor_upgrade = 3
+#				ship_gun_upgrade = 3
+#			}
+#		}
+#		create_equipment_variant = {
+#			name = "Queen Elizabeth Class"
+#			type = battleship_1
+#			parent_version = 0
+#			upgrades = {
+#				ship_reliability_upgrade = 1
+#				ship_engine_upgrade = 2
+#				ship_armor_upgrade = 1
+#			}
+#		}
+#	}
+#}

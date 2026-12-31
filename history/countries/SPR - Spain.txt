@@ -31,6 +31,7 @@ create_navy_leader={  name = "Rodriguez Alvaro" id=86051 portrait_path="gfx/lead
 
 1910.1.1 = {
 	oob = "SPR_1910"
+	set_naval_oob = "SPR_1910_naval_mtg"
 
 	#-------------------------------------------------------
 	#							NF
@@ -79,12 +80,17 @@ create_navy_leader={  name = "Rodriguez Alvaro" id=86051 portrait_path="gfx/lead
 
 		# Naval
 		ww1_destroyer1 = 1
-		ww1_light_cruiser1 = 1
-		ww1_heavy_cruiser1 = 1
+		ww1_smoke_generator = 1
+		ww1_cruiser1 = 1
 		ww1_battleship1 = 1
-		ww1_submarine1 = 1
-		ww1_transport = 1
+		ww1_ship_armor1 = 1
 
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_basic_fire_targetting = 1
+		ww1_transport = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		chemical_research = 1
@@ -94,12 +100,112 @@ create_navy_leader={  name = "Rodriguez Alvaro" id=86051 portrait_path="gfx/lead
 	}
 
 
-	# create_equipment_variant={ name="Cataluna Class" type=heavy_cruiser_1900 parent_version = 0 obsolete=no upgrades={ ship_gun_upgrade=0 ship_armor_upgrade=5 ship_engine_upgrade=2 ship_reliability_upgrade=5           } }
-	# create_equipment_variant={ name="Alfonso XII Class" type=light_cruiser_1890 parent_version = 0 obsolete=yes upgrades={ ship_gun_upgrade=5  ship_engine_upgrade=1 ship_reliability_upgrade=5 ship_anti_air_upgrade=0          } }
-	# create_equipment_variant={ name="Reina Regente Class" type=light_cruiser_1890 parent_version = 1 obsolete=yes upgrades={ ship_gun_upgrade=5  ship_engine_upgrade=5 ship_reliability_upgrade=5 ship_anti_air_upgrade=0          } }
-	# create_equipment_variant={ name="Rio De La Plata Class" type=light_cruiser_1890 parent_version = 2 obsolete=yes upgrades={ ship_gun_upgrade=1  ship_engine_upgrade=5 ship_reliability_upgrade=5 ship_anti_air_upgrade=0          } }
-	#create_equipment_variant={ name="Reina Regente II Class" type=light_cruiser_1900 parent_version = 0 obsolete=no upgrades={ ship_gun_upgrade=5  ship_engine_upgrade=1 ship_reliability_upgrade=5 ship_anti_air_upgrade=0          } }
+	#--------------- SHIP VARIANTS ----------------#
 
+	# Pre-Dreadnought
+	create_equipment_variant = {   # Pelayo: 2 x 12.6" (320 mm) + 2 x 11" (280 mm), 9 x 5.5" (140 mm) = one secondaries slot, 3 tubes dropped, ~16 kn
+		name = "Pelayo Class"
+		type = ship_gw_predreadnought_hull
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+		}
+		obsolete = yes
+	}
+
+	# Dreadnought (production line)
+	create_equipment_variant = {   # Espana (production line, commissioned Oct 1913): 8 x 12" (305 mm) (4 twin, wings in echelon), 20 x 4" (102 mm), 8" belt, no tubes, ~19.5 kn
+		name = "Espana Class"
+		type = ship_gw_hull_heavy_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1         # 20 x 4" = two slots (fixed + mid_1)
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+			front_1_custom_slot = ship_gw_heavy_sponsons_1              # wing turrets
+		}
+	}
+
+	# Armored Cruisers
+	create_equipment_variant = {   # Emperador Carlos V: 2 x 11" (280 mm) (2 single), 8 x 5.5" (140 mm), 6 tubes = one module, ~20 kn
+		name = "Carlos V Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1           # NOTE: heavy battery only fits the fixed slot on this hull
+			# custom
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+	create_equipment_variant = {   # Princesa de Asturias, Cataluna: 2 x 9.4" (240 mm) (2 single), 8 x 5.5" (140 mm), 5 tubes = one module, ~20 kn
+		name = "Princesa de Asturias Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+
+	# Protected Cruisers
+	create_equipment_variant = {   # Reina Regente (1908): 5,287 t, 10 x 5.9" (150 mm) (2 twin + 6 casemate), 3 tubes, ~20 kn
+		name = "Reina Regente Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+
+	# Small Cruisers
+	create_equipment_variant = {   # Rio de la Plata: 1,950 t, 2 x 5.5" (140 mm) + 4 x 3.9" (100 mm), 2 tubes, ~20 kn; Extremadura (2,180 t, 8 x 4" (101 mm), same speed) rolled in
+		name = "Rio de la Plata Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+
+	# Destroyers
+	create_equipment_variant = {   # Audaz, Osado, Proserpina: 400-457 t, 30 kn, 2 x 3" (75 mm) + 2 x 57 mm, 2 tubes; Terror (Furor class, 1896, 28 kn) rolled in
+		name = "Audaz Class Early Destroyer"
+		type = ship_gw_hull_coastal_destroyer
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+		obsolete = yes
+	}
 }
 
 ###########################################################################################
@@ -107,349 +213,349 @@ create_navy_leader={  name = "Rodriguez Alvaro" id=86051 portrait_path="gfx/lead
 ###########################################################################################
 
 
-1937.1.1 = {
-	set_political_power = 0
-
-	oob = "SPR_1937"		
-	load_focus_tree = "generic_2_focus"
-
-	set_war_support = 0.15
-	set_stability = 0.6
-	set_convoys = 15
-	set_research_slots = 3  #1936 increase
-
-	remove_ideas = {
-		neutrality_idea
-		
-	}
-
-	set_politics = {
-		ruling_party = neutrality
-		last_election = "1934.3.26"
-		election_frequency = 60
-		elections_allowed = no
-	}
-	set_popularities = {
-		democratic = 16
-		neutrality = 40
-		communism = 12
-		fascism = 32
-	}
-
-	create_country_leader = {
-		name = "Francisco Franco"
-		desc = "POLITICS_FRANCISCO_FRANCO_DESC"
-		picture = "GFX_portrait_spain_francisco_franco"
-		expire = "1965.1.1"
-		ideology = fascism_ideology
-		traits = {
-
-		}
-	}
-	create_country_leader = {
-		name = "Niceto Alcalá-Zamora"
-		desc = "POLITICS_NICETO_ALCALA_ZAMORA_DESC"
-		picture = "GFX_portrait_SPR_niceto_alcala_zamora"
-		expire = "1965.1.1"
-		ideology = conservatism
-		traits = {
-
-		}
-	}
-	create_country_leader = {
-		name = "José Díaz"
-		desc = "POLITICS_JOSE_DIAZ_DESC"
-		picture = "portrait_spr_jose_diaz.dds"
-		expire = "1965.1.1"
-		ideology = stalinism
-		traits = {
-
-		}
-	}
-	create_country_leader = {
-		name = "Alejandro Lerroux"
-		#id = 1100
-		desc = "POLITICS_ALEJANDRO_LERROUX_DESC"
-		picture = "gfx/leaders/Europe/Portrait_Europe_Generic_land_5.dds"
-		expire = "1965.1.1"
-		ideology = centrism
-		traits = {
-			#
-		}
-	}
-
-	create_country_leader = {
-		name = "Niceto Alcalá-Zamora"
-		desc = "POLITICS_NICETO_ALCALA_ZAMORA_DESC"
-		picture = "GFX_portrait_SPR_niceto_alcala_zamora"
-		expire = "1965.1.1"
-		ideology = conservatism
-		traits = {
-
-		}
-	}
-	create_country_leader = {
-		name = "José Díaz"
-		desc = "POLITICS_JOSE_DIAZ_DESC"
-		picture = "portrait_spr_jose_diaz.dds"
-		expire = "1965.1.1"
-		ideology = stalinism
-		traits = {
-
-		}
-	}
-	create_country_leader = {
-		name = "Alejandro Lerroux"
-		#id = 1100
-		desc = "POLITICS_ALEJANDRO_LERROUX_DESC"
-		picture = "gfx/leaders/Europe/Portrait_Europe_Generic_land_5.dds"
-		expire = "1965.1.1"
-		ideology = centrism
-		traits = {
-			#
-		}
-	}
-	create_country_leader={ 
-		name = "Alfonso XIII" 
-		desc=SPR_alfonso_xiii_DESC 
-		picture="gfx/portraits/SPR/country_leaders/SPR_alfonso_xiii.dds" 
-		expire="1935.1.1" 
-		ideology=monarchy
-		traits={  } 
-	}
-
-
-	### TECH ###
-	# full_modernize_tech_effect = yes
-	set_technology = {
-		# Support
-		tech_support = 1
-		tech_engineers = 1
-		tech_recon = 1
-		tech_engineers2 = 1
-		tech_recon2 = 1
-		tech_military_police = 1
-
-		# Naval
-		early_destroyer = 1
-		early_light_cruiser = 1
-		early_heavy_cruiser = 1
-		early_battleship = 1
-		ww1_carrier = 1
-
-		# Aircraft
-		#early_fighter = 1
-		ww1_transport_plane = 1
-	}
-
-
-	### VARIANTS ###
-	# 1936 Start #
-	if = {
-		limit = { not = { has_dlc = "Man the Guns" } }
-		### Ship Variants ###
-		create_equipment_variant = {
-			name = "C Class"
-			type = submarine_1
-			upgrades = {
-				ship_reliability_upgrade = 1
-				sub_engine_upgrade = 1
-				sub_stealth_upgrade = 1
-				sub_torpedo_upgrade = 1
-			}
-		}
-		create_equipment_variant = {
-			name = "Príncipe Alfonso Class"
-			type = light_cruiser_1
-			upgrades = {
-				ship_reliability_upgrade = 1
-				ship_engine_upgrade = 1
-				ship_gun_upgrade = 1
-				ship_anti_air_upgrade = 1
-			}
-		}
-	}
-
-
-	create_field_marshal = {
-		name = "José Asensio Torrado"
-		#id = 1101
-		portrait_path = "gfx/leaders/Europe/Portrait_Europe_Generic_land_2.dds"
-		traits = { organisational_leader defensive_doctrine }
-		skill = 2
-	    attack_skill = 1
-	    defense_skill = 3
-	    planning_skill = 2
-	    logistics_skill = 1
-	}
-	create_corps_commander = {
-		name = "Vicente Rojo Lluch"
-		id = 1102
-		gfx = "GFX_portrait_SPR_vicente_rojo_lluch"
-		traits = { brilliant_strategist }
-		skill = 3
-		attack_skill = 3
-		defense_skill = 2
-		planning_skill = 2
-		logistics_skill = 3
-	}
-	
-	create_corps_commander = {
-		name = "José Miaja"
-		id = 1103
-		gfx = "GFX_portrait_SPR_jose_miaja"
-		traits = { infantry_leader }
-		skill = 2
-		attack_skill = 2
-		defense_skill = 2
-		planning_skill = 2
-		logistics_skill = 1
-	}
-
-	
-	# Republican leaders - Independent Communist
-	
-	create_corps_commander = {
-		name = "János Gálicz"
-		id = 1107
-		gfx = "GFX_portrait_SPR_janos_galicz"
-		traits = { trait_reckless }
-		skill = 1
-	    attack_skill = 1
-	    defense_skill = 1
-	    planning_skill = 1
-	    logistics_skill = 1
-	}
-
-
-	# Republican leaders - Monarchists
-	
-	create_corps_commander = {
-		name = "José Enrique Varela"
-		id = 1114
-		gfx = "GFX_portrait_SPA_jose_enrique_varela"
-		traits = { organizer infantry_leader  }
-		skill = 3
-	    attack_skill = 3
-	    defense_skill = 2
-	    planning_skill = 3
-	    logistics_skill = 2
-	}
-	
-	create_corps_commander = {
-		name = "Miguel Cabanellas"
-		id = 1115
-		gfx = "GFX_portrait_SPA_miguel_cabanellas"
-		traits = { cavalry_officer old_guard  }
-		skill = 3
-	    attack_skill = 2
-	    defense_skill = 2
-	    planning_skill = 3
-	    logistics_skill = 3
-	}
-	
-	create_corps_commander = {
-		name = "José Millán Astray"
-		id = 1116
-		gfx = "GFX_portrait_SPA_jose_millan_astray"
-		traits = { war_hero trait_reckless  }
-		skill = 3
-	    attack_skill = 3
-	    defense_skill = 3
-	    planning_skill = 2
-	    logistics_skill = 2
-	}
-
-	# Naval Leaders - Republicans
-
-	create_navy_leader = {
-		name = "Miguel Buiza Fernández-Palacios"
-		id = 1117
-		gfx = "GFX_portrait_SPR_miguel_buiza_fernandez_palacios"
-		traits = { craven }
-		skill = 1
-		attack_skill = 1
-		defense_skill = 1
-		maneuvering_skill = 1
-		coordination_skill = 1
-	}
-
-
-
-
-	# Nationalists leaders - Francoists
-	
-	create_field_marshal = {
-		name = "Francisco Franco"
-		id = 1108
-		gfx = "GFX_portrait_spain_francisco_franco"
-		traits = { organisational_leader logistics_wizard expert_delegator  }
-		skill = 3
-	    attack_skill = 3
-	    defense_skill = 2
-	    planning_skill = 3
-	    logistics_skill = 2
-	}
-	
-	create_corps_commander = {
-		name = "Mohamed Meziane"
-		id = 1109
-		gfx = "GFX_portrait_SPA_mohamed_meziane"
-		traits = { harsh_leader career_officer   }
-		skill = 4
-	    attack_skill = 5
-	    defense_skill = 2
-	    planning_skill = 3
-	    logistics_skill = 3
-	}
-	
-	create_corps_commander = { # Could fit for all 3 factions
-		name = "Gonzalo Queipo de Llano"
-		id = 1110
-		gfx = "GFX_portrait_SPA_gonzalo_queipo_de_llano"
-		traits = { infantry_officer   }
-		skill = 3
-	    attack_skill = 3
-	    defense_skill = 3
-	    planning_skill = 2
-	    logistics_skill = 2
-	}
-	
-	# Nationalists leaders - Fascists
-	
-	create_field_marshal = {
-		name = "Emilio Mola"
-		id = 1111
-		gfx = "GFX_portrait_SPA_emilio_mola"
-		traits = { organisational_leader trait_cautious thorough_planner   }
-		skill = 3
-	    attack_skill = 2
-	    defense_skill = 2
-	    planning_skill = 4
-	    logistics_skill = 2
-	}
-	
-	create_corps_commander = {
-		name = "Juan Yagüe"
-		id = 1112
-		gfx = "GFX_portrait_SPA_juan_yague"
-		traits = { brilliant_strategist trait_reckless   }
-		skill = 3
-	    attack_skill = 4
-	    defense_skill = 2
-	    planning_skill = 2
-	    logistics_skill = 2
-	}
-	
-	create_corps_commander = {
-		name = "Agustín Muñoz Grandes"
-		id = 1113
-		gfx = "GFX_portrait_SPA_augustin_muynoz_grandes"
-		traits = { infantry_officer   }
-		skill = 3
-	    attack_skill = 2
-	    defense_skill = 3
-	    planning_skill = 3
-	    logistics_skill = 2
-	}
-}	
+#1937.1.1 = {
+#	set_political_power = 0
+#
+#	oob = "SPR_1937"		
+#	load_focus_tree = "generic_2_focus"
+#
+#	set_war_support = 0.15
+#	set_stability = 0.6
+#	set_convoys = 15
+#	set_research_slots = 3  #1936 increase
+#
+#	remove_ideas = {
+#		neutrality_idea
+#		
+#	}
+#
+#	set_politics = {
+#		ruling_party = neutrality
+#		last_election = "1934.3.26"
+#		election_frequency = 60
+#		elections_allowed = no
+#	}
+#	set_popularities = {
+#		democratic = 16
+#		neutrality = 40
+#		communism = 12
+#		fascism = 32
+#	}
+#
+#	create_country_leader = {
+#		name = "Francisco Franco"
+#		desc = "POLITICS_FRANCISCO_FRANCO_DESC"
+#		picture = "GFX_portrait_spain_francisco_franco"
+#		expire = "1965.1.1"
+#		ideology = fascism_ideology
+#		traits = {
+#
+#		}
+#	}
+#	create_country_leader = {
+#		name = "Niceto Alcalá-Zamora"
+#		desc = "POLITICS_NICETO_ALCALA_ZAMORA_DESC"
+#		picture = "GFX_portrait_SPR_niceto_alcala_zamora"
+#		expire = "1965.1.1"
+#		ideology = conservatism
+#		traits = {
+#
+#		}
+#	}
+#	create_country_leader = {
+#		name = "José Díaz"
+#		desc = "POLITICS_JOSE_DIAZ_DESC"
+#		picture = "portrait_spr_jose_diaz.dds"
+#		expire = "1965.1.1"
+#		ideology = stalinism
+#		traits = {
+#
+#		}
+#	}
+#	create_country_leader = {
+#		name = "Alejandro Lerroux"
+#		#id = 1100
+#		desc = "POLITICS_ALEJANDRO_LERROUX_DESC"
+#		picture = "gfx/leaders/Europe/Portrait_Europe_Generic_land_5.dds"
+#		expire = "1965.1.1"
+#		ideology = centrism
+#		traits = {
+#			#
+#		}
+#	}
+#
+#	create_country_leader = {
+#		name = "Niceto Alcalá-Zamora"
+#		desc = "POLITICS_NICETO_ALCALA_ZAMORA_DESC"
+#		picture = "GFX_portrait_SPR_niceto_alcala_zamora"
+#		expire = "1965.1.1"
+#		ideology = conservatism
+#		traits = {
+#
+#		}
+#	}
+#	create_country_leader = {
+#		name = "José Díaz"
+#		desc = "POLITICS_JOSE_DIAZ_DESC"
+#		picture = "portrait_spr_jose_diaz.dds"
+#		expire = "1965.1.1"
+#		ideology = stalinism
+#		traits = {
+#
+#		}
+#	}
+#	create_country_leader = {
+#		name = "Alejandro Lerroux"
+#		#id = 1100
+#		desc = "POLITICS_ALEJANDRO_LERROUX_DESC"
+#		picture = "gfx/leaders/Europe/Portrait_Europe_Generic_land_5.dds"
+#		expire = "1965.1.1"
+#		ideology = centrism
+#		traits = {
+#			#
+#		}
+#	}
+#	create_country_leader={ 
+#		name = "Alfonso XIII" 
+#		desc=SPR_alfonso_xiii_DESC 
+#		picture="gfx/portraits/SPR/country_leaders/SPR_alfonso_xiii.dds" 
+#		expire="1935.1.1" 
+#		ideology=monarchy
+#		traits={  } 
+#	}
+#
+#
+#	### TECH ###
+#	# full_modernize_tech_effect = yes
+#	set_technology = {
+#		# Support
+#		tech_support = 1
+#		tech_engineers = 1
+#		tech_recon = 1
+#		tech_engineers2 = 1
+#		tech_recon2 = 1
+#		tech_military_police = 1
+#
+#		# Naval
+#		early_destroyer = 1
+#		early_light_cruiser = 1
+#		early_heavy_cruiser = 1
+#		early_battleship = 1
+#		#ww1_carrier = 1
+#
+#		# Aircraft
+#		#early_fighter = 1
+#		ww1_transport_plane = 1
+#	}
+#
+#
+#	### VARIANTS ###
+#	# 1936 Start #
+#	if = {
+#		limit = { not = { has_dlc = "Man the Guns" } }
+#		### Ship Variants ###
+#		create_equipment_variant = {
+#			name = "C Class"
+#			type = submarine_1
+#			upgrades = {
+#				ship_reliability_upgrade = 1
+#				sub_engine_upgrade = 1
+#				sub_stealth_upgrade = 1
+#				sub_torpedo_upgrade = 1
+#			}
+#		}
+#		create_equipment_variant = {
+#			name = "Príncipe Alfonso Class"
+#			type = light_cruiser_1
+#			upgrades = {
+#				ship_reliability_upgrade = 1
+#				ship_engine_upgrade = 1
+#				ship_gun_upgrade = 1
+#				ship_anti_air_upgrade = 1
+#			}
+#		}
+#	}
+#
+#
+#	create_field_marshal = {
+#		name = "José Asensio Torrado"
+#		#id = 1101
+#		portrait_path = "gfx/leaders/Europe/Portrait_Europe_Generic_land_2.dds"
+#		traits = { organisational_leader defensive_doctrine }
+#		skill = 2
+#	    attack_skill = 1
+#	    defense_skill = 3
+#	    planning_skill = 2
+#	    logistics_skill = 1
+#	}
+#	create_corps_commander = {
+#		name = "Vicente Rojo Lluch"
+#		id = 1102
+#		gfx = "GFX_portrait_SPR_vicente_rojo_lluch"
+#		traits = { brilliant_strategist }
+#		skill = 3
+#		attack_skill = 3
+#		defense_skill = 2
+#		planning_skill = 2
+#		logistics_skill = 3
+#	}
+#	
+#	create_corps_commander = {
+#		name = "José Miaja"
+#		id = 1103
+#		gfx = "GFX_portrait_SPR_jose_miaja"
+#		traits = { infantry_leader }
+#		skill = 2
+#		attack_skill = 2
+#		defense_skill = 2
+#		planning_skill = 2
+#		logistics_skill = 1
+#	}
+#
+#	
+#	# Republican leaders - Independent Communist
+#	
+#	create_corps_commander = {
+#		name = "János Gálicz"
+#		id = 1107
+#		gfx = "GFX_portrait_SPR_janos_galicz"
+#		traits = { trait_reckless }
+#		skill = 1
+#	    attack_skill = 1
+#	    defense_skill = 1
+#	    planning_skill = 1
+#	    logistics_skill = 1
+#	}
+#
+#
+#	# Republican leaders - Monarchists
+#	
+#	create_corps_commander = {
+#		name = "José Enrique Varela"
+#		id = 1114
+#		gfx = "GFX_portrait_SPA_jose_enrique_varela"
+#		traits = { organizer infantry_leader  }
+#		skill = 3
+#	    attack_skill = 3
+#	    defense_skill = 2
+#	    planning_skill = 3
+#	    logistics_skill = 2
+#	}
+#	
+#	create_corps_commander = {
+#		name = "Miguel Cabanellas"
+#		id = 1115
+#		gfx = "GFX_portrait_SPA_miguel_cabanellas"
+#		traits = { cavalry_officer old_guard  }
+#		skill = 3
+#	    attack_skill = 2
+#	    defense_skill = 2
+#	    planning_skill = 3
+#	    logistics_skill = 3
+#	}
+#	
+#	create_corps_commander = {
+#		name = "José Millán Astray"
+#		id = 1116
+#		gfx = "GFX_portrait_SPA_jose_millan_astray"
+#		traits = { war_hero trait_reckless  }
+#		skill = 3
+#	    attack_skill = 3
+#	    defense_skill = 3
+#	    planning_skill = 2
+#	    logistics_skill = 2
+#	}
+#
+#	# Naval Leaders - Republicans
+#
+#	create_navy_leader = {
+#		name = "Miguel Buiza Fernández-Palacios"
+#		id = 1117
+#		gfx = "GFX_portrait_SPR_miguel_buiza_fernandez_palacios"
+#		traits = { craven }
+#		skill = 1
+#		attack_skill = 1
+#		defense_skill = 1
+#		maneuvering_skill = 1
+#		coordination_skill = 1
+#	}
+#
+#
+#
+#
+#	# Nationalists leaders - Francoists
+#	
+#	create_field_marshal = {
+#		name = "Francisco Franco"
+#		id = 1108
+#		gfx = "GFX_portrait_spain_francisco_franco"
+#		traits = { organisational_leader logistics_wizard expert_delegator  }
+#		skill = 3
+#	    attack_skill = 3
+#	    defense_skill = 2
+#	    planning_skill = 3
+#	    logistics_skill = 2
+#	}
+#	
+#	create_corps_commander = {
+#		name = "Mohamed Meziane"
+#		id = 1109
+#		gfx = "GFX_portrait_SPA_mohamed_meziane"
+#		traits = { harsh_leader career_officer   }
+#		skill = 4
+#	    attack_skill = 5
+#	    defense_skill = 2
+#	    planning_skill = 3
+#	    logistics_skill = 3
+#	}
+#	
+#	create_corps_commander = { # Could fit for all 3 factions
+#		name = "Gonzalo Queipo de Llano"
+#		id = 1110
+#		gfx = "GFX_portrait_SPA_gonzalo_queipo_de_llano"
+#		traits = { infantry_officer   }
+#		skill = 3
+#	    attack_skill = 3
+#	    defense_skill = 3
+#	    planning_skill = 2
+#	    logistics_skill = 2
+#	}
+#	
+#	# Nationalists leaders - Fascists
+#	
+#	create_field_marshal = {
+#		name = "Emilio Mola"
+#		id = 1111
+#		gfx = "GFX_portrait_SPA_emilio_mola"
+#		traits = { organisational_leader trait_cautious thorough_planner   }
+#		skill = 3
+#	    attack_skill = 2
+#	    defense_skill = 2
+#	    planning_skill = 4
+#	    logistics_skill = 2
+#	}
+#	
+#	create_corps_commander = {
+#		name = "Juan Yagüe"
+#		id = 1112
+#		gfx = "GFX_portrait_SPA_juan_yague"
+#		traits = { brilliant_strategist trait_reckless   }
+#		skill = 3
+#	    attack_skill = 4
+#	    defense_skill = 2
+#	    planning_skill = 2
+#	    logistics_skill = 2
+#	}
+#	
+#	create_corps_commander = {
+#		name = "Agustín Muñoz Grandes"
+#		id = 1113
+#		gfx = "GFX_portrait_SPA_augustin_muynoz_grandes"
+#		traits = { infantry_officer   }
+#		skill = 3
+#	    attack_skill = 2
+#	    defense_skill = 3
+#	    planning_skill = 3
+#	    logistics_skill = 2
+#	}
+#}	

@@ -14,7 +14,8 @@ set_major = yes		#gotta make sure its a major
 
 1910.1.1 = {
 	oob = "GER_1910"
-	load_focus_tree = germany_focus
+	set_naval_oob = "GER_1910_naval_mtg"
+	#load_focus_tree = germany_focus
 
 	# National Morale
 	set_variable = { 
@@ -170,13 +171,23 @@ set_major = yes		#gotta make sure its a major
 
 		# Naval
 		ww1_destroyer1 = 1
-		ww1_light_cruiser1 = 1
-		ww1_heavy_cruiser1 = 1
+		ww1_smoke_generator = 1
+		ww1_cruiser1 = 1
 		ww1_battleship1 = 1
-		ww1_battleship2 = 1
-		ww1_battlecruiser0 = 1
+		ww1_battleship2 = 1   # superdreadnought tech
 		ww1_submarine1 = 1
+		ww1_ship_armor1 = 1
+		ww1_ship_armor2 = 1
+		ww1_ship_armor3 = 1		 # superdreadnought tech
+
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_heavy_battery_basic = 1   # superdreadnought tech
+		ww1_torpedo_tech_1 = 1
+		ww1_basic_fire_targetting = 1
+		ww1_basic_damage_control = 1
 		ww1_transport = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		chemical_research = 1
@@ -184,124 +195,263 @@ set_major = yes		#gotta make sure its a major
 
 		# Industry
 	}
-}
 
 
-1911.7.29 = {
-	if = {
-		limit = { has_start_date < 1937.1.1 }
-		add_named_threat = {
-		    threat = 6.5
-		    name = "Agadir Crisis"
+	#--------------- SHIP VARIANTS ----------------#
+
+	## for germany, lvl1 heavy guns = 11", lvl2 = 12"
+	
+	# Dreadnoughts
+	create_equipment_variant = {   ## improved dreadnought, in production line when game begins   # Helgoland, Ostfriesland, Thuringen, Oldenburg: 12 x 30.5 cm (12") (6 twin), 14 x 15 cm
+		name = "Helgoland Class"
+		type = ship_gw_hull_heavy_2
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_bb_2
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_2
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_2
+			rear_2_custom_slot = ship_gw_heavy_sponsons_2
+			mid_2_custom_slot = ship_gw_secondaries_1
+			front_1_custom_slot = ship_gw_heavy_sponsons_2
+		}
+	}
+	create_equipment_variant = {  # Nassau, Westfalen, Rheinland, Posen: 12 x 28 cm (11") (6 twin), 12 x 15 cm
+		name = "Nassau Class"
+		type = ship_gw_hull_heavy_1
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_bb_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			rear_2_custom_slot = ship_gw_heavy_sponsons_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+			front_1_custom_slot = ship_gw_heavy_sponsons_1
+		}
+		obsolete = yes
+	}
+
+	# Pre-Dreadnoughts
+	create_equipment_variant = {   # Braunschweig (5), Deutschland (5): 4 x 28 cm (11") (2 twin), 14 x 17 cm (6.7")
+		name = "Braunschweig / Deutschland Class"
+		type = ship_gw_predreadnought_hull
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Kaiser Friedrich III (5), Wittelsbach (5): 4 x 24 cm (9.4") (2 twin), 18 x 15 cm (5.9")
+		name = "Kaiser Friedrich III / Wittelsbach Class"
+		type = ship_gw_predreadnought_hull
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Brandenburg (4): 6 x 28 cm (11") (3 twin: fore, aft, amidships), 6 x 10.5 cm + 8 x 8.8 cm
+		name = "Brandenburg Class"
+		type = ship_gw_predreadnought_hull
+		#name_group = ENG_SS_HISTORICAL
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			front_1_custom_slot = ship_gw_heavy_battery_1               # amidships turret (mid slots do not take heavy batteries)
+		}
+		obsolete = yes
+	}
+
+	# Battlecruiser
+	create_equipment_variant = {   # Von der Tann: 8 x 28 cm (11") (4 twin); Moltke, Goeben, Seydlitz: 10 x 28 cm (5 twin); 10-12 x 15 cm
+		name = "Von der Tann / Moltke Class"
+		type = ship_gw_hull_heavy_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_bc_2                  # 9" battlecruiser armor
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			rear_2_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+			front_1_custom_slot = ship_gw_heavy_sponsons_1
+		}
+		obsolete = yes
+	}
+
+	# Coastal Defense Cruiser
+	create_equipment_variant = {   # Siegfried (6) and Odin (2) classes: 3 x 9.4" (240 mm), 8-10 x 3.5" (88 mm), 3-4 tubes, 14.5-15 kn
+		name = "Siegfried / Odin Class"
+		type = ship_gw_hull_coastal_defense_ship_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_torpedo_1
+			mid_2_custom_slot = ship_gw_torpedo_1   # second torpedo module for the 3-4 tubes
+		}
+	}
+
+
+	# First-Class Cruisers
+	create_equipment_variant = {   # Fürst Bismarck, Prinz Heinrich, Prinz Adalbert (2), Roon (2): 2-4 big guns, 10-12 x 15 cm
+		name = "Fürst Bismarck / Roon Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+	create_equipment_variant = {   # Scharnhorst, Gneisenau: 8 x 21 cm (2 twin turrets + 4 casemate singles), 6 x 15 cm
+		name = "Scharnhorst Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_heavy_secondaries_1   # 4 x 21 cm casemate singles
+		}
+	}
+	create_equipment_variant = {   # Blücher: 12 x 21 cm in six twin turrets, 8 x 8.8 cm
+		name = "Blücher Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1   # 8 x 8.8 cm
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_heavy_secondaries_1   # 8 x 21 cm wing turrets
+			mid_2_custom_slot = ship_gw_heavy_secondaries_1
+		}
+	}
+	create_equipment_variant = {   # Victoria Louise (5) + Kaiserin Augusta: 2 x 21 cm, 8 x 15 cm
+		name = "Victoria Louise Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+		}
+	}
+
+	# Small Cruisers
+	create_equipment_variant = {   # Gazelle (10), Bremen (7), Königsberg (4), Gefion: 10 x 10.5 cm, 21-23 kn
+		name = "Gazelle / Königsberg Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_quickfire_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_quickfire_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # Dresden, Emden, Kolberg class (Mainz + Kolberg, Augsburg, Cöln): 10-12 x 10.5 cm, 24-27 kn
+		name = "Dresden / Kolberg Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_quickfire_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_quickfire_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+		obsolete = yes
+	}
+
+
+	# Destroyers (large torpedo boats)
+	create_equipment_variant = {   # S138 class: 1907-1911, 30 kn, 3 x 45 cm tubes
+		name = "S138 Class Large Torpedo Boat"
+		type = ship_gw_hull_light_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_quickfire_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_quickfire_battery_1
+		}
+	}
+	create_equipment_variant = {   # S90 class (48): 1899-1907, ~26.5 kn, 3 x 45 cm tubes
+		name = "S90 Class Large Torpedo Boat"
+		type = ship_gw_hull_coastal_destroyer
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_quickfire_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_quickfire_battery_1
+		}
+		obsolete = yes
+	}
+
+	# Submarines
+	create_equipment_variant = {   # U-2 to U-9: 340-640 t, 4 x 45/50 cm tubes (2 bow, 2 stern), petrol engines
+		name = "U-2 / U-9 Class Submarine"
+		type = ship_gw_hull_coastal_sub_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = sub_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_sub_1
+			# custom
+			rear_1_custom_slot = ship_gw_torpedo_sub_1     # stern tubes
 		}
 	}
 }
-
-
-# 1914.1.1 = {
-# 	add_political_power = 1200
-# 	set_fuel_ratio = 0.88
-# 	oob = "GER_1914"
-
-
-# 	#-------------------------------------------------------
-# 	#							NF
-# 	#-------------------------------------------------------
-# 	if = { limit = { has_start_date < 1937.1.1 }
-# 		#Army
-# 		complete_national_focus = GER_ww1_army_effort
-
-# 		# Air
-# 		complete_national_focus = GER_ww1_aviation_effort
-
-# 		# Industry
-# 		complete_national_focus = GER_ww1_industrial_effort
-# 		complete_national_focus = GER_ww1_infrastructure_effort
-# 		complete_national_focus = GER_ww1_construction_effort
-# 		complete_national_focus = GER_ww1_production_effort
-
-# 		# Naval
-# 		complete_national_focus = GER_ww1_naval_effort
-# 		complete_national_focus = GER_ww1_newnavalcanons_1
-# 		complete_national_focus = GER_ww1_dreadnought_effort
-
-# 		#Political
-# 		complete_national_focus = GER_ww1_political_effort
-# 		complete_national_focus = GER_ww1_support_kaiser
-# 		complete_national_focus = GER_ww1_militarism
-# 		complete_national_focus = GER_ww1_centralizedpower
-# 		complete_national_focus = GER_ww1_full_rearmament
-# 		complete_national_focus = GER_ww1_reorganization_act
-
-
-# 		#Diplomatic
-# 		complete_national_focus = GER_ww1_diplomatic_effort
-# 		complete_national_focus = GER_ww1_triple_alliance
-# 		complete_national_focus = GER_ww1_back_austria
-# 		complete_national_focus = GER_ww1_send_advisor
-# 		complete_national_focus = GER_ww1_secret_alliance_rom
-# 		complete_national_focus = GER_ww1_assert_position_west
-# 		complete_national_focus = GER_ww1_anti_fr
-# 		complete_national_focus = GER_ww1_anti_uk
-# 		unlock_national_focus = GER_ww1_agadir_crisis
-# 		complete_national_focus = GER_ww1_assert_position_east
-# 		complete_national_focus = GER_ww1_anti_ru
-# 		complete_national_focus = GER_ww1_anti_serb
-# 		complete_national_focus = GER_ww1_ready_country
-# 	}
-# 	#-------------------------------------------------------
-
-
-# 	set_politics = {
-# 	    ruling_party = neutrality
-# 	    last_election = "1888.6.15"
-# 	    election_frequency = 48
-# 	    elections_allowed = no
-# 	}
-# 	set_popularities = {
-# 	    democratic = 9
-# 	    fascism = 9
-# 	    communism = 3
-# 	    neutrality = 79
-# 	}
-
-# 	add_ideas = {
-# 		#general_staff
-# 		#German_staff_ww1
-# 		GER_ww1_North_German_Confederation
-# 		
-# 		limited_exports
-# 		limited_conscription
-# 		partial_economic_mobilisation
-# 	}
-	
-# 	create_equipment_variant={ name="König Class" type=battleship_1910 parent_version = 0 obsolete=no upgrades={ ship_gun_upgrade=0 ship_armor_upgrade=3 ship_engine_upgrade=0 ship_reliability_upgrade=3           } }
-# 	create_equipment_variant={ name="Derfflinger Class" type=battle_cruiser_1916 parent_version = 0 obsolete=no upgrades={ ship_gun_upgrade=0 ship_armor_upgrade=4 ship_engine_upgrade=0 ship_reliability_upgrade=4           } }
-# 	create_equipment_variant={ name="Karlsruhe Class" type=light_cruiser_1910 parent_version = 0 obsolete=yes upgrades={ ship_gun_upgrade=0  ship_engine_upgrade=1 ship_reliability_upgrade=1 ship_anti_air_upgrade=0          } }
-# 	create_equipment_variant={ name="Graudenz Class" type=light_cruiser_1910 parent_version = 1 obsolete=yes upgrades={ ship_gun_upgrade=0  ship_engine_upgrade=2 ship_reliability_upgrade=2 ship_anti_air_upgrade=0          } }
-# 	create_equipment_variant={ name="Pillau Class" type=light_cruiser_1910 parent_version = 2 obsolete=no upgrades={ ship_gun_upgrade=5  ship_engine_upgrade=2 ship_reliability_upgrade=5 ship_anti_air_upgrade=5          } }
-# 	create_equipment_variant={ name="V25 Class" type=destroyer_1910 parent_version = 2 obsolete=yes upgrades={     ship_anti_air_upgrade=0    ship_ASW_upgrade=0 destroyer_engine_upgrade=2    ship_torpedo_upgrade=5 } }
-# 	create_equipment_variant={ name="S31' Class" type=destroyer_1910 parent_version = 3 obsolete=yes upgrades={     ship_anti_air_upgrade=0    ship_ASW_upgrade=0 destroyer_engine_upgrade=2    ship_torpedo_upgrade=5 } }
-# 	create_equipment_variant={ name="G37 Class" type=destroyer_1910 parent_version = 4 obsolete=yes upgrades={     ship_anti_air_upgrade=0    ship_ASW_upgrade=0 destroyer_engine_upgrade=2    ship_torpedo_upgrade=5 } }
-# 	create_equipment_variant={ name="V43 Class" type=destroyer_1910 parent_version = 5 obsolete=yes upgrades={     ship_anti_air_upgrade=0    ship_ASW_upgrade=0 destroyer_engine_upgrade=3    ship_torpedo_upgrade=5 } }
-# 	create_equipment_variant={ name="V67 Class" type=destroyer_1916 parent_version = 0 obsolete=yes upgrades={     ship_anti_air_upgrade=0    ship_ASW_upgrade=0 destroyer_engine_upgrade=0    ship_torpedo_upgrade=2 } }
-# 	create_equipment_variant={ name="G85 Class" type=destroyer_1916 parent_version = 1 obsolete=yes upgrades={     ship_anti_air_upgrade=0    ship_ASW_upgrade=0 destroyer_engine_upgrade=0    ship_torpedo_upgrade=2 } }
-# 	create_equipment_variant={ name="G96 Class" type=destroyer_1916 parent_version = 2 obsolete=yes upgrades={     ship_anti_air_upgrade=0    ship_ASW_upgrade=0 destroyer_engine_upgrade=0    ship_torpedo_upgrade=2 } }
-# 	create_equipment_variant={ name="B97 Class" type=destroyer_1916 parent_version = 3 obsolete=yes upgrades={     ship_anti_air_upgrade=0    ship_ASW_upgrade=0 destroyer_engine_upgrade=2    ship_torpedo_upgrade=2 } }
-# 	create_equipment_variant={ name="G101 Class" type=destroyer_1916 parent_version = 4 obsolete=yes upgrades={     ship_anti_air_upgrade=0    ship_ASW_upgrade=0 destroyer_engine_upgrade=0    ship_torpedo_upgrade=2 } }
-# 	create_equipment_variant={ name="V105 Class" type=destroyer_1916 parent_version = 5 obsolete=no upgrades={     ship_anti_air_upgrade=0    ship_ASW_upgrade=0 destroyer_engine_upgrade=0    ship_torpedo_upgrade=2 } }
-# 	create_equipment_variant={ name="U23 Class" type=submarine_1910 parent_version = 0 obsolete=yes upgrades={    ship_reliability_upgrade=5       sub_torpedo_upgrade=0 sub_stealth_upgrade=3 sub_engine_upgrade=3  } }
-# 	create_equipment_variant={ name="U27 Class" type=submarine_1910 parent_version = 1 obsolete=yes upgrades={    ship_reliability_upgrade=5       sub_torpedo_upgrade=0 sub_stealth_upgrade=3 sub_engine_upgrade=3  } }
-# 	create_equipment_variant={ name="U31 Class" type=submarine_1910 parent_version = 2 obsolete=yes upgrades={    ship_reliability_upgrade=5       sub_torpedo_upgrade=0 sub_stealth_upgrade=2 sub_engine_upgrade=2  } }
-# 	create_equipment_variant={ name="U43 Class" type=submarine_1910 parent_version = 3 obsolete=yes upgrades={    ship_reliability_upgrade=5       sub_torpedo_upgrade=0 sub_stealth_upgrade=1 sub_engine_upgrade=1  } }
-# 	create_equipment_variant={ name="U57 Class" type=submarine_1916 parent_version = 0 obsolete=yes upgrades={    ship_reliability_upgrade=5       sub_torpedo_upgrade=0 sub_stealth_upgrade=0 sub_engine_upgrade=0  } }
-# 	create_equipment_variant={ name="U63 Class" type=submarine_1916 parent_version = 1 obsolete=yes upgrades={    ship_reliability_upgrade=5       sub_torpedo_upgrade=0 sub_stealth_upgrade=0 sub_engine_upgrade=0  } }
-# 	create_equipment_variant={ name="U66 Class" type=submarine_1916 parent_version = 2 obsolete=yes upgrades={    ship_reliability_upgrade=1       sub_torpedo_upgrade=0 sub_stealth_upgrade=1 sub_engine_upgrade=1  } }
-# 	create_equipment_variant={ name="U71 Class" type=submarine_1916 parent_version = 3 obsolete=no upgrades={    ship_reliability_upgrade=0       sub_torpedo_upgrade=0 sub_stealth_upgrade=0 sub_engine_upgrade=0  } }
-# 	create_equipment_variant={ name="U16 Class" type=coastal_submarine_1910 parent_version = 0 obsolete=no upgrades={    ship_reliability_upgrade=5       sub_torpedo_upgrade=5 sub_stealth_upgrade=5 sub_engine_upgrade=5  } }
-# 	create_equipment_variant={ name="Derfflinger Class" type=battle_cruiser_1916 parent_version = 0 obsolete=yes upgrades={ ship_gun_upgrade=0 ship_armor_upgrade=4 ship_engine_upgrade=0 ship_reliability_upgrade=4           } }
-# 	create_equipment_variant={ name="Hindenburg Class" type=battle_cruiser_1916 parent_version = 1 obsolete=no upgrades={ ship_gun_upgrade=0 ship_armor_upgrade=4 ship_engine_upgrade=0 ship_reliability_upgrade=4           } }
-# }
 
 
 
@@ -309,172 +459,172 @@ set_major = yes		#gotta make sure its a major
 ##################################  SECOND GREAT WAR    ###################################
 ###########################################################################################
 
-1937.1.1 = {
-	set_political_power = 0
-	load_focus_tree = "germany_2_focus"
-	oob = "GER_1937"
-	set_research_slots = 4
-
-	set_war_support = 0.16
-	
-	dismantle_faction = yes
-	create_faction = "Reichspakt"
-	#add_to_faction = AUH
-	add_to_faction = HOL
-	add_to_faction = DEN
-	add_to_faction = UKR
-	puppet = BEL
-	puppet = MTK
-	puppet = POL
-	puppet = LIT
-	puppet = UBD
-	give_guarantee = AUH
-	diplomatic_relation = { country = ITA  relation = guarantee  active = no }
-	
-
-	# Country Leader
-	recruit_character = GER_wilhelm_iii
-	recruit_character = GER_konrad_adenauer
-	recruit_character = GER_otto_wels
-
-	# Active Country Leader
-	recruit_character = GER_wilhelm_ii_old
-	promote_character = GER_wilhelm_ii_old
-
-	# Civil Advisors
-	recruit_character = GER_joachim_von_ribbentrop
-	recruit_character = GER_carl_friedrich_goerdeler
-	recruit_character = GER_martin_bormann
-	recruit_character = GER_walther_funk
-	recruit_character = GER_hjalmar_schacht
-	recruit_character = GER_speer
-	recruit_character = GER_konstantin_von_neurath
-	recruit_character = GER_todt
-	recruit_character = GER_kurt_schumacher
-
-	# Military
-	recruit_character = GER_gerd_von_rundstedt
-	recruit_character = GER_günther_von_kluge
-	recruit_character = GER_friedrich_paulus
-	#recruit_character = GER_erwin_rommel			#rommel doesnt exist??
-	recruit_character = GER_erich_von_manstein
-	recruit_character = GER_heinz_guderian
-	recruit_character = GER_wilhelm_list
-	recruit_character = GER_ewald_von_kleist
-	recruit_character = GER_fedor_von_bock
-	recruit_character = GER_walter_model
-	recruit_character = GER_maximilian_von_weichs
-	recruit_character = GER_wilhelm_ritter_von_leeb
-	recruit_character = GER_georghans_reinhardt
-	recruit_character = GER_walter_krüger
-	recruit_character = GER_kurt_student
-	recruit_character = GER_erwin_von_witzleben
-	recruit_character = GER_hermann_hoth
-	recruit_character = GER_johannes_blaskowitz
-	recruit_character = GER_paul_hausser
-	recruit_character = GER_friedrich_schulz
-	recruit_character = GER_georg_von_küchler
-	recruit_character = GER_alfred_jodl
-	recruit_character = GER_sepp_dietrich
-	recruit_character = GER_hasso_von_manteuffel
-	recruit_character = GER_albert_kesselring
-	recruit_character = GER_gotthard_heinrici
-	recruit_character = GER_ernsteberhard_hell
-	recruit_character = GER_felix_steiner
-	recruit_character = GER_karl_dönitz
-	recruit_character = GER_erich_raeder
-	recruit_character = GER_alfred_saalwächter
-	recruit_character = GER_hermann_boehm
-	recruit_character = GER_wilhelm_marschall
-	recruit_character = GER_günther_lütjens
-	recruit_character = GER_walther_wever
-	recruit_character = GER_ritter_von_greim
-	recruit_character = GER_albert_einstein
-	recruit_character = GER_walther_von_brauchitsch
-	recruit_character = GER_erich_bey
-	recruit_character = GER_otto_ciliax
-	recruit_character = GER_ferdinand_schorner
-	recruit_character = GER_franz_halder
-	recruit_character = GER_werner_von_fritsch
-	recruit_character = GER_ludwig_beck
-	recruit_character = GER_erhard_milch
-	recruit_character = GER_wilhelm_keitel
-	recruit_character = GER_viktor_schutze
-	recruit_character = GER_hugo_sperrle
-
-
-	add_ideas = {
-		civilian_economy
-		GER_superpower_of_europe
-		GER_quenched_militarism
-		GER_bloated_bureaucracy
-		GER_belgian_resistance
-		GER_jewish_nuclear_scientists
-	}
-	remove_ideas = {
-		GER_ww1_North_German_Confederation
-		
-		German_staff_ww1
-		building_dreadnoughts
-	}
-
-	remove_opinion_modifier = {
-	    target = USA
-	    modifier = WSV_american-german_alliance
-	}
-
-
-	set_politics = {
-	    ruling_party = neutrality
-	    last_election = "1888.6.15"
-	    election_frequency = 48
-	    elections_allowed = no
-	}
-	set_popularities = {
-	    democratic = 9
-	    fascism = 9
-	    communism = 3
-	    neutrality = 79
-	}
-
-
-	############### RESISTANCE ##############
-	#vosges
-	828 = {	start_resistance = yes 	set_compliance = 17	set_resistance = 14	}		
-	#luxembourg
-	8 = {	start_resistance = yes	set_compliance = 24	set_resistance = 7 }		
-	#wallonie
-	34 = {	start_resistance = yes	set_compliance = 22  set_resistance = 11  add_resistance_target = 10 }  #belgians like to fight
-
-	########################################
-
-
-	### TECH ###
-	# full_modernize_tech_effect = yes
-	set_technology = {
-		# Infantry 
-		#infantry_weapons1 = 1
-
-		# Support
-		tech_engineers2 = 1
-		tech_recon2 = 1
-		tech_military_police = 1
-
-		# Naval
-		early_destroyer = 1
-		early_light_cruiser = 1
-		early_heavy_cruiser = 1
-		early_battleship = 1
-		basic_battleship = 1
-		early_submarine = 1
-
-		# Aircraft
-		#early_fighter = 1
-		ww1_transport_plane = 1
-		#early_bomber = 1
-		ww1_transport_plane = 1
-	}
-
-}
+#1937.1.1 = {
+#	set_political_power = 0
+#	load_focus_tree = "germany_2_focus"
+#	oob = "GER_1937"
+#	set_research_slots = 4
+#
+#	set_war_support = 0.16
+#	
+#	dismantle_faction = yes
+#	create_faction = "Reichspakt"
+#	#add_to_faction = AUH
+#	add_to_faction = HOL
+#	add_to_faction = DEN
+#	add_to_faction = UKR
+#	puppet = BEL
+#	puppet = MTK
+#	puppet = POL
+#	puppet = LIT
+#	puppet = UBD
+#	give_guarantee = AUH
+#	diplomatic_relation = { country = ITA  relation = guarantee  active = no }
+#	
+#
+#	# Country Leader
+#	recruit_character = GER_wilhelm_iii
+#	recruit_character = GER_konrad_adenauer
+#	recruit_character = GER_otto_wels
+#
+#	# Active Country Leader
+#	recruit_character = GER_wilhelm_ii_old
+#	promote_character = GER_wilhelm_ii_old
+#
+#	# Civil Advisors
+#	recruit_character = GER_joachim_von_ribbentrop
+#	recruit_character = GER_carl_friedrich_goerdeler
+#	recruit_character = GER_martin_bormann
+#	recruit_character = GER_walther_funk
+#	recruit_character = GER_hjalmar_schacht
+#	recruit_character = GER_speer
+#	recruit_character = GER_konstantin_von_neurath
+#	recruit_character = GER_todt
+#	recruit_character = GER_kurt_schumacher
+#
+#	# Military
+#	recruit_character = GER_gerd_von_rundstedt
+#	recruit_character = GER_günther_von_kluge
+#	recruit_character = GER_friedrich_paulus
+#	#recruit_character = GER_erwin_rommel			#rommel doesnt exist??
+#	recruit_character = GER_erich_von_manstein
+#	recruit_character = GER_heinz_guderian
+#	recruit_character = GER_wilhelm_list
+#	recruit_character = GER_ewald_von_kleist
+#	recruit_character = GER_fedor_von_bock
+#	recruit_character = GER_walter_model
+#	recruit_character = GER_maximilian_von_weichs
+#	recruit_character = GER_wilhelm_ritter_von_leeb
+#	recruit_character = GER_georghans_reinhardt
+#	recruit_character = GER_walter_krüger
+#	recruit_character = GER_kurt_student
+#	recruit_character = GER_erwin_von_witzleben
+#	recruit_character = GER_hermann_hoth
+#	recruit_character = GER_johannes_blaskowitz
+#	recruit_character = GER_paul_hausser
+#	recruit_character = GER_friedrich_schulz
+#	recruit_character = GER_georg_von_küchler
+#	recruit_character = GER_alfred_jodl
+#	recruit_character = GER_sepp_dietrich
+#	recruit_character = GER_hasso_von_manteuffel
+#	recruit_character = GER_albert_kesselring
+#	recruit_character = GER_gotthard_heinrici
+#	recruit_character = GER_ernsteberhard_hell
+#	recruit_character = GER_felix_steiner
+#	recruit_character = GER_karl_dönitz
+#	recruit_character = GER_erich_raeder
+#	recruit_character = GER_alfred_saalwächter
+#	recruit_character = GER_hermann_boehm
+#	recruit_character = GER_wilhelm_marschall
+#	recruit_character = GER_günther_lütjens
+#	recruit_character = GER_walther_wever
+#	recruit_character = GER_ritter_von_greim
+#	recruit_character = GER_albert_einstein
+#	recruit_character = GER_walther_von_brauchitsch
+#	recruit_character = GER_erich_bey
+#	recruit_character = GER_otto_ciliax
+#	recruit_character = GER_ferdinand_schorner
+#	recruit_character = GER_franz_halder
+#	recruit_character = GER_werner_von_fritsch
+#	recruit_character = GER_ludwig_beck
+#	recruit_character = GER_erhard_milch
+#	recruit_character = GER_wilhelm_keitel
+#	recruit_character = GER_viktor_schutze
+#	recruit_character = GER_hugo_sperrle
+#
+#
+#	add_ideas = {
+#		civilian_economy
+#		GER_superpower_of_europe
+#		GER_quenched_militarism
+#		GER_bloated_bureaucracy
+#		GER_belgian_resistance
+#		GER_jewish_nuclear_scientists
+#	}
+#	remove_ideas = {
+#		GER_ww1_North_German_Confederation
+#		
+#		German_staff_ww1
+#		building_dreadnoughts
+#	}
+#
+#	remove_opinion_modifier = {
+#	    target = USA
+#	    modifier = WSV_american-german_alliance
+#	}
+#
+#
+#	set_politics = {
+#	    ruling_party = neutrality
+#	    last_election = "1888.6.15"
+#	    election_frequency = 48
+#	    elections_allowed = no
+#	}
+#	set_popularities = {
+#	    democratic = 9
+#	    fascism = 9
+#	    communism = 3
+#	    neutrality = 79
+#	}
+#
+#
+#	############### RESISTANCE ##############
+#	#vosges
+#	828 = {	start_resistance = yes 	set_compliance = 17	set_resistance = 14	}		
+#	#luxembourg
+#	8 = {	start_resistance = yes	set_compliance = 24	set_resistance = 7 }		
+#	#wallonie
+#	34 = {	start_resistance = yes	set_compliance = 22  set_resistance = 11  add_resistance_target = 10 }  #belgians like to fight
+#
+#	########################################
+#
+#
+#	### TECH ###
+#	# full_modernize_tech_effect = yes
+#	set_technology = {
+#		# Infantry 
+#		#infantry_weapons1 = 1
+#
+#		# Support
+#		tech_engineers2 = 1
+#		tech_recon2 = 1
+#		tech_military_police = 1
+#
+#		# Naval
+#		early_destroyer = 1
+#		early_light_cruiser = 1
+#		early_heavy_cruiser = 1
+#		early_battleship = 1
+#		basic_battleship = 1
+#		early_submarine = 1
+#
+#		# Aircraft
+#		#early_fighter = 1
+#		ww1_transport_plane = 1
+#		#early_bomber = 1
+#		ww1_transport_plane = 1
+#	}
+#
+#}
 
 

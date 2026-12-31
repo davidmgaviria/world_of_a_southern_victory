@@ -24,6 +24,7 @@ create_country_leader={ name = "Claudio Williman" desc=URG_claudio_williman_DESC
 
 1910.1.1 = {
 	oob = "URG_1910"
+	set_naval_oob = "URG_1910_naval_mtg"
 
 	set_politics = {
 	    ruling_party = democratic
@@ -56,8 +57,13 @@ create_country_leader={ name = "Claudio Williman" desc=URG_claudio_williman_DESC
 
 		# Naval
 		ww1_destroyer1 = 1
-		ww1_light_cruiser1 = 1
-		ww1_heavy_cruiser1 = 1
+		ww1_cruiser1 = 1
+		ww1_ship_armor1 = 1
+
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1  
+		ww1_naval_mine = 1
 
 		# Engineering
 		electronic_mechanical_engineering = 1
@@ -65,6 +71,38 @@ create_country_leader={ name = "Claudio Williman" desc=URG_claudio_williman_DESC
 		# Industry
 		#ww1_fortification1 = 1
 	}	
+
+	#--------------- SHIP VARIANTS ----------------#
+
+	# Light Cruiser
+	create_equipment_variant = {   # Montevideo (ex-Dogali): 2,050 t, 6 x 6" (152 mm) = three battery modules, 9 x 57 mm (2.2"), torpedo tubes, 17.7 kn
+		name = "Montevideo Class Light Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_medium_battery_1
+			front_1_custom_slot = ship_gw_light_medium_battery_1
+		}
+	}
+ 
+	# Destroyer
+	create_equipment_variant = {   # Uruguay (torpedo gunboat, 1910): 1,400 t, 23 kn, rated a cruiser by Uruguay
+		name = "Uruguay Class Early Destroyer"
+		type = ship_gw_hull_coastal_destroyer
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+		obsolete = yes
+	}
 }
 
 
@@ -75,43 +113,43 @@ create_country_leader={ name = "Claudio Williman" desc=URG_claudio_williman_DESC
 ###########################################################################################
 
 
-1937.1.1 = {
-	set_political_power = 0
-	oob = "URG_1936"
-	load_focus_tree = "generic_2_focus"
-	set_war_support = 0.1
-	set_convoys = 5
-
-	set_politics = {
-		ruling_party = democratic
-		last_election = "1938.3.28"
-		election_frequency = 48
-		elections_allowed = yes
-	}
-
-	create_country_leader = {
-		name = "Gabriel Terra"
-		desc = "POLITICS_GABRIEL_TERRA_DESC"
-		picture = "GFX_portrait_uruguay_portrait_gabriel_terra"
-		expire = "1965.1.1"
-		ideology = liberalism
-		traits = {
-			#
-		}
-	}
-	create_country_leader = {
-		name = "Alfredo Baldomir Ferrari"
-		desc = "POLITICS_ALFREDO_BALDOMIR_FERRARI_DESC"
-		picture = "gfx/leaders/South America/Portrait_South_America_Generic_2.dds"
-		expire = "1965.1.1"
-		ideology = liberalism
-		traits = {
-			#
-		}
-	}
-
-	
-	### TECH ###
-	# full_modernize_tech_effect = yes
-	#set_technology = {}
-}
+#1937.1.1 = {
+#	set_political_power = 0
+#	oob = "URG_1936"
+#	load_focus_tree = "generic_2_focus"
+#	set_war_support = 0.1
+#	set_convoys = 5
+#
+#	set_politics = {
+#		ruling_party = democratic
+#		last_election = "1938.3.28"
+#		election_frequency = 48
+#		elections_allowed = yes
+#	}
+#
+#	create_country_leader = {
+#		name = "Gabriel Terra"
+#		desc = "POLITICS_GABRIEL_TERRA_DESC"
+#		picture = "GFX_portrait_uruguay_portrait_gabriel_terra"
+#		expire = "1965.1.1"
+#		ideology = liberalism
+#		traits = {
+#			#
+#		}
+#	}
+#	create_country_leader = {
+#		name = "Alfredo Baldomir Ferrari"
+#		desc = "POLITICS_ALFREDO_BALDOMIR_FERRARI_DESC"
+#		picture = "gfx/leaders/South America/Portrait_South_America_Generic_2.dds"
+#		expire = "1965.1.1"
+#		ideology = liberalism
+#		traits = {
+#			#
+#		}
+#	}
+#
+#	
+#	### TECH ###
+#	# full_modernize_tech_effect = yes
+#	#set_technology = {}
+#}

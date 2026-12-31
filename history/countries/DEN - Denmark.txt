@@ -10,6 +10,7 @@ set_convoys = 40
 
 1910.1.1 = {
 	oob = "DEN_1910"
+	set_naval_oob = "DEN_1910_naval_mtg"
 
 	create_country_leader={ name = "Frederick VIII" desc=DEN_frederick_viii_DESC picture="gfx/portraits/DEN/country_leaders/DEN_frederick_viii.dds" expire="1935.1.1" ideology=centrism traits={  } }
 
@@ -55,18 +56,68 @@ set_convoys = 40
 
 		# Naval
 		ww1_destroyer1 = 1
-		ww1_destroyer2 = 1
-		ww1_light_cruiser1 = 1
-		ww1_heavy_cruiser1 = 1
+		ww1_smoke_generator = 1
+		ww1_cruiser1 = 1
 		ww1_battleship1 = 1
-		ww1_battleship2 = 1
 		ww1_submarine1 = 1
+		ww1_ship_armor1 = 1
+
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		chemical_research = 1
 		ww1_fortification1 = 1
 
 		# Industry
+	}
+
+
+	#--------------- SHIP VARIANTS ----------------#
+
+	# Coastal Defence Ships
+	create_equipment_variant = {   # Herluf Trolle, Olfert Fischer, Peder Skram: 2 x 9.4" (240 mm), 4 x 5.9" (150 mm), 3 tubes = 2 modules, 15.5 kn
+		name = "Herluf Trolle Class"
+		type = ship_gw_hull_coastal_defense_ship_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			mid_1_custom_slot = ship_gw_torpedo_1
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
+	}
+	create_equipment_variant = {   # Iver Hvitfeldt: 2 x 10.2" (260 mm), 4 x 4.7" (120 mm), 4 tubes; Skjold: 1 x 9.4" (240 mm), 3 x 4.7", 14 kn; 10.2" sits just above the medium tier
+		name = "Iver Hvitfeldt Class"
+		type = ship_gw_hull_coastal_defense_ship_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			mid_1_custom_slot = ship_gw_torpedo_1
+		}
+	}
+ 
+	# Protected Cruisers
+	create_equipment_variant = {   # Valkyrien: 3,020 t, 2 x 8.2" (209 mm), 6 x 5.9" (150 mm), 5 tubes, 17.5 kn
+		name = "Valkyrien Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			mid_2_custom_slot = ship_gw_torpedo_1
+		}
 	}
 }
 
@@ -79,99 +130,99 @@ set_convoys = 40
 ###########################################################################################
 
 
-1937.1.1 = {
-	set_political_power = 0
-	oob = "DEN_1937"  
-	load_focus_tree = "generic_2_focus"
-	set_war_support = 0.1
-	set_convoys = 10
-
-	set_politics = {
-		ruling_party = neutrality
-		last_election = "1935.10.22"
-		election_frequency = 48
-		elections_allowed = no
-	}
-	set_popularities = {
-		democratic = 20
-		fascism = 8
-		communism = 7
-		neutrality = 65
-	}
-
-
-	create_country_leader = {
-		name = "Frits Clausen"
-		desc = "POLITICS_FRITS_CLAUSEN_DESC"
-		picture = "gfx/leaders/Europe/Portrait_Europe_Generic_land_3.dds"
-		expire = "1965.1.1"
-		ideology = nazism
-		traits = {
-			#
-		}
-	}
-	create_country_leader = {
-		name = "Aksel Larsen"
-		desc = "POLITICS_AKSEL_LARSEN_DESC"
-		picture = "gfx/leaders/Europe/Portrait_Europe_Generic_land_1.dds"
-		expire = "1965.1.1"
-		ideology = leninism
-		traits = {
-			#
-		}
-	}
-	create_country_leader = {
-		name = "Peter Rochegune Munch"
-		desc = "POLITICS_PETER_ROCHEGUNE_MUNCH_DESC"
-		picture = "gfx/leaders/Europe/Portrait_Europe_Generic_land_4.dds"
-		expire = "1965.1.1"
-		ideology = centrism
-		traits = {
-			#
-		}
-	}
-
-	add_ideas = {
-		GER_berlin_influence
-	}
-	remove_ideas = {
-		neutrality_idea
-	}
-
-	
-
-	create_corps_commander = {
-		name = "Wilhelm Wain Prior"
-		portrait_path = "gfx/leaders/Europe/Portrait_Europe_Generic_land_2.dds"
-		traits = { trickster }
-		skill = 3
-		attack_skill = 2
-		defense_skill = 3
-		planning_skill = 3
-		logistics_skill = 2
-	}
-
-
-
-	### TECH ###
-	# full_modernize_tech_effect = yes
-	set_technology = {
-		# Support
-		tech_support = 1
-		tech_engineers = 1
-		tech_recon = 1
-		tech_engineers2 = 1
-		tech_recon2 = 1
-		tech_military_police = 1
-
-		# Naval
-		early_destroyer = 1
-		early_light_cruiser = 1
-		early_heavy_cruiser = 1
-		early_battleship = 1
-
-		# Aircraft
-		#early_fighter = 1
-		ww1_transport_plane = 1
-	}
-}
+#1937.1.1 = {
+#	set_political_power = 0
+#	oob = "DEN_1937"  
+#	load_focus_tree = "generic_2_focus"
+#	set_war_support = 0.1
+#	set_convoys = 10
+#
+#	set_politics = {
+#		ruling_party = neutrality
+#		last_election = "1935.10.22"
+#		election_frequency = 48
+#		elections_allowed = no
+#	}
+#	set_popularities = {
+#		democratic = 20
+#		fascism = 8
+#		communism = 7
+#		neutrality = 65
+#	}
+#
+#
+#	create_country_leader = {
+#		name = "Frits Clausen"
+#		desc = "POLITICS_FRITS_CLAUSEN_DESC"
+#		picture = "gfx/leaders/Europe/Portrait_Europe_Generic_land_3.dds"
+#		expire = "1965.1.1"
+#		ideology = nazism
+#		traits = {
+#			#
+#		}
+#	}
+#	create_country_leader = {
+#		name = "Aksel Larsen"
+#		desc = "POLITICS_AKSEL_LARSEN_DESC"
+#		picture = "gfx/leaders/Europe/Portrait_Europe_Generic_land_1.dds"
+#		expire = "1965.1.1"
+#		ideology = leninism
+#		traits = {
+#			#
+#		}
+#	}
+#	create_country_leader = {
+#		name = "Peter Rochegune Munch"
+#		desc = "POLITICS_PETER_ROCHEGUNE_MUNCH_DESC"
+#		picture = "gfx/leaders/Europe/Portrait_Europe_Generic_land_4.dds"
+#		expire = "1965.1.1"
+#		ideology = centrism
+#		traits = {
+#			#
+#		}
+#	}
+#
+#	add_ideas = {
+#		GER_berlin_influence
+#	}
+#	remove_ideas = {
+#		neutrality_idea
+#	}
+#
+#	
+#
+#	create_corps_commander = {
+#		name = "Wilhelm Wain Prior"
+#		portrait_path = "gfx/leaders/Europe/Portrait_Europe_Generic_land_2.dds"
+#		traits = { trickster }
+#		skill = 3
+#		attack_skill = 2
+#		defense_skill = 3
+#		planning_skill = 3
+#		logistics_skill = 2
+#	}
+#
+#
+#
+#	### TECH ###
+#	# full_modernize_tech_effect = yes
+#	set_technology = {
+#		# Support
+#		tech_support = 1
+#		tech_engineers = 1
+#		tech_recon = 1
+#		tech_engineers2 = 1
+#		tech_recon2 = 1
+#		tech_military_police = 1
+#
+#		# Naval
+#		early_destroyer = 1
+#		early_light_cruiser = 1
+#		early_heavy_cruiser = 1
+#		early_battleship = 1
+#
+#		# Aircraft
+#		#early_fighter = 1
+#		ww1_transport_plane = 1
+#	}
+#}

@@ -10,6 +10,7 @@ set_research_slots = 3
 
 1910.1.1 = {
 	oob = "ROM_1910"
+	set_naval_oob = "ROM_1910_naval_mtg"
 
 	# Country leaders #
 	recruit_character = ROM_ferdinand_i
@@ -72,13 +73,34 @@ set_research_slots = 3
 
 		# Naval
 		ww1_destroyer1 = 1
-		ww1_light_cruiser1 = 1
 
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		ww1_fortification1 = 1
 
 		# Industry
+	}
+
+
+	#--------------- SHIP VARIANTS ----------------#
+
+	# Destroyers
+	create_equipment_variant = {   # Elisabeta (rearmed 1907): 1,300 t, 4 x 4.7" (120 mm), 4 x 3" (75 mm), 2 tubes
+		name = "Elisabeta Class Early Destroyer"
+		type = ship_gw_hull_coastal_destroyer
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+		obsolete = yes
 	}
 }
 
@@ -90,153 +112,153 @@ set_research_slots = 3
 ###########################################################################################
 
 
-1937.1.1 = {
-	set_political_power = 0
-	oob = "ROM_1937"
-	load_focus_tree = "generic_2_focus"
-	set_war_support = 0.1
-	set_research_slots = 3  #1936 increase
-
-	add_ideas = {
-		civilian_economy
-	}
-
-	give_resource_rights = { receiver = GER  state = 46 }	#germany has our oil
-
-	remove_ideas = {
-		generic_balkan_nationalism
-	}
-
-	
-	set_politics = {
-		ruling_party = neutrality
-		last_election = "1939.7.15"
-		election_frequency = 48
-		elections_allowed = no
-	}
-	set_popularities = {
-		democratic = 20
-		fascism = 35
-		communism = 2
-		neutrality = 43
-	}
-	
-	create_country_leader = {
-		name = "Gheorghe Tatarescu"
-		desc = "POLITICS_GHEORGHE_TATARESCU_DESC"
-		picture = "gfx/leaders/ROM/Portrait_Romania_Gheorghe_Tatarescu.dds"
-		expire = "1965.1.1"
-		ideology = conservatism #switched from centrism
-		traits = {
-			#
-		}
-	}
-
-	create_country_leader = {
-		name = "Constantin Ion Parhon"
-		desc = "POLITICS_CONSTANTIN_PARHON_DESC"
-		picture = "Portrait_Romania_Constantin_Parhon.dds"
-		expire = "1965.1.1"
-		ideology = leninism
-		traits = {
-			#
-		}
-	}
-
-	create_country_leader = {
-		name = "Armand Calinescu"
-		desc = "POLITICS_ARMAND_CALINESCU_DESC"
-		picture = "gfx/leaders/ROM/Portrait_Romania_Armand_Calinescu.dds"
-		expire = "1965.1.1"
-		ideology = centrism #switched from conservatism
-		traits = {
-			#
-		}
-	}
-
-	create_country_leader = {
-		name = "Octavian Goga"
-		desc = "POLITICS_OCTAVIAN_GOGA_DESC"
-		picture = "Portrait_Romania_Octavian_Goga.dds"
-		expire = "1965.1.1"
-		ideology = fascism_ideology
-		traits = {
-			#
-		}
-	}
-
-	create_field_marshal = {
-		name = "Petre Dumitrescu"
-		gfx = GFX_Portrait_romania_petre_dumitrescu
-		traits = { offensive_doctrine logistics_wizard }
-		skill = 4
-		attack_skill = 4
-		defense_skill = 4
-		planning_skill = 2
-		logistics_skill = 3
-	}
-
-	create_field_marshal = {
-		name = "Ion Antonescu"
-		picture = "Portrait_Romania_Ion_Antonescu.dds"
-		traits = { offensive_doctrine }
-		skill = 4
-		attack_skill = 4
-		defense_skill = 4
-		planning_skill = 2
-		logistics_skill = 3
-	}
-
-	create_corps_commander = {
-		name = "Ioan Mihail Racovita"
-		gfx = GFX_Portrait_romania_ioan_mihail_racovita
-		traits = { hill_fighter }
-		skill = 3
-		attack_skill = 2
-		defense_skill = 3
-		planning_skill = 3
-		logistics_skill = 2
-	}
-
-	create_corps_commander = {
-		name = "Gheorghe Avramescu"
-		gfx = GFX_Portrait_romania_gheorghe_avramescu
-		traits = { }
-		skill = 3
-		attack_skill = 3
-		defense_skill = 2
-		planning_skill = 2
-		logistics_skill = 3
-	}
-
-	create_corps_commander = {
-		name = "Constantin Sanatescu"
-		gfx = GFX_Portrait_romania_constantin_sanatescu 
-		traits = { infantry_expert }
-		skill = 3
-		attack_skill = 3
-		defense_skill = 2
-		planning_skill = 3
-		logistics_skill = 2
-	}
-
-	
-	### TECH ###
-	# full_modernize_tech_effect = yes
-	set_technology = {
-		# Support
-		tech_support = 1
-		tech_engineers = 1
-		tech_recon = 1
-		tech_engineers2 = 1
-		tech_military_police = 1
-
-		# Naval
-		early_destroyer = 1
-		early_light_cruiser = 1
-
-		# Aircraft
-		#early_fighter = 1
-		ww1_transport_plane = 1
-	}
-}
+#1937.1.1 = {
+#	set_political_power = 0
+#	oob = "ROM_1937"
+#	load_focus_tree = "generic_2_focus"
+#	set_war_support = 0.1
+#	set_research_slots = 3  #1936 increase
+#
+#	add_ideas = {
+#		civilian_economy
+#	}
+#
+#	give_resource_rights = { receiver = GER  state = 46 }	#germany has our oil
+#
+#	remove_ideas = {
+#		generic_balkan_nationalism
+#	}
+#
+#	
+#	set_politics = {
+#		ruling_party = neutrality
+#		last_election = "1939.7.15"
+#		election_frequency = 48
+#		elections_allowed = no
+#	}
+#	set_popularities = {
+#		democratic = 20
+#		fascism = 35
+#		communism = 2
+#		neutrality = 43
+#	}
+#	
+#	create_country_leader = {
+#		name = "Gheorghe Tatarescu"
+#		desc = "POLITICS_GHEORGHE_TATARESCU_DESC"
+#		picture = "gfx/leaders/ROM/Portrait_Romania_Gheorghe_Tatarescu.dds"
+#		expire = "1965.1.1"
+#		ideology = conservatism #switched from centrism
+#		traits = {
+#			#
+#		}
+#	}
+#
+#	create_country_leader = {
+#		name = "Constantin Ion Parhon"
+#		desc = "POLITICS_CONSTANTIN_PARHON_DESC"
+#		picture = "Portrait_Romania_Constantin_Parhon.dds"
+#		expire = "1965.1.1"
+#		ideology = leninism
+#		traits = {
+#			#
+#		}
+#	}
+#
+#	create_country_leader = {
+#		name = "Armand Calinescu"
+#		desc = "POLITICS_ARMAND_CALINESCU_DESC"
+#		picture = "gfx/leaders/ROM/Portrait_Romania_Armand_Calinescu.dds"
+#		expire = "1965.1.1"
+#		ideology = centrism #switched from conservatism
+#		traits = {
+#			#
+#		}
+#	}
+#
+#	create_country_leader = {
+#		name = "Octavian Goga"
+#		desc = "POLITICS_OCTAVIAN_GOGA_DESC"
+#		picture = "Portrait_Romania_Octavian_Goga.dds"
+#		expire = "1965.1.1"
+#		ideology = fascism_ideology
+#		traits = {
+#			#
+#		}
+#	}
+#
+#	create_field_marshal = {
+#		name = "Petre Dumitrescu"
+#		gfx = GFX_Portrait_romania_petre_dumitrescu
+#		traits = { offensive_doctrine logistics_wizard }
+#		skill = 4
+#		attack_skill = 4
+#		defense_skill = 4
+#		planning_skill = 2
+#		logistics_skill = 3
+#	}
+#
+#	create_field_marshal = {
+#		name = "Ion Antonescu"
+#		picture = "Portrait_Romania_Ion_Antonescu.dds"
+#		traits = { offensive_doctrine }
+#		skill = 4
+#		attack_skill = 4
+#		defense_skill = 4
+#		planning_skill = 2
+#		logistics_skill = 3
+#	}
+#
+#	create_corps_commander = {
+#		name = "Ioan Mihail Racovita"
+#		gfx = GFX_Portrait_romania_ioan_mihail_racovita
+#		traits = { hill_fighter }
+#		skill = 3
+#		attack_skill = 2
+#		defense_skill = 3
+#		planning_skill = 3
+#		logistics_skill = 2
+#	}
+#
+#	create_corps_commander = {
+#		name = "Gheorghe Avramescu"
+#		gfx = GFX_Portrait_romania_gheorghe_avramescu
+#		traits = { }
+#		skill = 3
+#		attack_skill = 3
+#		defense_skill = 2
+#		planning_skill = 2
+#		logistics_skill = 3
+#	}
+#
+#	create_corps_commander = {
+#		name = "Constantin Sanatescu"
+#		gfx = GFX_Portrait_romania_constantin_sanatescu 
+#		traits = { infantry_expert }
+#		skill = 3
+#		attack_skill = 3
+#		defense_skill = 2
+#		planning_skill = 3
+#		logistics_skill = 2
+#	}
+#
+#	
+#	### TECH ###
+#	# full_modernize_tech_effect = yes
+#	set_technology = {
+#		# Support
+#		tech_support = 1
+#		tech_engineers = 1
+#		tech_recon = 1
+#		tech_engineers2 = 1
+#		tech_military_police = 1
+#
+#		# Naval
+#		early_destroyer = 1
+#		early_light_cruiser = 1
+#
+#		# Aircraft
+#		#early_fighter = 1
+#		ww1_transport_plane = 1
+#	}
+#}

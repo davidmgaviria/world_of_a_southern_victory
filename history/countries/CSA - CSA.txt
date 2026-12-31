@@ -13,6 +13,7 @@ set_major = yes		#gotta make sure its a major
 
 1910.1.1 = {
 	oob = "CSA_1910"
+	set_naval_oob = "CSA_1910_naval_mtg"
 	#load_focus_tree = csa_focus   ## TODO - disabled to allow testing of 'Europe Great War'
 	set_research_slots = 3
 
@@ -109,17 +110,147 @@ set_major = yes		#gotta make sure its a major
 
 		# Naval
 		ww1_destroyer1 = 1
-		ww1_light_cruiser1 = 1
-		ww1_heavy_cruiser1 = 1
+		ww1_cruiser1 = 1
 		ww1_battleship1 = 1
-		ww1_submarine1 = 1
+		ww1_ship_armor1 = 1
+
+		# Naval Support
+		ww1_basic_battery = 1
+		ww1_torpedo_tech_1 = 1
 		ww1_transport = 1
+		ww1_naval_mine = 1
 
 		# Engineering
 		chemical_research = 1
 		ww1_fortification1 = 1
 
 		# Industry
+	}
+
+
+
+	#--------------- SHIP VARIANTS ----------------#
+	#   - 8 variants, all the CSA's own; British-pattern ships were bought or built from copied British plans
+
+	# Dreadnought (production line)
+	create_equipment_variant = {   # design (1, just laid down, built from British plans): 10 x 12" (305 mm) (5 twin), 16 x 4" (102 mm) secondaries, ~21 kn
+		name = "Georgia Class"
+		type = ship_gw_hull_heavy_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_1
+			fixed_ship_armor_slot = ship_gw_armor_bb_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			rear_2_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+			front_1_custom_slot = ship_gw_heavy_sponsons_1
+		}
+	}
+
+	# Pre-Dreadnoughts
+	create_equipment_variant = {   # design (2, bought or copied from British plans): 4 x 12" (305 mm) (2 twin), 12 x 6" (152 mm), Majestic pattern, ~17 kn
+		name = "Virginia Class"
+		type = ship_gw_predreadnought_hull
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = heavy_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_heavy_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_heavy_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+
+	# Coastal Defense Ships
+	create_equipment_variant = {   # design (2, bought from British yards): 4 x 10" (254 mm) (2 twin), 6" (152 mm) secondaries, 2 tubes, heavy belt, ~15 kn
+		name = "Tennessee Class"
+		type = ship_gw_hull_coastal_defense_ship_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_bb_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_torpedo_1
+		}
+	}
+
+	# Armored Cruisers
+	create_equipment_variant = {   # design (4): 6 x 10" (254 mm) (3 twin), 12 x 6" (152 mm) secondaries, no tubes, ~21 kn; cheap capital ships built to face US cruisers
+		name = "Alabama Class Armored Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_armor_slot = ship_gw_armor_cruiser_1
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_medium_battery_1
+			front_1_custom_slot = ship_gw_medium_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+
+	# Protected Cruisers
+	create_equipment_variant = {   # design (1, built early): 1 x 8" (203 mm) turret, 6" (152 mm) secondaries, deck armor only, no tubes, ~19 kn
+		name = "South Carolina Class Protected Cruiser"
+		type = ship_gw_hull_large_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_0
+			fixed_ship_secondaries_slot = ship_gw_secondaries_1
+			fixed_ship_battery_slot = ship_gw_medium_battery_1
+		}
+	}
+
+	# Scout Cruisers
+	create_equipment_variant = {   # design (2, British pattern): 7 x 4" (102 mm), 2 tubes, ~25 kn turbines
+		name = "Pensacola Class Scout Cruiser"
+		type = ship_gw_hull_small_cruiser_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = cruiser_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_quickfire_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_quickfire_battery_1
+			mid_1_custom_slot = ship_gw_secondaries_1
+		}
+	}
+
+	# Destroyers
+	create_equipment_variant = {   # design (8, 1897-1900, older British pattern): 1 x 12-pdr (76 mm) + 5 x 6-pdr (57 mm), 2 tubes, ~27 kn
+		name = "Mississippi Class Early Destroyer"
+		type = ship_gw_hull_coastal_destroyer
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
+		obsolete = yes
+	}
+	create_equipment_variant = {   # design (8, 1900-06, British pattern): 1 x 12-pdr (76 mm) + 5 x 6-pdr (57 mm), 2 tubes, ~30 kn
+		name = "Montgomery Class Destroyer"
+		type = ship_gw_hull_light_1
+		parent_version = 0
+		modules = {
+			fixed_ship_engine_slot = light_gw_ship_engine_1
+			fixed_ship_torpedo_slot = ship_gw_torpedo_1
+			fixed_ship_battery_slot = ship_gw_light_battery_1
+			# custom
+			rear_1_custom_slot = ship_gw_light_battery_1
+		}
 	}
 }
 
@@ -192,133 +323,133 @@ set_major = yes		#gotta make sure its a major
 ##################################  SECOND GREAT WAR    ###################################
 ###########################################################################################
 
-1937.1.1 = {
-	set_political_power = 0
-	oob = "CSA_1937"
-	load_focus_tree = "csa_2_focus"
-
-	set_stability = 0.64
-	set_war_support = 0.35
-	set_research_slots = 4 
-
-
-	# Country Leaders
-	recruit_character = CSA_luke_chipman
-	recruit_character = CSA_ambrose_kimball
-
-	# Active Country Leader
-	recruit_character = CSA_jake_featherstone
-	promote_character = CSA_jake_featherstone
-
-	# Civil Advisors
-	recruit_character = CSA_lulu_mattox
-	recruit_character = CSA_ferdinand_koenig
-	recruit_character = CSA_saul_goldman
-	recruit_character = CSA_bill_mcclain
-	recruit_character = CSA_jake_leonard
-	recruit_character = CSA_jefferson_pinkard
-	recruit_character = CSA_cordell_hull
-	recruit_character = CSA_dave_dye
-
-	# Military
-	recruit_character = CSA_johnnie_meyer
-	recruit_character = CSA_floyd_barlow
-	recruit_character = CSA_lester_morton
-	recruit_character = CSA_arthur_bacon
-	recruit_character = CSA_nathan_bedford_forrest_iii
-	recruit_character = CSA_george_s._patton
-	recruit_character = CSA_calvin_rush
-	recruit_character = CSA_jack_bowers
-	recruit_character = CSA_daniel_sparks
-	recruit_character = CSA_norman_woodard
-	recruit_character = CSA_earl_avery
-	recruit_character = CSA_raymond_strickland
-	recruit_character = CSA_alton_henry
-	recruit_character = CSA_fred_larson
-	recruit_character = CSA_earl_riggs
-	recruit_character = CSA_clifford_greer
-	recruit_character = CSA_charlie_helton
-	recruit_character = CSA_guy_robinson
-	recruit_character = CSA_virgil_dye
-	recruit_character = CSA_kenneth_lake
-	recruit_character = CSA_jack_beasley
-	recruit_character = CSA_alexander_garrett
-	recruit_character = CSA_bill_griffith
-	recruit_character = CSA_clarence_potter
-	recruit_character = CSA_horace_foster
-	recruit_character = CSA_wesley_hood
-	recruit_character = CSA_lawrence_pender
-	recruit_character = CSA_paul_mcdermott
-	recruit_character = CSA_daniel_madden
-	recruit_character = CSA_luther_doyle
-	recruit_character = CSA_oliver_cole
-	recruit_character = CSA_emmett_bean
-	recruit_character = CSA_henderson_fitzbelmont
-	recruit_character = CSA_jerry_fox
-	recruit_character = CSA_perry_whitehead
-	
-
-	set_party_name = { 
-	    ideology = fascism
-	    long_name = CSA_freedom_party_long
-	    name = CSA_freedom_party
-	}
-
-	set_politics = {
-	    ruling_party = fascism
-	    last_election = "1933.11.5"
-	    election_frequency = 72
-	    elections_allowed = yes
-	}
-	set_popularities = {
-	    democratic = 22
-	    fascism = 72
-	    communism = 6
-	    neutrality = 0
-	}
-
-	add_ideas = {
-		disarmed_nation
-		export_focus
-		low_economic_mobilisation
-		CSA_bitter_loser
-		CSA_constitutional_crisis
-	}
-
-	remove_ideas = {
-		CSA_agricultural_nation
-		CSA_southern_aristocracy
-	}
-
-
-	### TECH ###
-	# full_modernize_tech_effect = yes
-	set_technology = {
-		# Infantry 
-		infantry_weapons1 = 1
-		ww2_motorised_infantry = 1
-
-		# Armor
-		basic_light_tank = 1
-
-		# Support
-		tech_engineers2 = 1
-		tech_recon2 = 1
-		tech_military_police = 1
-
-		# Naval
-		early_destroyer = 1
-		early_light_cruiser = 1
-		early_heavy_cruiser = 1
-		early_battleship = 1
-		early_submarine = 1
-
-		# Aircraft
-		#early_fighter = 1
-		fighter1 = 1
-		CAS1 = 1
-		ww1_transport_plane = 1
-		#early_bomber = 1
-	}
-} 
+#1937.1.1 = {
+#	set_political_power = 0
+#	oob = "CSA_1937"
+#	load_focus_tree = "csa_2_focus"
+#
+#	set_stability = 0.64
+#	set_war_support = 0.35
+#	set_research_slots = 4 
+#
+#
+#	# Country Leaders
+#	recruit_character = CSA_luke_chipman
+#	recruit_character = CSA_ambrose_kimball
+#
+#	# Active Country Leader
+#	recruit_character = CSA_jake_featherstone
+#	promote_character = CSA_jake_featherstone
+#
+#	# Civil Advisors
+#	recruit_character = CSA_lulu_mattox
+#	recruit_character = CSA_ferdinand_koenig
+#	recruit_character = CSA_saul_goldman
+#	recruit_character = CSA_bill_mcclain
+#	recruit_character = CSA_jake_leonard
+#	recruit_character = CSA_jefferson_pinkard
+#	recruit_character = CSA_cordell_hull
+#	recruit_character = CSA_dave_dye
+#
+#	# Military
+#	recruit_character = CSA_johnnie_meyer
+#	recruit_character = CSA_floyd_barlow
+#	recruit_character = CSA_lester_morton
+#	recruit_character = CSA_arthur_bacon
+#	recruit_character = CSA_nathan_bedford_forrest_iii
+#	recruit_character = CSA_george_s._patton
+#	recruit_character = CSA_calvin_rush
+#	recruit_character = CSA_jack_bowers
+#	recruit_character = CSA_daniel_sparks
+#	recruit_character = CSA_norman_woodard
+#	recruit_character = CSA_earl_avery
+#	recruit_character = CSA_raymond_strickland
+#	recruit_character = CSA_alton_henry
+#	recruit_character = CSA_fred_larson
+#	recruit_character = CSA_earl_riggs
+#	recruit_character = CSA_clifford_greer
+#	recruit_character = CSA_charlie_helton
+#	recruit_character = CSA_guy_robinson
+#	recruit_character = CSA_virgil_dye
+#	recruit_character = CSA_kenneth_lake
+#	recruit_character = CSA_jack_beasley
+#	recruit_character = CSA_alexander_garrett
+#	recruit_character = CSA_bill_griffith
+#	recruit_character = CSA_clarence_potter
+#	recruit_character = CSA_horace_foster
+#	recruit_character = CSA_wesley_hood
+#	recruit_character = CSA_lawrence_pender
+#	recruit_character = CSA_paul_mcdermott
+#	recruit_character = CSA_daniel_madden
+#	recruit_character = CSA_luther_doyle
+#	recruit_character = CSA_oliver_cole
+#	recruit_character = CSA_emmett_bean
+#	recruit_character = CSA_henderson_fitzbelmont
+#	recruit_character = CSA_jerry_fox
+#	recruit_character = CSA_perry_whitehead
+#	
+#
+#	set_party_name = { 
+#	    ideology = fascism
+#	    long_name = CSA_freedom_party_long
+#	    name = CSA_freedom_party
+#	}
+#
+#	set_politics = {
+#	    ruling_party = fascism
+#	    last_election = "1933.11.5"
+#	    election_frequency = 72
+#	    elections_allowed = yes
+#	}
+#	set_popularities = {
+#	    democratic = 22
+#	    fascism = 72
+#	    communism = 6
+#	    neutrality = 0
+#	}
+#
+#	add_ideas = {
+#		disarmed_nation
+#		export_focus
+#		low_economic_mobilisation
+#		CSA_bitter_loser
+#		CSA_constitutional_crisis
+#	}
+#
+#	remove_ideas = {
+#		CSA_agricultural_nation
+#		CSA_southern_aristocracy
+#	}
+#
+#
+#	### TECH ###
+#	# full_modernize_tech_effect = yes
+#	set_technology = {
+#		# Infantry 
+#		infantry_weapons1 = 1
+#		ww2_motorised_infantry = 1
+#
+#		# Armor
+#		basic_light_tank = 1
+#
+#		# Support
+#		tech_engineers2 = 1
+#		tech_recon2 = 1
+#		tech_military_police = 1
+#
+#		# Naval
+#		early_destroyer = 1
+#		early_light_cruiser = 1
+#		early_heavy_cruiser = 1
+#		early_battleship = 1
+#		early_submarine = 1
+#
+#		# Aircraft
+#		#early_fighter = 1
+#		fighter1 = 1
+#		CAS1 = 1
+#		ww1_transport_plane = 1
+#		#early_bomber = 1
+#	}
+#} 
 
